@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Higher Math Practice V4</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        --bg:#F6F7F9; --surface:#FFFFFF; --text:#16203A; --dim:#5B6579; --border:#DDE1E9;
+        --navy:#1E2A4A; --teal:#0F766E; --teal-dark:#115E59; --amber:#D97706; --red:#DC2626;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{ --bg:#0E1420; --surface:#182136; --text:#EDF1F8; --dim:#9AA6BC; --border:#2C3852; --navy:#232F52; }
+      }
+      *{ box-sizing:border-box; }
+      body{ margin:0; background:var(--bg); color:var(--text); font-family: ui-rounded, "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif; }
+      main{ max-width:48rem; margin:0 auto; padding:1rem 1rem 2.5rem; }
+      @media (min-width:640px){ main{ padding:1rem 1.5rem 2.5rem; } }
+      .mono{ font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+      .dateline{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+      .dateline p{ margin:0; font-size:.875rem; font-weight:600; color:var(--dim); }
+      .pill{ border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:.25rem .75rem; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--dim); white-space:nowrap; }
+      .pill.v2{ background:var(--navy); color:#fff; border-color:var(--navy); }
+      h1{ margin:.5rem 0 0; font-size:28px; font-weight:800; line-height:1.15; letter-spacing:-.01em; }
+      @media (min-width:640px){ h1{ font-size:36px; } }
+      .lede{ margin:.4rem 0 0; max-width:36rem; font-size:15px; line-height:1.55; color:var(--dim); }
+      .hero{ margin-top:1.25rem; background:var(--navy); color:#fff; border-radius:24px; overflow:hidden; box-shadow:0 4px 14px rgba(20,30,60,.18); }
+      .hero-inner{ display:flex; align-items:center; gap:1.25rem; padding:1.25rem; }
+      @media (min-width:640px){ .hero-inner{ padding:1.5rem; } }
+      .ringwrap{ position:relative; width:84px; height:84px; flex-shrink:0; }
+      .ringwrap svg{ width:100%; height:100%; transform:rotate(-90deg); }
+      .ring-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+      .ring-center b{ font-size:20px; line-height:1; }
+      .ring-center span{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:rgba(255,255,255,.7); }
+      .hero h2{ margin:0; font-size:18px; font-weight:800; line-height:1.25; }
+      .hero .sub{ margin:.25rem 0 0; font-size:14px; line-height:1.5; color:rgba(255,255,255,.75); }
+      .chips{ margin-top:.75rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+      .chip{ display:inline-flex; align-items:center; gap:.4rem; background:rgba(255,255,255,.1); border-radius:999px; padding:.4rem .75rem; font-size:14px; font-weight:700; }
+      .chip svg{ width:16px; height:16px; color:#FBBF24; }
+      section{ margin-top:1.75rem; }
+      .sec-head{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.6rem; }
+      .sec-head h2, h2.plain{ margin:0; font-size:16px; font-weight:800; display:flex; align-items:center; gap:.5rem; }
+      .star-badge{ display:flex; width:28px; height:28px; align-items:center; justify-content:center; border-radius:8px; background:#F59E0B; color:#fff; font-size:14px; }
+      .tag-amber{ background:#FEF3C7; color:#92400E; border-radius:999px; padding:.25rem .6rem; font-size:12px; font-weight:700; white-space:nowrap; }
+      @media (prefers-color-scheme: dark){ .tag-amber{ background:#451A03; color:#FCD34D; } }
+      .subjects{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.75rem; }
+      @media (min-width:640px){ .subjects{ grid-template-columns:repeat(4,1fr); } }
+      .subj{ text-align:left; border:2px solid var(--border); background:var(--surface); border-radius:16px; padding:.85rem; cursor:pointer; color:var(--text); font:inherit; min-height:44px; }
+      .subj.active{ border-color:var(--navy); box-shadow:0 3px 0 0 var(--navy); }
+      @media (prefers-color-scheme: dark){ .subj.active{ border-color:#2DD4BF; box-shadow:0 3px 0 0 rgba(45,212,191,.6); } }
+      .subj .top{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+      .dot{ width:12px; height:12px; border-radius:999px; flex-shrink:0; }
+      .count-badge{ background:#CCFBF1; color:#115E59; border-radius:999px; padding:.1rem .5rem; font-size:11px; font-weight:700; }
+      @media (prefers-color-scheme: dark){ .count-badge{ background:#134E4A; color:#5EEAD4; } }
+      .subj .name{ display:block; margin-top:.5rem; font-size:15px; font-weight:800; line-height:1.2; }
+      .subj .desc{ display:block; margin-top:.15rem; font-size:12px; line-height:1.35; color:var(--dim); }
+      .modes{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; border:1px solid var(--border); background:var(--surface); border-radius:16px; padding:.4rem; }
+      .mode{ border:none; border-radius:12px; padding:.7rem .75rem; text-align:left; cursor:pointer; background:transparent; color:var(--text); font:inherit; min-height:44px; }
+      .mode .t{ display:block; font-size:15px; font-weight:800; }
+      .mode .d{ display:block; margin-top:.15rem; font-size:12px; line-height:1.35; }
+      .mode.easy-on{ background:#0F766E; color:#fff; } .mode.easy-on .d{ color:rgba(255,255,255,.8); }
+      .mode.hard-on{ background:#E85D4D; color:#fff; } .mode.hard-on .d{ color:rgba(255,255,255,.85); }
+      .mode:not(.easy-on):not(.hard-on) .d{ color:var(--dim); }
+      .mode-note{ margin:.5rem 0 0; text-align:center; font-size:12px; font-weight:600; color:var(--dim); line-height:1.5; }
+      .set-head{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+      .set-head h2{ margin:0; font-size:18px; font-weight:800; }
+      .progress-track{ margin-top:.35rem; height:10px; border-radius:999px; background:var(--border); overflow:hidden; }
+      .progress-fill{ height:100%; background:var(--teal); border-radius:999px; transition:width .3s ease; }
+      .cards{ margin-top:1rem; display:flex; flex-direction:column; gap:.9rem; }
+      .card{ background:var(--surface); border:2px solid var(--border); border-radius:16px; padding:1rem; box-shadow:0 2px 0 0 rgba(30,42,74,.08); }
+      @media (min-width:640px){ .card{ padding:1.25rem; } }
+      .card.solved{ border-color:var(--teal); }
+      .card.wrong{ border-color:#FCA5A5; }
+      .card.challenge{ border-color:#F59E0B; border-width:3px; }
+      .card.shake{ animation:shake .3s ease; }
+      @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+      @media (prefers-reduced-motion: reduce){ .card.shake{ animation:none; } .progress-fill{ transition:none; } }
+      .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; }
+      .card-id{ display:flex; align-items:center; gap:.6rem; }
+      .num{ display:flex; width:36px; height:36px; flex-shrink:0; align-items:center; justify-content:center; border-radius:12px; color:#fff; font-size:14px; font-weight:700; }
+      .topic{ margin:0; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); }
+      .xp-line{ margin:0; font-size:11px; font-weight:600; color:var(--amber); }
+      .solved-badge{ display:inline-flex; align-items:center; gap:.3rem; background:#CCFBF1; color:#115E59; border-radius:999px; padding:.25rem .6rem; font-size:12px; font-weight:700; }
+      @media (prefers-color-scheme: dark){ .solved-badge{ background:#134E4A; color:#5EEAD4; } }
+      .solved-badge svg{ width:14px; height:14px; }
+      .exact-badge{ display:inline-flex; align-items:center; background:#EDE9FE; color:#5B21B6; border-radius:999px; padding:.25rem .6rem; font-size:11px; font-weight:700; }
+      @media (prefers-color-scheme: dark){ .exact-badge{ background:#2E1065; color:#C4B5FD; } }
+      .prompt{ margin:1rem 0 0; font-size:21px; font-weight:600; line-height:1.45; overflow-wrap:anywhere; }
+      @media (min-width:640px){ .prompt{ font-size:23px; } }
+      sup, sub{ font-size:.62em; line-height:0; font-weight:700; }
+      sup{ vertical-align:.58em; }
+      sub{ vertical-align:-.18em; }
+      sup sup, sup sub, sub sup, sub sub{ font-size:.85em; }
+      .subprompt{ margin:.25rem 0 0; font-size:14px; color:var(--dim); line-height:1.5; }
+      .answer-row{ margin-top:1rem; display:flex; gap:.5rem; }
+      .answer-row input{ flex:1; min-width:0; border:2px solid var(--border); background:var(--bg); border-radius:12px; padding:.6rem .85rem; font-size:18px; font-weight:600; color:var(--text); outline:none; min-height:44px; }
+      .answer-row input:focus{ border-color:var(--teal); }
+      .answer-row input:disabled{ opacity:.6; }
+      .check-btn{ flex-shrink:0; border:none; border-radius:12px; background:var(--navy); color:#fff; padding:.6rem 1rem; font-size:14px; font-weight:700; cursor:pointer; min-height:44px; font:inherit; }
+      @media (prefers-color-scheme: dark){ .check-btn{ background:#0F766E; } }
+      .check-btn:disabled{ opacity:.4; cursor:default; }
+      .feedback{ margin:.6rem 0 0; font-size:14px; font-weight:600; }
+      .feedback.bad{ color:var(--red); } .feedback.good{ color:var(--teal-dark); }
+      @media (prefers-color-scheme: dark){ .feedback.good{ color:#5EEAD4; } }
+      .kbd-label{ margin:.8rem 0 .35rem; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--dim); display:flex; justify-content:space-between; align-items:center; }
+      .kbd{ display:flex; flex-wrap:wrap; gap:.35rem; }
+      .kbd button{ min-width:40px; min-height:38px; padding:.3rem .5rem; border:1.5px solid var(--border); background:var(--bg); color:var(--text); border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .kbd button:active{ background:var(--teal); color:#fff; border-color:var(--teal); }
+      .kbd button.wide{ font-size:13px; }
+      .kbd-toggle{ border:none; background:none; color:var(--teal-dark); font-size:12px; font-weight:700; cursor:pointer; padding:.4rem .2rem; min-height:36px; font:inherit; }
+      @media (prefers-color-scheme: dark){ .kbd-toggle{ color:#5EEAD4; } }
+      .mini-row{ margin-top:.7rem; display:flex; flex-wrap:wrap; gap:.5rem; }
+      .mini-btn{ border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:.4rem .75rem; font-size:12px; font-weight:700; cursor:pointer; min-height:36px; font:inherit; }
+      .hint-box{ margin:.6rem 0 0; background:#FFFBEB; border-radius:12px; padding:.6rem .85rem; font-size:14px; color:#78350F; line-height:1.5; }
+      @media (prefers-color-scheme: dark){ .hint-box{ background:#451A03; color:#FDE68A; } }
+      .steps-box{ margin:.6rem 0 0; background:var(--bg); border-radius:12px; padding:.75rem .85rem; }
+      .steps-box li{ font-size:14px; line-height:1.55; margin-bottom:.3rem; }
+      .steps-box ol{ margin:0; padding-left:1.1rem; }
+      .steps-box .final{ font-weight:800; list-style:none; margin-left:-1.1rem; padding-top:.25rem; }
+      .cleared{ margin-top:1.25rem; background:#0F766E; color:#fff; border-radius:24px; padding:1.25rem; text-align:center; }
+      .cleared p:first-child{ margin:0; font-size:20px; font-weight:800; }
+      .cleared p:last-child{ margin:.25rem 0 0; font-size:14px; color:rgba(255,255,255,.85); }
+      .weekstrip{ display:flex; align-items:flex-end; justify-content:space-between; gap:.5rem; border-top:1px solid rgba(255,255,255,.12); padding:.85rem 1.25rem 1rem; }
+      @media (min-width:640px){ .weekstrip{ padding:.85rem 1.5rem 1rem; } }
+      .wday{ flex:1; display:flex; flex-direction:column; align-items:center; gap:.3rem; min-width:0; }
+      .wtrack{ display:flex; height:40px; width:100%; max-width:36px; align-items:flex-end; overflow:hidden; border-radius:6px; background:rgba(255,255,255,.1); }
+      .wfill{ width:100%; background:#2DD4BF; }
+      .wfill.goal{ background:#F59E0B; }
+      .wday .wl{ font-size:11px; font-weight:700; color:rgba(255,255,255,.6); }
+      .wday .wl.today{ color:#FCD34D; }
+      .wday .wn{ font-size:11px; color:rgba(255,255,255,.6); }
+      .hist-card{ background:var(--surface); border:2px solid var(--border); border-radius:16px; padding:1rem; box-shadow:0 2px 0 0 rgba(30,42,74,.08); }
+      @media (min-width:640px){ .hist-card{ padding:1.25rem; } }
+      .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+      @media (min-width:640px){ .stat-grid{ grid-template-columns:repeat(4,1fr); } }
+      .stat{ background:var(--bg); border-radius:12px; padding:.75rem .85rem; }
+      .stat b{ display:block; font-size:22px; line-height:1.1; }
+      .stat span{ display:block; margin-top:.2rem; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); }
+      .hist-sub{ margin:1.1rem 0 .5rem; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); }
+      .hist-row{ display:flex; align-items:center; gap:.75rem; padding:.55rem 0; border-top:1px solid var(--border); }
+      .hist-row:first-of-type{ border-top:none; }
+      .hist-date{ flex:1; min-width:0; }
+      .hist-date b{ display:block; font-size:14px; }
+      .hist-date span{ display:block; font-size:12px; color:var(--dim); }
+      .hist-bar{ width:84px; flex-shrink:0; height:8px; border-radius:999px; background:var(--border); overflow:hidden; }
+      @media (max-width:480px){ .hist-bar{ display:none; } }
+      .hist-bar i{ display:block; height:100%; background:var(--teal); border-radius:999px; }
+      .hist-bar i.goal{ background:#F59E0B; }
+      .hist-xp{ flex-shrink:0; font-size:14px; font-weight:800; color:var(--amber); white-space:nowrap; }
+      .goal-badge{ flex-shrink:0; background:#FEF3C7; color:#92400E; border-radius:999px; padding:.2rem .55rem; font-size:11px; font-weight:700; white-space:nowrap; }
+      @media (prefers-color-scheme: dark){ .goal-badge{ background:#451A03; color:#FCD34D; } }
+      .log-row{ display:flex; align-items:baseline; gap:.6rem; padding:.5rem 0; border-top:1px solid var(--border); font-size:14px; }
+      .log-row:first-of-type{ border-top:none; }
+      .log-xp{ flex-shrink:0; font-weight:800; color:var(--teal-dark); min-width:52px; }
+      @media (prefers-color-scheme: dark){ .log-xp{ color:#5EEAD4; } }
+      .log-what{ flex:1; min-width:0; }
+      .log-what span{ color:var(--dim); font-size:12px; }
+      .log-when{ flex-shrink:0; font-size:12px; color:var(--dim); white-space:nowrap; }
+      .subj-row{ display:flex; align-items:center; gap:.75rem; padding:.45rem 0; }
+      .subj-row .sl{ width:96px; flex-shrink:0; font-size:13px; font-weight:700; display:flex; align-items:center; gap:.45rem; }
+      .subj-row .sb{ flex:1; height:10px; border-radius:999px; background:var(--border); overflow:hidden; }
+      .subj-row .sb i{ display:block; height:100%; border-radius:999px; }
+      .subj-row .sx{ flex-shrink:0; font-size:13px; font-weight:800; white-space:nowrap; }
+      .hist-empty{ margin:0; font-size:14px; line-height:1.55; color:var(--dim); }
+      footer{ margin-top:2.5rem; border-top:1px solid var(--border); padding-top:1rem; text-align:center; font-size:12px; line-height:1.6; color:var(--dim); }
+      footer p{ margin:.25rem 0; }
+      #toast{ position:fixed; left:50%; top:max(1rem, env(safe-area-inset-top)); transform:translateX(-50%); z-index:50; background:var(--navy); color:#fff; border-radius:999px; padding:.5rem 1rem; font-size:14px; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,.25); display:none; }
+      @media (prefers-color-scheme: dark){ #toast{ background:#0F766E; } }
+      .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="toast" role="status"></div>
+    <main>
+      <div class="dateline">
+        <p id="dateLine"></p>
+        <span style="display:flex; gap:.4rem; flex-wrap:wrap;">
+          <span class="pill v2">V4 · One tab per rule · Answers in x</span>
+          <span class="pill">New set at midnight</span>
+        </span>
+      </div>
+
+      <h1>Today's math reps.</h1>
+      <p class="lede">Calc 1 and Calc 2 are gone. In their place: one tab each for <strong>Product, Chain, Quotient, and Integrals</strong>, alongside Algebra, Algebra 2, and Pre-Calc. Numbers stay small on purpose. The difficulty is conceptual: spotting which factor vanishes, which layer is inside, when a numerator collapses, and when an integral is secretly a chain rule backwards. Most calculus answers are entered as expressions in x, the way you write them in class, like 2xcos(x<sup>2</sup>) or e<sup>x</sup>(x − 1) + C.</p>
+
+      <section class="hero" aria-label="Daily goal and stats" style="margin-top:1.25rem;">
+        <div class="hero-inner">
+          <div class="ringwrap" id="ringWrap" aria-label="Daily goal progress">
+            <svg viewBox="0 0 84 84" aria-hidden="true">
+              <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="9" />
+              <circle id="ringFg" cx="42" cy="42" r="34" fill="none" stroke="#F59E0B" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" />
+            </svg>
+            <div class="ring-center"><b class="mono" id="ringNum">0</b><span>/ 10 goal</span></div>
+          </div>
+          <div style="min-width:0; flex:1;">
+            <h2 id="goalTitle">Daily goal: solve 10</h2>
+            <p class="sub" id="goalSub">10 more correct problems. Any subject, any mode counts.</p>
+            <div class="chips">
+              <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg><span id="xpChip">0 XP</span></span>
+              <span class="chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3-1.5 4.5-2.7 6C8.5 9.2 8 10.3 8 12a4 4 0 0 0 8 0c0-1-.5-1.9-1-2.7-.3 1-.9 1.7-1.8 2.1C13.6 8.5 13.5 5 12 2zM12 22a7 7 0 0 1-7-7c0-2 1-3.8 2.2-5.4C8.6 7.8 10 6 10.5 3.5c2.8 1.7 4 4.3 3.9 7 .7-.6 1.2-1.4 1.6-2.5 1.5 1.8 2.5 4 2.5 6.5A7 7 0 0 1 12 22z"/></svg><span id="goalChip">0 to goal</span></span>
+              <span class="chip"><span id="solvedChip">0 solved</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="weekstrip" id="weekStrip" aria-label="Problems solved, last 7 days"></div>
+      </section>
+
+      <section aria-label="Daily challenge problem">
+        <div class="sec-head">
+          <h2><span class="star-badge">★</span> Daily Challenge</h2>
+          <span class="tag-amber" id="challengeTag">+50 XP</span>
+        </div>
+        <div id="challengeWrap"></div>
+      </section>
+
+      <section aria-label="Choose subject">
+        <h2 class="plain">Pick your arena</h2>
+        <div class="subjects" id="subjectTabs" role="tablist" aria-label="Math subjects"></div>
+      </section>
+
+      <section aria-label="Choose difficulty mode">
+        <div class="modes" role="group" aria-label="Difficulty mode">
+          <button type="button" id="modeEasy" class="mode" aria-pressed="true">
+            <span class="t">Easy: concept first</span>
+            <span class="d">One rule, one twist. Small numbers, answers in x · 10 XP</span>
+          </button>
+          <button type="button" id="modeHard" class="mode" aria-pressed="false">
+            <span class="t">Hard: rules combined</span>
+            <span class="d">Two ideas stacked, traps included · 25 XP</span>
+          </button>
+        </div>
+        <p class="mode-note" id="modeNote"></p>
+      </section>
+
+      <section aria-label="Problem set">
+        <div class="set-head">
+          <h2 id="setTitle">Algebra: Easy</h2>
+          <span class="pill mono" id="setCount">0/10 solved</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="setProgress" style="width:0%"></div></div>
+        <div class="cards" id="problemList"></div>
+        <div id="clearedWrap"></div>
+      </section>
+
+      <section aria-label="XP history">
+        <div class="sec-head">
+          <h2>XP history</h2>
+          <span class="pill mono" id="histToday">Today: 0 XP</span>
+        </div>
+        <div class="hist-card">
+          <div class="stat-grid">
+            <div class="stat"><b class="mono" id="statTotalXp">0</b><span>Lifetime XP</span></div>
+            <div class="stat"><b class="mono" id="statTotalSolved">0</b><span>All-time solved</span></div>
+            <div class="stat"><b class="mono" id="statStreak">0</b><span>Day streak</span></div>
+            <div class="stat"><b class="mono" id="statBest">0</b><span>Best streak</span></div>
+          </div>
+          <h3 class="hist-sub">By day</h3>
+          <div id="histDays"></div>
+          <h3 class="hist-sub">Recent XP</h3>
+          <div id="histLog"></div>
+          <h3 class="hist-sub">XP by subject</h3>
+          <div id="histSubjects"></div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Problems are generated fresh every day from the date: same set all day, new set tomorrow. V4 has its own XP history, separate from V1, V2, and V3.</p>
+        <p id="footerStreak"></p>
+        <p>Expression answers are flexible: term order does not matter for polynomials, and factored or expanded forms are both accepted where they are equal. Try things like 3x^2 + 2x, 2xcos(x^2), e^x(x + 1), or (3x + 1)^3/9 + C.</p>
+      </footer>
+    </main>
+    <script>
+    "use strict";
+    /* ---------- Seeded RNG: fresh set daily from the date ---------- */
+    function hashCode(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+    function mulberry32(seed){ return function(){ let t=(seed+=0x6D2B79F5); t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+    function rngFor(dateStr,subject,mode,index){ return mulberry32(hashCode(dateStr+"|"+subject+"|"+mode+"|"+index+"|v4")); }
+    function pickInt(rng,min,max){ return Math.floor(rng()*(max-min+1))+min; }
+    function pick(rng,arr){ return arr[Math.floor(rng()*arr.length)]; }
+    function fmt(n){ if(Number.isInteger(n)) return String(n); return String(Math.round(n*1000)/1000); }
+    function signed(n){ return n>=0 ? "+ "+n : "− "+Math.abs(n); }
+    function sup(n){ var m={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶"}; return String(n).split("").map(function(c){return m[c]||c;}).join(""); }
+    function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+    function fracStr(num,den){ var g=gcd(num,den); num/=g; den/=g; if(den===1) return String(num); return num+"/"+den; }
+    /* Build a polynomial display string from {exp: coeff}, highest first. Zero coeffs skipped. */
+    function polyStr(map){
+      var exps=Object.keys(map).map(Number).sort(function(a,b){return b-a;});
+      var parts=[];
+      for(var i=0;i<exps.length;i++){
+        var e=exps[i], c=map[e];
+        if(!c) continue;
+        var mag=Math.abs(c);
+        var term;
+        if(e===0) term=String(mag);
+        else if(e===1) term=(mag===1?"":mag)+"x";
+        else term=(mag===1?"":mag)+"x"+sup(e);
+        parts.push({neg:c<0, term:term});
+      }
+      if(!parts.length) return "0";
+      var s=(parts[0].neg?"− ":"")+parts[0].term;
+      for(var j=1;j<parts.length;j++) s+=" "+(parts[j].neg?"−":"+")+" "+parts[j].term;
+      return s;
+    }
+    function polyCaret(map){
+      var exps=Object.keys(map).map(Number).sort(function(a,b){return b-a;});
+      var parts=[];
+      for(var i=0;i<exps.length;i++){
+        var e=exps[i], c=map[e]; if(!c) continue;
+        var mag=Math.abs(c), term;
+        if(e===0) term=String(mag);
+        else if(e===1) term=(mag===1?"":mag)+"x";
+        else term=(mag===1?"":mag)+"x^"+e;
+        parts.push((c<0?"-":"+")+term);
+      }
+      if(!parts.length) return "0";
+      var s=parts.join(""); if(s.charAt(0)==="+") s=s.slice(1);
+      return s;
+    }
+
+    /* ---------- Answer checking: numeric, fractions, exact forms, and polynomials in x ---------- */
+    function norm(s){
+      if(s==null) return "";
+      s=String(s).trim().toLowerCase();
+      s=s.replace(/π/g,"pi").replace(/√/g,"sqrt").replace(/∫/g,"int").replace(/∞/g,"inf")
+           .replace(/θ/g,"theta").replace(/−/g,"-").replace(/–/g,"-").replace(/·/g,"*").replace(/×/g,"*")
+           .replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/⁰/g,"^0").replace(/¹/g,"^1")
+           .replace(/\|/g,"");
+      s=s.replace(/\s+/g,"").replace(/\*/g,"");
+      s=s.replace(/^x=/,"").replace(/^y=/,"").replace(/^f'\(x\)=/,"").replace(/^f\(x\)=/,"").replace(/^f'(x)=/,"");
+      s=s.replace(/[()]/g,"");
+      return s;
+    }
+    function numericValue(raw){
+      var s=String(raw).trim().toLowerCase().replace(/\s+/g,"").replace(/,/g,"")
+        .replace(/π/g,"pi").replace(/√/g,"sqrt").replace(/−/g,"-");
+      var v=null, m;
+      if((m=s.match(/^(-?\d*\.?\d*)pi$/))){ v=(m[1]===""||m[1]==="-"?(m[1]==="-"?-1:1):parseFloat(m[1]))*Math.PI; }
+      else if((m=s.match(/^(-?\d*\.?\d*)pi\/(\d+\.?\d*)$/))){ v=(m[1]===""?1:parseFloat(m[1]))*Math.PI/parseFloat(m[2]); }
+      else if((m=s.match(/^pi\/(\d+\.?\d*)$/))){ v=Math.PI/parseFloat(m[1]); }
+      else if((m=s.match(/^(-?\d*\.?\d*)sqrt(\d+\.?\d*)$/))){ v=(m[1]===""||m[1]==="-"?(m[1]==="-"?-1:1):parseFloat(m[1]))*Math.sqrt(parseFloat(m[2])); }
+      else if((m=s.match(/^sqrt(\d+\.?\d*)\/(\d+\.?\d*)$/))){ v=Math.sqrt(parseFloat(m[1]))/parseFloat(m[2]); }
+      else if((m=s.match(/^(-?\d+\.?\d*)\/(-?\d+\.?\d*)$/))){ var b=parseFloat(m[2]); if(b!==0) v=parseFloat(m[1])/b; }
+      else { var p=parseFloat(s); if(!isNaN(p) && /^-?\d*\.?\d+$/.test(s)) v=p; }
+      return v;
+    }
+    /* Parse a polynomial in x into {exp: coeff}. Returns null if the string is not a pure polynomial. */
+    function parsePoly(raw){
+      var s=String(raw).trim().toLowerCase().replace(/\s+/g,"")
+        .replace(/−/g,"-").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4").replace(/\*/g,"");
+      if(!s || /[^0-9x+\-^\/\.]/.test(s)) return null;
+      if(s.indexOf("x")===-1){ var c=numericValue(s); return c===null?null:{0:c}; }
+      var terms=s.match(/[+-]?[^+-]+/g);
+      if(!terms) return null;
+      var map={};
+      for(var i=0;i<terms.length;i++){
+        var t=terms[i], m, coeff, exp;
+        if((m=t.match(/^([+-]?[\d\.]*(?:\/[\d\.]+)?)x\^(\d+)$/))){ coeff=m[1]; exp=parseInt(m[2],10); }
+        else if((m=t.match(/^([+-]?[\d\.]*(?:\/[\d\.]+)?)x$/))){ coeff=m[1]; exp=1; }
+        else if((m=t.match(/^([+-]?[\d\.]+(?:\/[\d\.]+)?)$/))){ coeff=m[1]; exp=0; }
+        else return null;
+        var cv;
+        if(coeff===""||coeff==="+") cv=1; else if(coeff==="-") cv=-1;
+        else { cv=numericValue(coeff.charAt(0)==="+"?coeff.slice(1):coeff); if(cv===null) return null; }
+        map[exp]=(map[exp]||0)+cv;
+      }
+      return map;
+    }
+    function polyEqual(a,b){
+      if(!a||!b) return false;
+      var keys={}, k;
+      for(k in a) keys[k]=1; for(k in b) keys[k]=1;
+      for(k in keys){ if(Math.abs((a[k]||0)-(b[k]||0))>0.001) return false; }
+      return true;
+    }
+    function checkAnswer(p, raw){
+      if(!raw || !String(raw).trim()) return false;
+      var n=norm(raw);
+      if(p.answerAlt){ for(var i=0;i<p.answerAlt.length;i++){ if(n===norm(p.answerAlt[i])) return true; } }
+      if(n===norm(p.answerDisplay)) return true;
+      /* Polynomial equivalence: term order and spacing do not matter */
+      var expMap=parsePoly(p.answerDisplay);
+      if(expMap){ var userMap=parsePoly(raw); if(userMap && polyEqual(expMap,userMap)) return true; }
+      if(p.answerAlt){ for(var j=0;j<p.answerAlt.length;j++){ var am=parsePoly(p.answerAlt[j]); if(am){ var um=parsePoly(raw); if(um && polyEqual(am,um)) return true; } } }
+      var val=numericValue(raw);
+      if(val!==null && p.numericAnswer!==null && p.numericAnswer!==undefined){
+        return Math.abs(val-p.numericAnswer)<0.02;
+      }
+      return false;
+    }
+
+    /* ---------- ALGEBRA EASY: small numbers, conceptual twists ---------- */
+    function algebraEasy(rng, idx){
+      var type=idx%6;
+      if(type===0){ var a=pickInt(rng,2,5), c=pickInt(rng,1,3); if(c>=a) c=a-1; var x=pickInt(rng,-4,6); if(x===0) x=3; var b=pickInt(rng,-6,8), d=a*x+b-c*x;
+        return { topic:"Linear equation, both sides", prompt:a+"x "+signed(b)+" = "+c+"x "+signed(d), subPrompt:"Solve for x. The trap is collecting x terms, not the arithmetic.", answerDisplay:"x = "+x, numericAnswer:x,
+          steps:["Subtract "+c+"x from both sides: "+(a-c)+"x "+signed(b)+" = "+d,"Move the constant: "+(a-c)+"x = "+(d-b),"Divide by "+(a-c)+": x = "+x], hint:"Collect x on one side first, then constants, then divide." }; }
+      if(type===1){ var a2=pickInt(rng,2,3), b2=pickInt(rng,1,4), xx=pickInt(rng,2,3), ans=a2*xx+b2;
+        return { topic:"Inverse function value", prompt:"f(x) = "+a2+"x + "+b2+". Find f⁻¹("+ans+")", subPrompt:"Concept: run f backwards. Undo the + "+b2+" first, then undo the × "+a2+".", answerDisplay:String(xx), numericAnswer:xx,
+          steps:["f⁻¹ undoes f in reverse order: subtract "+b2+", then divide by "+a2,"("+ans+" − "+b2+") / "+a2+" = "+(ans-b2)+"/"+a2+" = "+xx,"Check: f("+xx+") = "+a2+"·"+xx+" + "+b2+" = "+ans], hint:"Inverse means backwards: last operation done is the first one undone." }; }
+      if(type===2){ var c2=pickInt(rng,1,4), k=pickInt(rng,2,3), larger=c2+k;
+        return { topic:"Absolute value, larger solution", prompt:"|x − "+c2+"| = "+k, subPrompt:"Give the larger of the two solutions. Concept: distance from "+c2+" on the number line.", answerDisplay:String(larger), numericAnswer:larger,
+          steps:["|x − "+c2+"| = "+k+" means x is "+k+" units from "+c2,"Two solutions: "+c2+" − "+k+" = "+(c2-k)+" and "+c2+" + "+k+" = "+larger,"Larger is "+larger], hint:"Absolute value is distance. There are always two points at a given distance." }; }
+      if(type===3){ var m1=pickInt(rng,2,4), neg=-1/m1;
+        return { topic:"Perpendicular slope", prompt:"A line has slope "+m1+". What is the slope of a line perpendicular to it?", subPrompt:"Leave it as a fraction. Concept: flip and negate.", answerDisplay:fracStr(-1,m1), numericAnswer:neg, exact:true,
+          steps:["Perpendicular slopes are negative reciprocals","Flip "+m1+" to 1/"+m1+", then negate: −1/"+m1+" = "+fracStr(-1,m1)], hint:"Two moves: reciprocal, then opposite sign. Doing only one of them is the classic miss." }; }
+      if(type===4){ var p=pickInt(rng,2,4), q=pickInt(rng,2,5), inner=p+1, ans4=inner*inner+q;
+        return { topic:"Composition, order matters", prompt:"f(x) = x² + "+q+", g(x) = x + 1. Find f(g("+p+"))", subPrompt:"Inside function first. f(g(x)) is not g(f(x)).", answerDisplay:String(ans4), numericAnswer:ans4,
+          steps:["g("+p+") = "+p+" + 1 = "+inner,"f("+inner+") = "+inner+"² + "+q+" = "+(inner*inner)+" + "+q+" = "+ans4], hint:"Work from the inside out. The outside function goes last." }; }
+      var c5=pickInt(rng,2,5), ans5=-pickInt(rng,2,5), rhs5=-ans5+c5;
+      return { topic:"Equation, negative coefficient", prompt:"−x + "+c5+" = "+rhs5, subPrompt:"Solve for x. Concept: dividing by −1 flips every sign.", answerDisplay:"x = "+ans5, numericAnswer:ans5,
+        steps:["Subtract "+c5+": −x = "+(rhs5-c5),"Divide by −1 (flip the sign): x = "+ans5,"Check: −("+ans5+") + "+c5+" = "+(-ans5+c5)+" = "+rhs5], hint:"Isolate −x first, then flip the sign at the end." };
+    }
+
+    /* ---------- ALGEBRA HARD ---------- */
+    function algebraHard(rng, idx){
+      var type=idx%5;
+      if(type===0){ var r1=-pickInt(rng,2,4), r2=pickInt(rng,3,6); var b=-(r1+r2), c=r1*r2, larger=r2;
+        return { topic:"Quadratic, larger root", prompt:"x² "+signed(b)+"x "+signed(c)+" = 0", subPrompt:"Find the larger root. c is negative, so the roots have opposite signs.", answerDisplay:String(larger), numericAnswer:larger,
+          steps:["Two numbers multiply to "+c+" and add to "+b+": "+r1+" and "+r2,"Factors as (x "+signed(-r1)+")(x "+signed(-r2)+") = 0","Roots: "+r1+" and "+r2+". Larger is "+larger], hint:"Negative c means one positive and one negative root." }; }
+      if(type===1){ var x=pickInt(rng,2,5), y=pickInt(rng,2,4); var a1=pickInt(rng,2,3), b1=pickInt(rng,1,3), a2=pickInt(rng,1,3), b2=-pickInt(rng,2,3), c1=a1*x+b1*y, c2=a2*x+b2*y;
+        return { topic:"System of equations", prompt:a1+"x + "+b1+"y = "+c1+"  and  "+a2+"x "+signed(b2)+"y = "+c2, subPrompt:"Find x. Small numbers, but elimination needs a multiplier.", answerDisplay:"x = "+x, numericAnswer:x,
+          steps:["Scale one equation so a variable cancels, then add","Solving gives y = "+y,"Back-substitute: "+a1+"x + "+b1+"("+y+") = "+c1+", so x = "+x], hint:"Line up a cancellation first. Do not try to solve both at once." }; }
+      if(type===2){ var aa=pickInt(rng,2,3), bb=pickInt(rng,1,4), cc=pickInt(rng,2,5), xv=pickInt(rng,2,4), total=aa*(xv+bb)-cc;
+        return { topic:"Equation with parentheses", prompt:aa+"(x + "+bb+") − "+cc+" = "+total, subPrompt:"Solve for x. Undo in reverse order of operations.", answerDisplay:"x = "+xv, numericAnswer:xv,
+          steps:["Add "+cc+" to both sides: "+aa+"(x + "+bb+") = "+(total+cc),"Divide by "+aa+": x + "+bb+" = "+((total+cc)/aa),"Subtract "+bb+": x = "+xv], hint:"Undo the outermost operation first." }; }
+      if(type===3){ var f=pickInt(rng,2,3), g1=pickInt(rng,1,3), pt=pickInt(rng,1,3), gv=f*pt+g1, ans3=gv*gv;
+        return { topic:"Composition squared", prompt:"f(x) = "+f+"x + "+g1+", g(x) = x². Find g(f("+pt+"))", subPrompt:"f first this time, then square. Order is the whole problem.", answerDisplay:String(ans3), numericAnswer:ans3,
+          steps:["f("+pt+") = "+f+"·"+pt+" + "+g1+" = "+gv,"g("+gv+") = "+gv+"² = "+ans3], hint:"Read g(f(x)) from the inside: f is inside, so f goes first." }; }
+      var base=pickInt(rng,2,3), n=pickInt(rng,3,4), sum=0, term=base; for(var i=0;i<n;i++){ sum+=term; term*=base; }
+      return { topic:"Geometric sum, small ratio", prompt:base+" + "+(base*base)+" + "+(base*base*base)+(n===4?" + "+(base*base*base*base):"")+" = ?", subPrompt:n+" terms, ratio "+base+". Use the pattern, not brute force.", answerDisplay:String(sum), numericAnswer:sum,
+        steps:["Each term multiplies by "+base,"Add them: the total is "+sum], hint:"Write each power out, then add. The terms grow fast even with a small ratio." };
+    }
+
+    /* ---------- ALGEBRA 2 EASY ---------- */
+    function algebra2Easy(rng, idx){
+      var type=idx%6;
+      if(type===0){ var base=pick(rng,[2,3]), ae=pickInt(rng,3,5), val=Math.pow(base,ae);
+        return { topic:"Logarithm as exponent", prompt:"log base "+base+"("+val+") = ?", subPrompt:"A log is an exponent in disguise. Ask: "+base+" to what power gives "+val+"?", answerDisplay:String(ae), numericAnswer:ae,
+          steps:[base+"² = "+(base*base)+", "+base+"³ = "+Math.pow(base,3)+(ae>3?", "+base+"⁴ = "+Math.pow(base,4):"")+(ae>4?", "+base+"⁵ = "+Math.pow(base,5):""),"So the exponent is "+ae], hint:"Count the multiplications." }; }
+      if(type===1){ var a=pickInt(rng,2,4), b2=pickInt(rng,2,5), c2=pickInt(rng,1,4), x=pickInt(rng,2,3), ans=a*x*x-b2*x+c2;
+        return { topic:"Function value, quadratic", prompt:"f(x) = "+a+"x² − "+b2+"x + "+c2+", find f("+x+")", answerDisplay:String(ans), numericAnswer:ans,
+          steps:["f("+x+") = "+a+"("+ (x*x) +") − "+b2+"("+x+") + "+c2,"= "+(a*x*x)+" − "+(b2*x)+" + "+c2+" = "+ans], hint:"Square, multiply each term, then combine. Watch the minus on the middle term." }; }
+      if(type===2){ var a3=pickInt(rng,3,5), b3=pickInt(rng,2,4), c3=pickInt(rng,1,3), e3=a3+b3-c3;
+        return { topic:"Exponent rules combined", prompt:"x^"+a3+" · x^"+b3+" / x^"+c3+" = x^?", subPrompt:"Two rules at once: add on multiply, subtract on divide.", answerDisplay:String(e3), numericAnswer:e3,
+          steps:["Multiply: "+a3+" + "+b3+" = "+(a3+b3),"Divide: "+(a3+b3)+" − "+c3+" = "+e3], hint:"Same base: exponents add when multiplying, subtract when dividing." }; }
+      if(type===3){ var rads=[[18,3,2],[20,2,5],[27,3,3],[32,4,2],[45,3,5],[48,4,3],[50,5,2],[12,2,3]]; var rd=pick(rng,rads);
+        return { topic:"Simplify a radical", prompt:"Simplify √"+rd[0], subPrompt:"Form a√b, like 3√2", answerDisplay:rd[1]+"√"+rd[2], numericAnswer:null, exact:true,
+          answerAlt:[rd[1]+"sqrt"+rd[2]],
+          steps:["Biggest square factor: "+rd[0]+" = "+(rd[1]*rd[1])+" · "+rd[2],"√"+rd[0]+" = "+rd[1]+"√"+rd[2]], hint:"Find the largest perfect square that divides "+rd[0]+"." }; }
+      if(type===4){ var lg=pick(rng,[{p:"log(100)",a:2},{p:"log(1000)",a:3},{p:"ln(e)",a:1},{p:"ln(e²)",a:2},{p:"log₂(8)",a:3},{p:"log₃(27)",a:3}]);
+        return { topic:"Log facts", prompt:lg.p+" = ?", subPrompt:"Base 10 for log, base e for ln, subscript gives the base otherwise.", answerDisplay:String(lg.a), numericAnswer:lg.a,
+          steps:["Rewrite as an exponent question and solve","= "+lg.a], hint:"log asks for the exponent. ln is just log base e." }; }
+      var a5=pickInt(rng,2,3), x5=pickInt(rng,2,3), ans5=a5*x5*x5;
+      return { topic:"Composition with square", prompt:"f(x) = "+a5+"x, g(x) = x². Find g(f("+x5+"))", subPrompt:"f is inside, so f goes first, then square.", answerDisplay:String(ans5), numericAnswer:ans5,
+        steps:["f("+x5+") = "+a5+"·"+x5+" = "+(a5*x5),"g("+(a5*x5)+") = "+(a5*x5)+"² = "+ans5], hint:"Inside first. Squaring happens last." };
+    }
+
+    /* ---------- ALGEBRA 2 HARD ---------- */
+    function algebra2Hard(rng, idx){
+      var type=idx%5;
+      if(type===0){ var a=pickInt(rng,2,3), b=pickInt(rng,1,3), c=pickInt(rng,1,3), d=pickInt(rng,1,3), real=a*c-b*d;
+        return { topic:"Complex, real part", prompt:"("+a+" + "+b+"i)("+c+" + "+d+"i)", subPrompt:"Real part only. The trap: i² = −1 flips the sign of the b·d term.", answerDisplay:String(real), numericAnswer:real,
+          steps:["Real pieces: "+a+"·"+c+" = "+(a*c)+" and ("+b+"i)("+d+"i) = "+(b*d)+"i² = −"+(b*d),"Real part = "+(a*c)+" − "+(b*d)+" = "+real], hint:"i² = −1. That sign flip is the concept." }; }
+      if(type===1){ var bx=pick(rng,[2,3]), x=pickInt(rng,4,5), val=Math.pow(bx,x);
+        return { topic:"Exponential equation", prompt:bx+"^x = "+val, subPrompt:"Solve for x by building the power table.", answerDisplay:"x = "+x, numericAnswer:x,
+          steps:["Multiply by "+bx+" repeatedly until you reach "+val,""+val+" = "+bx+"^"+x+", so x = "+x], hint:"Do not guess. Build the table." }; }
+      if(type===2){ var r=pickInt(rng,2,4), r2=pickInt(rng,5,7), acoef=pickInt(rng,2,3), s=r+r2;
+        return { topic:"Sum of roots, Vieta", prompt:acoef+"x² − "+(acoef*s)+"x + "+(acoef*r*r2)+" = 0", subPrompt:"Sum of the roots. Concept: divide out the leading coefficient first.", answerDisplay:String(s), numericAnswer:s,
+          steps:["Vieta: sum = −b/a = "+(acoef*s)+"/"+acoef+" = "+s,"Check: roots are "+r+" and "+r2], hint:"Sum of roots is −b/a, not just −b." }; }
+      if(type===3){ var aa=pickInt(rng,2,3), bb2=pickInt(rng,1,3), cc2=pickInt(rng,1,3), pt=pickInt(rng,2,3), innerV=aa*pt-cc2, ans2=innerV*innerV+bb2;
+        return { topic:"Composition with a quadratic", prompt:"f(x) = x² + "+bb2+", g(x) = "+aa+"x − "+cc2+", find (f∘g)("+pt+")", answerDisplay:String(ans2), numericAnswer:ans2,
+          steps:["g("+pt+") = "+aa+"·"+pt+" − "+cc2+" = "+innerV,"f("+innerV+") = "+innerV+"² + "+bb2+" = "+ans2], hint:"Inside first, square last." }; }
+      var k=pickInt(rng,2,4);
+      return { topic:"Log property, power rule", prompt:"ln(x^"+k+") = ? ln(x)", subPrompt:"What coefficient moves in front? Log power rule.", answerDisplay:String(k), numericAnswer:k,
+        steps:["Power rule for logs: the exponent drops down in front","ln(x^"+k+") = "+k+" ln(x)"], hint:"Exponents inside a log become coefficients in front." };
+    }
+
+    /* ---------- PRECALC EASY ---------- */
+    function precalcEasy(rng, idx){
+      var type=idx%6;
+      if(type===0){
+        var choices=[
+          { fn:"sin", arg:"π/6", disp:"1/2", val:0.5 },
+          { fn:"cos", arg:"2π/3", disp:"-1/2", val:-0.5 },
+          { fn:"sin", arg:"3π/4", disp:"√2/2", val:Math.SQRT1_2 },
+          { fn:"cos", arg:"5π/6", disp:"-√3/2", val:-0.8660254 },
+          { fn:"sin", arg:"2π/3", disp:"√3/2", val:0.8660254 },
+          { fn:"tan", arg:"π/3", disp:"√3", val:1.7320508 },
+          { fn:"cos", arg:"3π/4", disp:"-√2/2", val:-Math.SQRT1_2 },
+          { fn:"sin", arg:"5π/6", disp:"1/2", val:0.5 },
+          { fn:"tan", arg:"π/6", disp:"√3/3", val:0.5773503 },
+          { fn:"cos", arg:"π/3", disp:"1/2", val:0.5 }
+        ];
+        var c=pick(rng,choices);
+        return { topic:"Special angle, exact", prompt:c.fn+"("+c.arg+") = ?", subPrompt:"Exact value. Reference angle gives the size, quadrant gives the sign.", answerDisplay:c.disp, numericAnswer:c.val, exact:true,
+          steps:["Reference angle gives the magnitude","Quadrant fixes the sign","= "+c.disp], hint:"Size from the reference angle, sign from the quadrant." };
+      }
+      if(type===1){ var a1=pickInt(rng,-2,4), d=pickInt(rng,2,4), n=pickInt(rng,6,9), ans=a1+(n-1)*d;
+        return { topic:"Arithmetic sequence term", prompt:"a₁ = "+a1+", d = "+d+". Find a"+n, subPrompt:"Use aₙ = a₁ + (n−1)d. The n−1 is the concept.", answerDisplay:String(ans), numericAnswer:ans,
+          steps:["a"+n+" = "+a1+" + ("+n+"−1)("+d+") = "+a1+" + "+((n-1)*d)+" = "+ans], hint:"It is (n−1) steps of size d, not n steps." }; }
+      if(type===2){ var x=pickInt(rng,2,3), b2=pickInt(rng,2,3), ans=x*x*x-b2*x+1;
+        return { topic:"Function value, cubic", prompt:"f(x) = x³ − "+b2+"x + 1, find f("+x+")", answerDisplay:String(ans), numericAnswer:ans,
+          steps:["Cube: "+x+"³ = "+(x*x*x)+". Middle term: "+b2+"·"+x+" = "+(b2*x),"f("+x+") = "+(x*x*x)+" − "+(b2*x)+" + 1 = "+ans], hint:"Cube first, then combine." }; }
+      if(type===3){
+        var conv=[ [90,"π/2",Math.PI/2],[135,"3π/4",3*Math.PI/4],[210,"7π/6",7*Math.PI/6],[240,"4π/3",4*Math.PI/3],[300,"5π/3",5*Math.PI/3],[225,"5π/4",5*Math.PI/4],[120,"2π/3",2*Math.PI/3],[150,"5π/6",5*Math.PI/6] ];
+        var cv=pick(rng,conv);
+        return { topic:"Degrees to radians, exact", prompt:cv[0]+"° = how many radians?", subPrompt:"Answer in terms of π.", answerDisplay:cv[1], numericAnswer:cv[2], exact:true,
+          steps:["Multiply by π/180 and reduce","= "+cv[1]], hint:"180° = π is the anchor. Reduce the fraction." };
+      }
+      if(type===4){ var B=pick(rng,[2,3,4]), per=fracStr(2,B);
+        var dispP = B===2 ? "π" : "2π/"+B;
+        return { topic:"Period of sin(Bx)", prompt:"y = sin("+B+"x) has period = ?", subPrompt:"In terms of π. Concept: period = 2π/B.", answerDisplay:dispP, numericAnswer:2*Math.PI/B, exact:true, answerAlt:[dispP, "2π/"+B],
+          steps:["Period = 2π/B = 2π/"+B+" = "+dispP], hint:"Bigger B means the graph squeezes, so the period shrinks." }; }
+      var ko=pick(rng,[ {k:"1/2", B:0.5, disp:"4π"}, {k:"2/3", B:2/3, disp:"3π"}, {k:"1/3", B:1/3, disp:"6π"} ]);
+      return { topic:"Period, fractional B", prompt:"y = sin("+ko.k+"x) has period = ?", subPrompt:"In terms of π. Dividing by a fraction flips it.", answerDisplay:ko.disp, numericAnswer:2*Math.PI/ko.B, exact:true,
+        steps:["Period = 2π / ("+ko.k+") = "+ko.disp], hint:"2π divided by a fraction: flip and multiply." };
+    }
+
+    /* ---------- PRECALC HARD ---------- */
+    function precalcHard(rng, idx){
+      var type=idx%6;
+      if(type===0){ var a1=pickInt(rng,2,3), n=pickInt(rng,4,5), sum=a1*(Math.pow(2,n)-1);
+        return { topic:"Geometric series, r = 2", prompt:"Sum: "+a1+" + "+(a1*2)+" + "+(a1*4)+" + … ("+n+" terms, r = 2)", subPrompt:"Use Sₙ = a(rⁿ − 1)/(r − 1).", answerDisplay:String(sum), numericAnswer:sum,
+          steps:["S = "+a1+"(2^"+n+" − 1)/(2 − 1) = "+a1+" × "+(Math.pow(2,n)-1)+" = "+sum], hint:"Formula first. Listing terms works too at this size if you are careful." }; }
+      if(type===1){
+        var opts=[ [120,"cos","-1/2"],[135,"cos","-√2/2"],[150,"sin","1/2"],[120,"sin","√3/2"],[180,"cos","-1"] ]; var o=pick(rng,opts);
+        return { topic:"Trig equation, quadrant II", prompt:o[1]+"(x) = "+o[2]+". Find x in [0°, 180°]", subPrompt:"Degrees. Reference angle, then place it in quadrant II.", answerDisplay:String(o[0]), numericAnswer:o[0],
+          steps:["Reference angle from the special values, then 180° minus reference",o[1]+"("+o[0]+"°) = "+o[2]], hint:"Quadrant II means 180° minus the reference angle." }; }
+      if(type===2){ var ph=pick(rng,[{d:"π/2",fn:"sin(x + π/2)",a:"cos(x)"},{d:"π",fn:"sin(x + π)",a:"-sin(x)"},{d:"π/2",fn:"cos(x + π/2)",a:"-sin(x)"}]);
+        return { topic:"Phase shift identity", prompt:ph.fn+" = ?", subPrompt:"Which single trig function is this equal to? Think unit circle shift.", answerDisplay:ph.a, numericAnswer:null, exact:true, answerAlt:[ph.a],
+          steps:["Shifting by "+ph.d+" moves the graph to a cofunction or a negation",ph.fn+" = "+ph.a], hint:"Picture the unit circle rotated by "+ph.d+"." }; }
+      if(type===3){ var base=pick(rng,[2,3]), exp=pickInt(rng,3,4), val=Math.pow(base,exp);
+        return { topic:"Log equation", prompt:"log base "+base+" of x = "+exp+". Find x", answerDisplay:String(val), numericAnswer:val,
+          steps:["Exponential form: x = "+base+"^"+exp+" = "+val], hint:"Flip the log into an exponent." }; }
+      if(type===4){ var triples=[[3,4,5],[6,8,10],[5,12,13],[8,15,17]]; var t=pick(rng,triples);
+        return { topic:"Vector magnitude", prompt:"Vector ⟨"+t[0]+", "+t[1]+"⟩: find its magnitude", answerDisplay:String(t[2]), numericAnswer:t[2],
+          steps:["√("+t[0]+"² + "+t[1]+"²) = √("+(t[0]*t[0]+t[1]*t[1])+") = "+t[2]], hint:"Square both, add, root. It lands on a whole number." }; }
+      var iv=pick(rng,[ ["-1/2","2π/3",2*Math.PI/3,"cos"],["√3/2","π/3",Math.PI/3,"sin"],["-√2/2","3π/4",3*Math.PI/4,"cos"],["1","π/4",Math.PI/4,"tan"] ]);
+      var fnName = iv[3]==="cos" ? "cos⁻¹" : iv[3]==="sin" ? "sin⁻¹" : "tan⁻¹";
+      return { topic:"Inverse trig, radians", prompt:fnName+"("+iv[0]+") = ?", subPrompt:"Angle in radians, in terms of π. Range matters.", answerDisplay:iv[1], numericAnswer:iv[2], exact:true,
+        steps:["Find the angle in the principal range whose "+iv[3]+" is "+iv[0],"Answer: "+iv[1]], hint:"Run the unit circle backwards, and respect the principal range." };
+    }
+
+    /* ---------- PRODUCT RULE ---------- */
+    function productEasy(rng, idx){
+      var type=idx%6;
+      if(type===0){ var a=pickInt(rng,1,3), b=pickInt(rng,1,3);
+        var map={}; map[2]=3; map[1]=2*b; map[0]=a;
+        return { topic:"Product rule, polynomial times linear", prompt:"f(x) = (x² + "+a+")(x + "+b+"), find f'(x)", subPrompt:"Answer as an expression in x. u·v' + v·u', then simplify.", answerDisplay:polyStr(map), numericAnswer:null, exact:true, answerAlt:[polyCaret(map)],
+          steps:["u = x² + "+a+", u' = 2x. v = x + "+b+", v' = 1","f' = 2x(x + "+b+") + (x² + "+a+")·1","Expand: 2x² + "+(2*b)+"x + x² + "+a+" = "+polyStr(map)], hint:"Both halves survive. The second half is just u itself because v' = 1." }; }
+      if(type===1){ var v=pick(rng,[
+          { p:"x · sin(x)", d:"sin(x) + xcos(x)", alts:["sin(x)+xcos(x)","xcos(x)+sin(x)"], s:["u = x, v = sin(x), u' = 1, v' = cos(x)","f' = 1·sin(x) + x·cos(x)"], h:"Derivative of x is 1, so the first term is just sin(x)." },
+          { p:"x · cos(x)", d:"cos(x) − xsin(x)", alts:["cos(x)-xsin(x)","-xsin(x)+cos(x)"], s:["u = x, v = cos(x), u' = 1, v' = −sin(x)","f' = cos(x) − xsin(x). Sign comes from derivative of cos."], h:"Watch the sign: derivative of cos is negative sin." },
+          { p:"x · e^x", d:"e^x(x + 1)", alts:["e^x(x+1)","e^x+xe^x","xe^x+e^x"], s:["u = x, v = e^x, u' = 1, v' = e^x","f' = e^x + x·e^x = e^x(1 + x)"], h:"Factor e^x out at the end. Both terms have it." },
+          { p:"x · ln(x)", d:"ln(x) + 1", alts:["ln(x)+1","1+ln(x)"], s:["u = x, v = ln(x), u' = 1, v' = 1/x","f' = ln(x) + x·(1/x) = ln(x) + 1. The x and 1/x cancel."], h:"The second term collapses: x times 1/x is 1." }
+        ]);
+        return { topic:"Product rule, x times a function", prompt:"d/dx [ "+v.p+" ] = ?", subPrompt:"Answer as an expression in x.", answerDisplay:v.d, numericAnswer:null, exact:true, answerAlt:v.alts, steps:v.s, hint:v.h }; }
+      if(type===2){ var a2=pickInt(rng,1,3), b2=pickInt(rng,1,3);
+        return { topic:"Product rule at x = 0, vanishing term", prompt:"f(x) = (x² + "+a2+")(x + "+b2+"), find f'(0)", subPrompt:"Concept: at x = 0, any term with a factor of x dies. Only one piece survives.", answerDisplay:String(a2), numericAnswer:a2,
+          steps:["f'(x) = 2x(x + "+b2+") + (x² + "+a2+")","At x = 0: first term is 0·"+b2+" = 0. Second term is "+a2,"f'(0) = "+a2], hint:"Plug in 0 early and watch the 2x term vanish." }; }
+      if(type===3){ var a3=pickInt(rng,1,3), b3=pickInt(rng,1,3), c3=pickInt(rng,1,3), d3=pickInt(rng,1,3);
+        var map3={}; map3[1]=2*a3*c3; map3[0]=a3*d3+b3*c3;
+        var linA=(a3===1?"x":a3+"x")+" + "+b3, linB=(c3===1?"x":c3+"x")+" + "+d3;
+        return { topic:"Product rule, linear times linear", prompt:"f(x) = ("+linA+")("+linB+"), find f'(x)", subPrompt:"Expression in x. The derivative of a product of linears is linear, never quadratic. That is the concept.", answerDisplay:polyStr(map3), numericAnswer:null, exact:true, answerAlt:[polyCaret(map3)],
+          steps:["f' = "+a3+"("+linB+") + "+c3+"("+linA+")","= "+(a3*c3)+"x + "+(a3*d3)+" + "+(a3*c3)+"x + "+(b3*c3),"Combine: "+polyStr(map3)], hint:"Degrees drop: linear times linear differentiates to a linear function, not a quadratic." }; }
+      if(type===4){
+        return { topic:"Product rule with e^x, factored", prompt:"d/dx [ x² · e^x ] = ?", subPrompt:"Expression in x. Factored form e^x(x² + 2x) is cleanest, expanded also counts.", answerDisplay:"e^x(x² + 2x)", numericAnswer:null, exact:true, answerAlt:["e^x(x^2+2x)","2xe^x+x^2e^x","x^2e^x+2xe^x"],
+          steps:["u = x², v = e^x, u' = 2x, v' = e^x","f' = 2x·e^x + x²·e^x","Factor e^x: e^x(x² + 2x)"], hint:"e^x is its own derivative, so it factors out of both terms." }; }
+      var a5=pickInt(rng,1,3), b5=pickInt(rng,1,3); if(b5===a5) b5=a5+1;
+      var map5={}; map5[1]=2; map5[0]=a5+b5;
+      return { topic:"Product rule, two binomials", prompt:"f(x) = (x + "+a5+")(x + "+b5+"), find f'(x)", subPrompt:"Expression in x.", answerDisplay:polyStr(map5), numericAnswer:null, exact:true, answerAlt:[polyCaret(map5)],
+        steps:["f' = 1·(x + "+b5+") + (x + "+a5+")·1","= 2x + "+(a5+b5)], hint:"Each derivative is 1, so f' is just the sum of the two factors." };
+    }
+    function productHard(rng, idx){
+      var type=idx%6;
+      if(type===0){
+        return { topic:"Product rule, polynomial times trig", prompt:"d/dx [ x² · sin(x) ] = ?", subPrompt:"Expression in x.", answerDisplay:"2xsin(x) + x²cos(x)", numericAnswer:null, exact:true, answerAlt:["2xsin(x)+x^2cos(x)","x^2cos(x)+2xsin(x)"],
+          steps:["u = x², v = sin(x), u' = 2x, v' = cos(x)","f' = 2x·sin(x) + x²·cos(x)"], hint:"First times derivative of second, plus second times derivative of first." }; }
+      if(type===1){
+        return { topic:"Product rule, sin times cos", prompt:"d/dx [ sin(x) · cos(x) ] = ?", subPrompt:"Expression in x. cos(2x) also counts: it is the same thing.", answerDisplay:"cos²(x) − sin²(x)", numericAnswer:null, exact:true, answerAlt:["cos^2(x)-sin^2(x)","cos(2x)","cos2x","-sin^2(x)+cos^2(x)"],
+          steps:["u = sin(x), v = cos(x), u' = cos(x), v' = −sin(x)","f' = cos(x)·cos(x) + sin(x)·(−sin(x)) = cos²(x) − sin²(x)","That is the double angle identity: cos(2x)"], hint:"Both derivatives are trig. The result is a known identity in disguise." }; }
+      if(type===2){
+        return { topic:"Product plus chain", prompt:"d/dx [ x · sin(x²) ] = ?", subPrompt:"Expression in x. Product rule outside, chain rule inside the sin.", answerDisplay:"sin(x²) + 2x²cos(x²)", numericAnswer:null, exact:true, answerAlt:["sin(x^2)+2x^2cos(x^2)","2x^2cos(x^2)+sin(x^2)"],
+          steps:["u = x, v = sin(x²). v' needs chain rule: cos(x²)·2x","f' = 1·sin(x²) + x·2x·cos(x²) = sin(x²) + 2x²cos(x²)"], hint:"Two rules nested: product on the outside, chain inside v'." }; }
+      if(type===3){ var a=pickInt(rng,1,3);
+        return { topic:"Product rule with e^x, quadratic factor", prompt:"d/dx [ e^x(x² + "+a+") ] = ?", subPrompt:"Expression in x. Factor e^x at the end.", answerDisplay:"e^x(x² + 2x + "+a+")", numericAnswer:null, exact:true, answerAlt:["e^x(x^2+2x+"+a+")","e^x(x²+2x+"+a+")"],
+          steps:["u = e^x, v = x² + "+a+", u' = e^x, v' = 2x","f' = e^x(x² + "+a+") + e^x·2x = e^x(x² + 2x + "+a+")"], hint:"e^x never changes, so it factors out and the polynomial parts add." }; }
+      if(type===4){ var a4=pickInt(rng,2,3), b4=pickInt(rng,2,4), ans4=a4*b4;
+        return { topic:"Triple product at x = 0", prompt:"f(x) = x(x + "+a4+")(x + "+b4+"), find f'(0)", subPrompt:"Concept: product rule for three factors gives three terms, but at x = 0 two of them contain a factor of x and die.", answerDisplay:String(ans4), numericAnswer:ans4,
+          steps:["f' = 1·(x + "+a4+")(x + "+b4+") + x·1·(x + "+b4+") + x(x + "+a4+")·1","At x = 0: term 1 is "+a4+"·"+b4+" = "+ans4+". Terms 2 and 3 have a factor of x, so both are 0","f'(0) = "+ans4], hint:"Only the term where x itself was differentiated survives at x = 0." }; }
+      return { topic:"Product rule with ln", prompt:"d/dx [ x² · ln(x) ] = ?", subPrompt:"Expression in x. One term simplifies hard.", answerDisplay:"x + 2xln(x)", numericAnswer:null, exact:true, answerAlt:["x+2xln(x)","2xln(x)+x"],
+        steps:["u = x², v = ln(x), u' = 2x, v' = 1/x","f' = 2x·ln(x) + x²·(1/x) = 2xln(x) + x"], hint:"x² times 1/x collapses to x." };
+    }
+
+    /* ---------- CHAIN RULE ---------- */
+    function chainEasy(rng, idx){
+      var type=idx%6;
+      if(type===0){ var a=pickInt(rng,2,3), b=pickInt(rng,1,3), n=pick(rng,[2,3]), coeff=n*a;
+        var innerPow = n-1===1 ? "("+a+"x + "+b+")" : "("+a+"x + "+b+")"+sup(n-1);
+        var disp = coeff+innerPow;
+        return { topic:"Chain rule, power of a linear", prompt:"f(x) = ("+a+"x + "+b+")"+sup(n)+", find f'(x)", subPrompt:"Expression in x. Power down in front, then times the inside derivative.", answerDisplay:disp, numericAnswer:null, exact:true, answerAlt:[coeff+"("+a+"x+"+b+")^"+(n-1), coeff+"("+a+"x+"+b+")"+(n-1===1?"":"^"+(n-1))],
+          steps:["Outside: bring "+n+" down, power becomes "+(n-1),"Inside derivative of "+a+"x + "+b+" is "+a,"f' = "+n+"·"+a+"·"+innerPow+" = "+disp], hint:"Three pieces: the power "+n+", the inside to the "+(n-1)+", and the inside derivative "+a+"." }; }
+      if(type===1){ var a1=pickInt(rng,2,4);
+        return { topic:"Chain rule, sin of linear", prompt:"d/dx [ sin("+a1+"x) ] = ?", subPrompt:"Expression in x.", answerDisplay:a1+"cos("+a1+"x)", numericAnswer:null, exact:true, answerAlt:[a1+"cos("+a1+"x)", a1+"cos"+a1+"x"],
+          steps:["Derivative of sin is cos, argument stays","Times inside derivative "+a1+": "+a1+"cos("+a1+"x)"], hint:"Trig changes, argument does not, then multiply by the inside derivative." }; }
+      if(type===2){ var a2=pickInt(rng,2,4);
+        return { topic:"Chain rule, e to a linear", prompt:"d/dx [ e^("+a2+"x) ] = ?", subPrompt:"Expression in x.", answerDisplay:a2+"e^("+a2+"x)", numericAnswer:null, exact:true, answerAlt:[a2+"e^("+a2+"x)", a2+"e^"+a2+"x"],
+          steps:["e to a function copies itself","Times inside derivative "+a2+": "+a2+"e^("+a2+"x)"], hint:"e stays identical. The only work is the times "+a2+"." }; }
+      if(type===3){ var a3=pickInt(rng,2,4);
+        return { topic:"Chain rule, cos sign flip", prompt:"d/dx [ cos("+a3+"x) ] = ?", subPrompt:"Expression in x. Two changes: the function and the sign.", answerDisplay:"-"+a3+"sin("+a3+"x)", numericAnswer:null, exact:true, answerAlt:["-"+a3+"sin("+a3+"x)", "-"+a3+"sin"+a3+"x"],
+          steps:["Derivative of cos is −sin","Times inside derivative "+a3+": −"+a3+"sin("+a3+"x)"], hint:"cos brings a minus sign with it. Do not drop either the sign or the "+a3+"." }; }
+      if(type===4){ var a4=pickInt(rng,1,3);
+        return { topic:"Chain rule, quadratic inside a square", prompt:"d/dx [ (x² + "+a4+")² ] = ?", subPrompt:"Expression in x. Factored form is fine.", answerDisplay:"4x(x² + "+a4+")", numericAnswer:null, exact:true, answerAlt:["4x(x^2+"+a4+")","4x(x²+"+a4+")","4x^3+"+(4*a4)+"x"],
+          steps:["Outside power: 2(x² + "+a4+")","Inside derivative: 2x","Multiply: 4x(x² + "+a4+")"], hint:"2 from the power times 2x from the inside gives the 4x in front." }; }
+      var a5=pickInt(rng,2,3), b5=pickInt(rng,1,3);
+      return { topic:"Chain rule, ln of a linear", prompt:"d/dx [ ln("+a5+"x + "+b5+") ] = ?", subPrompt:"Expression in x, as a fraction.", answerDisplay:a5+"/("+a5+"x + "+b5+")", numericAnswer:null, exact:true, answerAlt:[a5+"/("+a5+"x+"+b5+")"],
+        steps:["Derivative of ln(u) is u'/u","u' = "+a5+", u = "+a5+"x + "+b5,"f' = "+a5+"/("+a5+"x + "+b5+")"], hint:"For ln, the answer is inside derivative over the inside itself." };
+    }
+    function chainHard(rng, idx){
+      var type=idx%6;
+      if(type===0){
+        return { topic:"Chain rule, sin of x squared", prompt:"d/dx [ sin(x²) ] = ?", subPrompt:"Expression in x.", answerDisplay:"2xcos(x²)", numericAnswer:null, exact:true, answerAlt:["2xcos(x^2)","2xcosx^2"],
+          steps:["Outside: cos(x²), argument unchanged","Inside derivative: 2x","f' = 2xcos(x²)"], hint:"The inside is x² now, not a linear. Its derivative is 2x, a variable." }; }
+      if(type===1){
+        return { topic:"Chain rule, e to x squared", prompt:"d/dx [ e^(x²) ] = ?", subPrompt:"Expression in x.", answerDisplay:"2xe^(x²)", numericAnswer:null, exact:true, answerAlt:["2xe^(x^2)","2xe^x^2"],
+          steps:["e copies itself: e^(x²)","Times inside derivative 2x: 2xe^(x²)"], hint:"Same pattern as sin(x²): outside copies, inside gives 2x." }; }
+      if(type===2){
+        return { topic:"Chain rule, trig squared", prompt:"d/dx [ (sin x)² ] = ?", subPrompt:"Expression in x. sin(2x) also counts.", answerDisplay:"2sin(x)cos(x)", numericAnswer:null, exact:true, answerAlt:["2sin(x)cos(x)","2sinxcosx","sin(2x)"],
+          steps:["Outside is a power: 2(sin x)","Inside derivative: cos(x)","f' = 2sin(x)cos(x), which is sin(2x)"], hint:"Here the power is outside and the trig is inside. Read the layers in order." }; }
+      if(type===3){ var a=pickInt(rng,1,3);
+        return { topic:"Chain rule, ln of a quadratic", prompt:"d/dx [ ln(x² + "+a+") ] = ?", subPrompt:"Expression in x, as a fraction.", answerDisplay:"2x/(x² + "+a+")", numericAnswer:null, exact:true, answerAlt:["2x/(x^2+"+a+")"],
+          steps:["ln(u) gives u'/u","u' = 2x, u = x² + "+a,"f' = 2x/(x² + "+a+")"], hint:"Numerator is the derivative of the denominator. That pattern is worth memorizing." }; }
+      if(type===4){ var a4=pickInt(rng,1,2), b4=pickInt(rng,1,2), inside=a4+b4, ans=3*inside*inside*a4;
+        return { topic:"Chain rule cubed, evaluated", prompt:"f(x) = ("+a4+"x + "+b4+")³, find f'(1)", subPrompt:"A number this time. Three factors multiply together.", answerDisplay:String(ans), numericAnswer:ans,
+          steps:["f'(x) = 3("+a4+"x + "+b4+")² · "+a4,"At x = 1: inside = "+inside+", squared is "+(inside*inside),"f'(1) = 3 · "+(inside*inside)+" · "+a4+" = "+ans], hint:"Power, inside squared, inside derivative. Multiply all three." }; }
+      var a5=pickInt(rng,1,2), b5=pickInt(rng,1,3);
+      return { topic:"Chain rule, two layers deep", prompt:"d/dx [ (("+ "x + "+a5+")² + "+b5+")² ] = ?", subPrompt:"Expression in x. The chain has two links: square inside a square.", answerDisplay:"4(x + "+a5+")((x + "+a5+")² + "+b5+")", numericAnswer:null, exact:true, answerAlt:["4(x+"+a5+")((x+"+a5+")^2+"+b5+")","4(x+"+a5+")((x+"+a5+")²+"+b5+")"],
+        steps:["Outermost power: 2((x + "+a5+")² + "+b5+")","Next layer derivative: 2(x + "+a5+") · 1","Multiply both links: 4(x + "+a5+")((x + "+a5+")² + "+b5+")"], hint:"Peel one layer at a time and multiply every link. Missing the middle link is the trap." };
+    }
+
+    /* ---------- QUOTIENT RULE ---------- */
+    function quotientEasy(rng, idx){
+      var type=idx%6;
+      if(type===0){ var a=pickInt(rng,2,3), b=pickInt(rng,1,3), c=pickInt(rng,1,3), num=a*c-b;
+        if(num===0){ b=b+1; num=a*c-b; }
+        return { topic:"Quotient rule, linear over linear", prompt:"f(x) = ("+a+"x + "+b+") / (x + "+c+"), find f'(x)", subPrompt:"Expression in x. Concept: the x terms in the numerator cancel, leaving a constant on top.", answerDisplay:num+"/(x + "+c+")²", numericAnswer:null, exact:true, answerAlt:[num+"/(x+"+c+")^2", num+"/(x+"+c+")²"],
+          steps:["Numerator of f': "+a+"(x + "+c+") − ("+a+"x + "+b+")·1 = "+a+"x + "+(a*c)+" − "+a+"x − "+b+" = "+num,"The x terms cancel. Denominator: (x + "+c+")²","f' = "+num+"/(x + "+c+")²"], hint:"Expand the top carefully: the "+a+"x terms are supposed to cancel." }; }
+      if(type===1){ var a1=pickInt(rng,1,3);
+        return { topic:"Quotient rule, x over x plus a", prompt:"f(x) = x / (x + "+a1+"), find f'(x)", subPrompt:"Expression in x.", answerDisplay:a1+"/(x + "+a1+")²", numericAnswer:null, exact:true, answerAlt:[a1+"/(x+"+a1+")^2", a1+"/(x+"+a1+")²"],
+          steps:["u = x, u' = 1. v = x + "+a1+", v' = 1","Top: 1·(x + "+a1+") − x·1 = "+a1,"f' = "+a1+"/(x + "+a1+")²"], hint:"Top collapses to just the constant "+a1+"." }; }
+      if(type===2){ var a2=pickInt(rng,1,3);
+        return { topic:"Quotient rule, one over a linear", prompt:"f(x) = 1 / (x + "+a2+"), find f'(x)", subPrompt:"Expression in x. Numerator of f' is just −v'.", answerDisplay:"-1/(x + "+a2+")²", numericAnswer:null, exact:true, answerAlt:["-1/(x+"+a2+")^2","-1/(x+"+a2+")²"],
+          steps:["u = 1, u' = 0. v = x + "+a2+", v' = 1","Top: 0·v − 1·1 = −1","f' = −1/(x + "+a2+")²"], hint:"A constant on top still needs the quotient rule, and the answer is negative." }; }
+      if(type===3){ var b3=pickInt(rng,1,2), d3=b3+pickInt(rng,1,2), num3=d3-b3, den3=d3*d3;
+        return { topic:"Quotient rule evaluated at 0", prompt:"f(x) = (x + "+b3+") / (x + "+d3+"), find f'(0)", subPrompt:"A reduced fraction. At x = 0 the formula collapses to constants.", answerDisplay:fracStr(num3,den3), numericAnswer:num3/den3, exact:true,
+          steps:["f'(x) = (1·(x + "+d3+") − (x + "+b3+")·1) / (x + "+d3+")² = "+num3+" / (x + "+d3+")²","At x = 0: denominator is "+d3+"² = "+den3,"f'(0) = "+fracStr(num3,den3)], hint:"The numerator of f' is the constant "+num3+" everywhere. Only the denominator changes." }; }
+      if(type===4){ var a4=pickInt(rng,2,4), b4=pickInt(rng,1,3);
+        return { topic:"Quotient rule, constant over linear", prompt:"f(x) = "+a4+" / (x + "+b4+"), find f'(x)", subPrompt:"Expression in x.", answerDisplay:"-"+a4+"/(x + "+b4+")²", numericAnswer:null, exact:true, answerAlt:["-"+a4+"/(x+"+b4+")^2","-"+a4+"/(x+"+b4+")²"],
+          steps:["u = "+a4+", u' = 0. v = x + "+b4+", v' = 1","Top: 0 − "+a4+"·1 = −"+a4,"f' = −"+a4+"/(x + "+b4+")²"], hint:"Same shape as 1 over a linear, scaled by "+a4+"." }; }
+      var a5=pickInt(rng,1,3);
+      return { topic:"Quotient rule, x squared over linear", prompt:"f(x) = x² / (x + "+a5+"), find f'(x)", subPrompt:"Expression in x. Numerator factors nicely: x(x + "+(2*a5)+") on top.", answerDisplay:"x(x + "+(2*a5)+")/(x + "+a5+")²", numericAnswer:null, exact:true, answerAlt:["x(x+"+(2*a5)+")/(x+"+a5+")^2","(x^2+"+(2*a5)+"x)/(x+"+a5+")^2","x(x+"+(2*a5)+")/(x+"+a5+")²"],
+        steps:["Top: 2x(x + "+a5+") − x²·1 = 2x² + "+(2*a5)+"x − x² = x² + "+(2*a5)+"x","Factor: x(x + "+(2*a5)+")","f' = x(x + "+(2*a5)+")/(x + "+a5+")²"], hint:"Do not cancel the denominator. Factor the numerator instead." };
+    }
+    function quotientHard(rng, idx){
+      var type=idx%6;
+      if(type===0){ var a=pickInt(rng,1,3), b=pickInt(rng,1,3);
+        var nmap={}; nmap[2]=1; nmap[1]=2*b; nmap[0]=-a;
+        return { topic:"Quotient rule, quadratic over linear", prompt:"f(x) = (x² + "+a+") / (x + "+b+"), find f'(x)", subPrompt:"Expression in x: a quadratic over (x + "+b+")².", answerDisplay:"("+polyStr(nmap)+")/(x + "+b+")²", numericAnswer:null, exact:true, answerAlt:["("+polyCaret(nmap)+")/(x+"+b+")^2","("+polyCaret(nmap)+")/(x+"+b+")²"],
+          steps:["Top: 2x(x + "+b+") − (x² + "+a+")·1 = 2x² + "+(2*b)+"x − x² − "+a,"= "+polyStr(nmap),"Denominator: (x + "+b+")²"], hint:"The subtraction distributes over the whole numerator u. Forgetting that is the classic quotient error." }; }
+      if(type===1){
+        return { topic:"Quotient rule with e^x", prompt:"f(x) = e^x / x, find f'(x)", subPrompt:"Expression in x. Factor e^x out of the top.", answerDisplay:"e^x(x − 1)/x²", numericAnswer:null, exact:true, answerAlt:["e^x(x-1)/x^2","e^x(x-1)/x²","(xe^x-e^x)/x^2"],
+          steps:["u = e^x, u' = e^x. v = x, v' = 1","Top: e^x·x − e^x·1 = e^x(x − 1)","f' = e^x(x − 1)/x²"], hint:"Both top terms share e^x. Factor it." }; }
+      if(type===2){ var a2=pickInt(rng,1,3);
+        return { topic:"Quotient rule, x over quadratic", prompt:"f(x) = x / (x² + "+a2+"), find f'(x)", subPrompt:"Expression in x. Watch the sign on top: it flips at x² = "+a2+".", answerDisplay:"("+a2+" − x²)/(x² + "+a2+")²", numericAnswer:null, exact:true, answerAlt:["("+(a2)+"-x^2)/(x^2+"+a2+")^2","("+a2+"-x²)/(x²+"+a2+")²","(-x^2+"+a2+")/(x^2+"+a2+")^2"],
+          steps:["Top: 1·(x² + "+a2+") − x·2x = x² + "+a2+" − 2x² = "+a2+" − x²","Denominator: (x² + "+a2+")²"], hint:"v' is 2x here, not 1. That is what makes the top interesting." }; }
+      if(type===3){ var a3=pickInt(rng,2,3), b3=pickInt(rng,1,2), c3=pickInt(rng,2,3), u=a3+b3, v=1+c3, num=a3*v-u, den=v*v;
+        return { topic:"Quotient rule evaluated at 1", prompt:"f(x) = ("+a3+"x + "+b3+") / (x + "+c3+"), find f'(1)", subPrompt:"A reduced fraction.", answerDisplay:fracStr(num,den), numericAnswer:num/den, exact:true,
+          steps:["At x = 1: u = "+u+", v = "+v+", u' = "+a3+", v' = 1","Top: "+a3+"·"+v+" − "+u+" = "+num+". Bottom: "+v+"² = "+den,"f'(1) = "+fracStr(num,den)], hint:"Order matters on top: u'v first, then subtract uv'." }; }
+      if(type===4){
+        return { topic:"Quotient rule with ln", prompt:"f(x) = ln(x) / x, find f'(x)", subPrompt:"Expression in x.", answerDisplay:"(1 − ln(x))/x²", numericAnswer:null, exact:true, answerAlt:["(1-ln(x))/x^2","(1-lnx)/x^2","(1-ln(x))/x²"],
+          steps:["u = ln(x), u' = 1/x. v = x, v' = 1","Top: (1/x)·x − ln(x)·1 = 1 − ln(x)","f' = (1 − ln(x))/x²"], hint:"The (1/x)·x in the top collapses to 1." }; }
+      var a5=pickInt(rng,1,2), b5=a5+pickInt(rng,1,2);
+      return { topic:"Quotient rule, sign concept", prompt:"f(x) = (x + "+a5+") / (x + "+b5+"), find f'(x)", subPrompt:"Expression in x. Concept: the top of f' is a positive constant, so f' is positive everywhere it exists.", answerDisplay:(b5-a5)+"/(x + "+b5+")²", numericAnswer:null, exact:true, answerAlt:[(b5-a5)+"/(x+"+b5+")^2",(b5-a5)+"/(x+"+b5+")²"],
+        steps:["Top: 1·(x + "+b5+") − (x + "+a5+")·1 = "+(b5-a5),"f' = "+(b5-a5)+"/(x + "+b5+")², and a square is positive, so f' > 0"], hint:"Numerator is just "+b5+" − "+a5+" = "+(b5-a5)+"." };
+    }
+
+    /* ---------- INTEGRALS ---------- */
+    function integralsEasy(rng, idx){
+      var type=idx%6;
+      if(type===0){ var a=pick(rng,[3,6]), b=pick(rng,[2,4]), map={}; map[3]=a/3; map[2]=b/2;
+        return { topic:"Integral, polynomial plus C", prompt:"∫ ("+a+"x² + "+b+"x) dx = ?", subPrompt:"General form with + C. Each term: power up by 1, divide by the new power.", answerDisplay:polyStr(map)+" + C", numericAnswer:null, exact:true, answerAlt:[polyCaret(map)+"+C", a+"x^3/3+"+b+"x^2/2+C"],
+          steps:[""+a+"x² becomes "+a+"/3 x³ = "+(a/3)+"x³",""+b+"x becomes "+b+"/2 x² = "+(b/2)+"x²","Add + C"], hint:"Coefficients were chosen to divide cleanly." }; }
+      if(type===1){ var a1=pickInt(rng,2,4);
+        return { topic:"Integral, e to a linear", prompt:"∫ e^("+a1+"x) dx = ?", subPrompt:"General form with + C.", answerDisplay:"e^("+a1+"x)/"+a1+" + C", numericAnswer:null, exact:true, answerAlt:["e^("+a1+"x)/"+a1+"+C","e^"+a1+"x/"+a1+"+C"],
+          steps:["e copies itself, but differentiating would bring out a "+a1,"Divide by "+a1+" to cancel it: e^("+a1+"x)/"+a1+" + C"], hint:"Check by differentiating your answer. The chain factor has to cancel." }; }
+      if(type===2){ var a2=pickInt(rng,2,4);
+        return { topic:"Integral, sin of a linear", prompt:"∫ sin("+a2+"x) dx = ?", subPrompt:"General form with + C. Two corrections: sign and scale.", answerDisplay:"-cos("+a2+"x)/"+a2+" + C", numericAnswer:null, exact:true, answerAlt:["-cos("+a2+"x)/"+a2+"+C","-cos"+a2+"x/"+a2+"+C"],
+          steps:["Antiderivative of sin is −cos","Chain factor "+a2+" is too big, so divide by "+a2,"Result: −cos("+a2+"x)/"+a2+" + C"], hint:"Guess, differentiate to check, then fix the constant." }; }
+      if(type===3){ var a3=pickInt(rng,2,4);
+        return { topic:"Integral, cos of a linear", prompt:"∫ cos("+a3+"x) dx = ?", subPrompt:"General form with + C. No sign flip this time.", answerDisplay:"sin("+a3+"x)/"+a3+" + C", numericAnswer:null, exact:true, answerAlt:["sin("+a3+"x)/"+a3+"+C","sin"+a3+"x/"+a3+"+C"],
+          steps:["Antiderivative of cos is sin","Divide by the chain factor "+a3], hint:"Derivative of sin is cos, positive. Only the scale needs fixing." }; }
+      if(type===4){ var a4=pickInt(rng,2,3), b4=pickInt(rng,1,3), den=3*a4;
+        return { topic:"Integral, power of a linear", prompt:"∫ ("+a4+"x + "+b4+")² dx = ?", subPrompt:"General form with + C. Substitution in disguise: divide by new power and by inside derivative.", answerDisplay:"("+a4+"x + "+b4+")³/"+den+" + C", numericAnswer:null, exact:true, answerAlt:["("+a4+"x+"+b4+")^3/"+den+"+C","("+a4+"x+"+b4+")³/"+den+"+C"],
+          steps:["Power up: ("+a4+"x + "+b4+")³/3","Inside derivative is "+a4+", so divide by "+a4+" more: denominator 3 · "+a4+" = "+den], hint:"The denominator is new power times inside derivative." }; }
+      var c5=pickInt(rng,2,5);
+      return { topic:"Integral, c over x", prompt:"∫ "+c5+"/x dx = ?", subPrompt:"General form with + C. This one is the exception to the power rule.", answerDisplay:c5+"ln(x) + C", numericAnswer:null, exact:true, answerAlt:[c5+"ln(x)+C", c5+"lnx+C"],
+        steps:["Power rule fails at exponent −1: it would divide by 0","The antiderivative of 1/x is ln(x)","Times "+c5+": "+c5+"ln(x) + C"], hint:"1/x is the one power with a log answer." };
+    }
+    function integralsHard(rng, idx){
+      var type=idx%6;
+      if(type===0){
+        return { topic:"Integration by parts, x times e^x", prompt:"∫ x·e^x dx = ?", subPrompt:"General form with + C. Parts once: pick u = x so du gets simpler.", answerDisplay:"e^x(x − 1) + C", numericAnswer:null, exact:true, answerAlt:["e^x(x-1)+C","(x-1)e^x+C","xe^x-e^x+C"],
+          steps:["u = x, dv = e^x dx, so du = dx, v = e^x","∫ = x·e^x − ∫ e^x dx = x·e^x − e^x + C","Factor: e^x(x − 1) + C"], hint:"Choose u to be the factor that simplifies when differentiated. That is x, not e^x." }; }
+      if(type===1){
+        return { topic:"Integration by parts, x times cos", prompt:"∫ x·cos(x) dx = ?", subPrompt:"General form with + C.", answerDisplay:"xsin(x) + cos(x) + C", numericAnswer:null, exact:true, answerAlt:["xsin(x)+cos(x)+C","cos(x)+xsin(x)+C"],
+          steps:["u = x, dv = cos(x) dx, so v = sin(x)","∫ = x·sin(x) − ∫ sin(x) dx = xsin(x) + cos(x) + C","Check: derivative of xsin(x) + cos(x) is sin(x) + xcos(x) − sin(x) = xcos(x)"], hint:"The leftover integral is ∫ sin(x), and its antiderivative brings a plus cos after the minus sign." }; }
+      if(type===2){ var a=pickInt(rng,1,3);
+        return { topic:"Substitution, x times a power", prompt:"∫ x(x² + "+a+")² dx = ?", subPrompt:"General form with + C. Spot it: x is (half of) the derivative of x² + "+a+".", answerDisplay:"(x² + "+a+")³/6 + C", numericAnswer:null, exact:true, answerAlt:["(x^2+"+a+")^3/6+C","(x²+"+a+")³/6+C"],
+          steps:["Let u = x² + "+a+", du = 2x dx. The x out front is half of du","Integral becomes (1/2)∫ u² du = u³/6","Back-substitute: (x² + "+a+")³/6 + C"], hint:"The 6 is 3 from the power rule times 2 from du." }; }
+      if(type===3){ var a3=pickInt(rng,1,3);
+        return { topic:"Substitution, log form", prompt:"∫ x/(x² + "+a3+") dx = ?", subPrompt:"General form with + C. Numerator is half the derivative of the denominator.", answerDisplay:"ln(x² + "+a3+")/2 + C", numericAnswer:null, exact:true, answerAlt:["ln(x^2+"+a3+")/2+C","(1/2)ln(x^2+"+a3+")+C","ln(x²+"+a3+")/2+C"],
+          steps:["Let u = x² + "+a3+", du = 2x dx","Integral is (1/2)∫ du/u = (1/2) ln(u)","= ln(x² + "+a3+")/2 + C"], hint:"Derivative of denominator over denominator integrates to a log." }; }
+      if(type===4){ var a4=pickInt(rng,1,3);
+        return { topic:"Definite integral, odd function", prompt:"∫ from −"+a4+" to "+a4+" of x³ dx = ?", subPrompt:"A number. Concept before computation: x³ is odd and the interval is symmetric.", answerDisplay:"0", numericAnswer:0,
+          steps:["x³ is odd: negative side mirrors the positive side","Equal areas cancel over a symmetric interval","The value is 0, no antiderivative needed"], hint:"Symmetric interval plus odd function means cancellation." }; }
+      return { topic:"Integral of ln(x), by parts", prompt:"∫ ln(x) dx = ?", subPrompt:"General form with + C. Trick: write it as 1 · ln(x) and use parts.", answerDisplay:"xln(x) − x + C", numericAnswer:null, exact:true, answerAlt:["xln(x)-x+C","xlnx-x+C"],
+        steps:["u = ln(x), dv = dx, so du = dx/x, v = x","∫ = x·ln(x) − ∫ x·(1/x) dx = xln(x) − ∫ 1 dx","= xln(x) − x + C"], hint:"There is no second factor, so invent one: dv = dx." };
+    }
+
+    /* ---------- Set generation ---------- */
+    var SUBJECTS=[
+      { id:"algebra", label:"Algebra", color:"#0F766E", desc:"Equations, inverses, slopes" },
+      { id:"algebra2", label:"Algebra 2", color:"#9A3412", desc:"Logs, exponents, radicals" },
+      { id:"precalc", label:"Pre-Calc", color:"#B45309", desc:"Trig, sequences, periods" },
+      { id:"product", label:"Product", color:"#1D4ED8", desc:"Product rule, answers in x" },
+      { id:"chain", label:"Chain", color:"#0E7490", desc:"Chain rule, layers in x" },
+      { id:"quotient", label:"Quotient", color:"#BE185D", desc:"Quotient rule, fractions in x" },
+      { id:"integrals", label:"Integrals", color:"#15803D", desc:"Antiderivatives, sub, parts" }
+    ];
+    var MODE_NOTES={
+      algebra:{ easy:"Easy Algebra: small numbers, but the idea carries it. Inverses run backwards, absolute value means distance, perpendicular means flip and negate.", hard:"Hard Algebra: same small numbers, stacked ideas. Composition order, elimination with a multiplier, Vieta-style structure." },
+      algebra2:{ easy:"Easy Algebra 2: logs as exponents, exponent rules combined, radicals simplified to a√b form.", hard:"Hard Algebra 2: sign traps with i², Vieta with a leading coefficient, compositions where order decides the answer." },
+      precalc:{ easy:"Easy Pre-Calc: exact unit circle values with quadrant signs, periods including fractional B, sequences with the (n−1) step.", hard:"Hard Pre-Calc: quadrant II equations, phase shift identities, inverse trig ranges, geometric sums." },
+      product:{ easy:"Easy Product: one product rule per problem, answered in x. Watch for the term that vanishes at x = 0 and the factor e^x pulls out.", hard:"Hard Product: product rule with trig, ln, and a chain rule hiding inside one factor. Triple product at 0 is pure concept." },
+      chain:{ easy:"Easy Chain: one link at a time. Power, sin, cos, e, ln of a linear or a simple quadratic, answered in x.", hard:"Hard Chain: variable inside derivatives (2x, not a constant), trig squared, ln of a quadratic, and a chain with two links." },
+      quotient:{ easy:"Easy Quotient: linear over linear. The top collapses to a constant more often than you expect. Answers are fractions in x.", hard:"Hard Quotient: quadratic tops, e^x and ln in the numerator, and tops whose sign tells you where f increases." },
+      integrals:{ easy:"Easy Integrals: reverse power rule, e and trig with a chain factor to cancel, and the 1/x exception. Every answer ends in + C.", hard:"Hard Integrals: parts with the right choice of u, substitution spotted from the derivative pattern, and an odd function over a symmetric interval." }
+    };
+    function genProblem(dateStr, subject, mode, i){
+      var rng=rngFor(dateStr, subject, mode, i);
+      var base;
+      if(subject==="algebra") base = mode==="easy" ? algebraEasy(rng,i) : algebraHard(rng,i);
+      else if(subject==="algebra2") base = mode==="easy" ? algebra2Easy(rng,i) : algebra2Hard(rng,i);
+      else if(subject==="precalc") base = mode==="easy" ? precalcEasy(rng,i) : precalcHard(rng,i);
+      else if(subject==="product") base = mode==="easy" ? productEasy(rng,i) : productHard(rng,i);
+      else if(subject==="chain") base = mode==="easy" ? chainEasy(rng,i) : chainHard(rng,i);
+      else if(subject==="quotient") base = mode==="easy" ? quotientEasy(rng,i) : quotientHard(rng,i);
+      else base = mode==="easy" ? integralsEasy(rng,i) : integralsHard(rng,i);
+      base.id=dateStr+"-"+subject+"-"+mode+"-"+i;
+      base.subject=subject; base.mode=mode; base.index=i;
+      return base;
+    }
+    function generateSet(dateStr, subject, mode){
+      var out=[]; for(var i=0;i<10;i++) out.push(genProblem(dateStr, subject, mode, i)); return out;
+    }
+    function generateChallenge(dateStr){
+      var ids=["algebra","algebra2","precalc","product","chain","quotient","integrals"];
+      var labels={ algebra:"Algebra", algebra2:"Algebra 2", precalc:"Pre-Calc", product:"Product", chain:"Chain", quotient:"Quotient", integrals:"Integrals" };
+      var rng=mulberry32(hashCode(dateStr+"|challenge|v4"));
+      var subj=ids[Math.floor(rng()*ids.length)];
+      var typeIdx=pickInt(rng,0,5);
+      var p=genProblem(dateStr, subj, "hard", typeIdx);
+      p.index=99; p.id=dateStr+"-challenge"; p.subjectLabel=labels[subj];
+      return p;
+    }
+    function todayStr(){
+      var now=new Date(); var y=now.getFullYear();
+      var m=String(now.getMonth()+1).padStart(2,"0"); var d=String(now.getDate()).padStart(2,"0");
+      return y+"-"+m+"-"+d;
+    }
+    function prettyDate(dateStr){
+      var d=new Date(dateStr+"T12:00:00");
+      return d.toLocaleDateString("en-US",{ weekday:"long", month:"long", day:"numeric" });
+    }
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    /* ---------- Math typesetting: exponents become real <sup> ---------- */
+    var SUP_MAP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-","ⁿ":"n","ˣ":"x"};
+    var SUB_MAP={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","ₙ":"n","ₓ":"x","ₐ":"a","ₑ":"e"};
+    function mapRun(m, map){ return m.split("").map(function(c){ return map[c]||c; }).join(""); }
+    function supRuns(t){
+      return t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿˣ]+/g, function(m){ return "<sup>"+mapRun(m, SUP_MAP)+"</sup>"; });
+    }
+    function mathHTML(s){
+      var t=esc(s);
+      t=t.replace(/\^\(([^()]*)\)/g, function(m, inner){ return "<sup>"+supRuns(inner)+"</sup>"; });
+      t=t.replace(/\^(-?[0-9a-zA-Z?]+)/g, "<sup>$1</sup>");
+      t=supRuns(t);
+      t=t.replace(/[₀₁₂₃₄₅₆₇₈₉ₙₓₐₑ]+/g, function(m){ return "<sub>"+mapRun(m, SUB_MAP)+"</sub>"; });
+      return t;
+    }
+
+    /* ---------- Symbol keyboard ---------- */
+    var KEYS=[
+      { ins:"x", label:"x", name:"variable x" },
+      { ins:"^2", label:"x²", name:"squared", wide:true },
+      { ins:"^3", label:"x³", name:"cubed", wide:true },
+      { ins:"^", label:"^", name:"power" },
+      { ins:"(", label:"(", name:"open parenthesis" },
+      { ins:")", label:")", name:"close parenthesis" },
+      { ins:"/", label:"/", name:"divide or fraction" },
+      { ins:"-", label:"−", name:"minus" },
+      { ins:"sin(", label:"sin", name:"sine", wide:true },
+      { ins:"cos(", label:"cos", name:"cosine", wide:true },
+      { ins:"ln(", label:"ln", name:"natural log", wide:true },
+      { ins:"e^(", label:"e^", name:"e to the power", wide:true },
+      { ins:"π", label:"π", name:"pi" },
+      { ins:"√(", label:"√", name:"square root" },
+      { ins:"∫", label:"∫", name:"integral" },
+      { ins:" dx", label:"dx", name:"dx", wide:true },
+      { ins:"+C", label:"+C", name:"plus constant C", wide:true },
+      { ins:"θ", label:"θ", name:"theta" }
+    ];
+    function keyboardHTML(){
+      var h='<div class="kbd" role="group" aria-label="Math symbol keyboard">';
+      for(var i=0;i<KEYS.length;i++){
+        var k=KEYS[i];
+        h+='<button type="button" class="sym'+(k.wide?" wide":"")+'" data-ins="'+esc(k.ins)+'" aria-label="Insert '+esc(k.name)+'">'+esc(k.label)+'</button>';
+      }
+      return h+"</div>";
+    }
+
+    /* ---------- XP history store ---------- */
+    var STORE_KEY="hmp-v4-xp-history-v1";
+    function emptyStore(){ return { totalXp:0, totalSolved:0, longestStreak:0, subjectXp:{}, days:{} }; }
+    function loadStore(){
+      try{
+        var raw=localStorage.getItem(STORE_KEY);
+        if(!raw) return emptyStore();
+        var s=JSON.parse(raw);
+        if(!s || typeof s!=="object" || !s.days) return emptyStore();
+        s.subjectXp=s.subjectXp||{};
+        return s;
+      }catch(e){ return emptyStore(); }
+    }
+    function saveStore(){
+      try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+    }
+    function shiftDate(ds, delta){
+      var d=new Date(ds+"T12:00:00"); d.setDate(d.getDate()+delta);
+      var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), dd=String(d.getDate()).padStart(2,"0");
+      return y+"-"+m+"-"+dd;
+    }
+    function dayRec(ds){
+      if(!store.days[ds]) store.days[ds]={ xp:0, solvedKeys:[], answers:{}, events:[] };
+      var r=store.days[ds];
+      r.solvedKeys=r.solvedKeys||[]; r.answers=r.answers||{}; r.events=r.events||[];
+      return r;
+    }
+    function daySolved(ds){ var r=store.days[ds]; return r ? (r.solvedKeys||[]).length : 0; }
+    function goalMetOn(ds){ return daySolved(ds)>=GOAL; }
+    function computeStreak(){
+      var cur=0; var ds=dateStr;
+      if(!goalMetOn(ds)) ds=shiftDate(ds,-1);
+      while(goalMetOn(ds)){ cur++; ds=shiftDate(ds,-1); }
+      return cur;
+    }
+    function computeLongest(){
+      var best=store.longestStreak||0, run=0;
+      var keys=Object.keys(store.days).sort();
+      var prev=null;
+      for(var i=0;i<keys.length;i++){
+        if(goalMetOn(keys[i])){
+          run = (prev && shiftDate(prev,1)===keys[i]) ? run+1 : 1;
+          if(run>best) best=run;
+          prev=keys[i];
+        } else { run=0; prev=null; }
+      }
+      return best;
+    }
+    function pruneStore(){
+      var cutoff=shiftDate(dateStr,-89);
+      for(var k in store.days){ if(k<cutoff) delete store.days[k]; }
+    }
+
+    /* ---------- App state ---------- */
+    var dateStr=todayStr();
+    var GOAL=10;
+    var store=loadStore();
+    pruneStore();
+    var state={ subject:"product", mode:"easy", solved:{}, answers:{}, xp:0 };
+    (function restoreToday(){
+      var rec=store.days[dateStr];
+      if(!rec) return;
+      state.xp=rec.xp||0;
+      var keys=rec.solvedKeys||[];
+      for(var i=0;i<keys.length;i++){
+        state.solved[keys[i]]=true;
+        if(rec.answers && rec.answers[keys[i]]!==undefined) state.answers[keys[i]]=rec.answers[keys[i]];
+      }
+    })();
+    var challenge=generateChallenge(dateStr);
+
+    function solvedCount(){ return Object.keys(state.solved).length; }
+    function keyOf(p, isCh){ return p.subject+"|"+p.mode+"|"+p.index+"|"+(isCh?1:0); }
+
+    function cardHTML(p, opts){
+      var isCh=!!opts.isChallenge;
+      var k=keyOf(p, isCh);
+      var isSolved=!!state.solved[k];
+      var xpVal=isCh?50:(p.mode==="hard"?25:10);
+      var accent=opts.accent || "#1E2A4A";
+      var savedVal=isSolved ? (state.answers[k]||"") : "";
+      var h="";
+      h+='<article class="card'+(isCh?" challenge":"")+(isSolved?" solved":"")+'" data-key="'+esc(k)+'">';
+      h+='<div class="card-top"><div class="card-id">';
+      h+='<span class="num mono" style="background:'+accent+'">'+(isCh?"★":(p.index+1))+'</span>';
+      h+='<div><p class="topic">'+esc(p.topic)+'</p><p class="xp-line">+'+xpVal+' XP'+(isCh?" · Challenge":"")+'</p></div>';
+      h+='</div><div style="display:flex; gap:.4rem; align-items:center; flex-wrap:wrap; justify-content:flex-end;">';
+      if(p.exact) h+='<span class="exact-badge">Exact form</span>';
+      if(isSolved) h+='<span class="solved-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>Solved</span>';
+      h+='</div></div>';
+      h+='<p class="prompt mono">'+mathHTML(p.prompt)+'</p>';
+      if(p.subPrompt) h+='<p class="subprompt">'+mathHTML(p.subPrompt)+'</p>';
+      h+='<div class="answer-row">';
+      h+='<label class="sr-only" for="ans-'+esc(p.id)+'">Answer for problem '+(isCh?"challenge":(p.index+1))+': '+esc(p.prompt)+'</label>';
+      h+='<input id="ans-'+esc(p.id)+'" class="ans mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(p.exact?"Expression in x, e.g. 2xcos(x^2) or x^3/3 + C":"Your answer, e.g. 5 or 1/2")+'" value="'+esc(savedVal)+'" '+(isSolved?"disabled":"")+' />';
+      h+='<button type="button" class="check-btn" '+(isSolved?"disabled":"")+'>Check</button>';
+      h+='</div>';
+      h+='<p class="feedback" role="status">'+(isSolved?'<span class="good" style="font-weight:600;">Correct. Answer is '+mathHTML(p.answerDisplay)+'.</span>':"")+'</p>';
+      h+='<div class="kbd-label"><span>Symbol keyboard</span><button type="button" class="kbd-toggle">Hide</button></div>';
+      h+='<div class="kbd-wrap">'+keyboardHTML()+'</div>';
+      h+='<div class="mini-row">';
+      h+='<button type="button" class="mini-btn hint-btn">Hint</button>';
+      h+='<button type="button" class="mini-btn steps-btn">Worked solution</button>';
+      h+='<button type="button" class="mini-btn clear-btn">Clear</button>';
+      h+='</div>';
+      h+='<p class="hint-box" hidden>'+mathHTML(p.hint)+'</p>';
+      h+='<div class="steps-box" hidden><ol>';
+      for(var i=0;i<p.steps.length;i++) h+='<li>'+mathHTML(p.steps[i])+'</li>';
+      h+='<li class="final">Answer: '+mathHTML(p.answerDisplay)+'</li>';
+      h+='</ol></div>';
+      h+='</article>';
+      return h;
+    }
+
+    function findProblem(cardEl){
+      var k=cardEl.getAttribute("data-key");
+      if(k===keyOf(challenge,true)) return { p:challenge, isCh:true };
+      var parts=k.split("|");
+      var p=genProblem(dateStr, parts[0], parts[1], parseInt(parts[2],10));
+      return { p:p, isCh:false };
+    }
+
+    function showToast(msg, ms){
+      var t=document.getElementById("toast");
+      t.textContent=msg; t.style.display="block";
+      clearTimeout(showToast._h);
+      showToast._h=setTimeout(function(){ t.style.display="none"; }, ms||2200);
+    }
+
+    function updateHero(){
+      var solved=solvedCount();
+      var pct=Math.min(100, Math.round(solved/GOAL*100));
+      var C=213.6;
+      document.getElementById("ringFg").style.strokeDashoffset=String(C-(C*pct)/100);
+      document.getElementById("ringNum").textContent=String(solved);
+      document.getElementById("ringWrap").setAttribute("aria-label","Daily goal "+solved+" of "+GOAL+" solved");
+      var met=solved>=GOAL;
+      document.getElementById("goalTitle").textContent= met ? "Daily goal done. Beast mode." : "Daily goal: solve 10";
+      document.getElementById("goalSub").textContent= met ? "Goal secured for today. Anything else is bonus XP." : ((GOAL-solved)+" more correct "+(GOAL-solved===1?"problem":"problems")+". Any subject, any mode counts.");
+      document.getElementById("xpChip").textContent=store.totalXp+" XP";
+      var streak=computeStreak();
+      document.getElementById("goalChip").textContent=streak+" day streak";
+      document.getElementById("solvedChip").textContent=store.totalSolved+" all-time solved";
+      renderWeekStrip();
+    }
+
+    function renderWeekStrip(){
+      var wrap=document.getElementById("weekStrip");
+      if(!wrap) return;
+      var h="";
+      for(var i=6;i>=0;i--){
+        var ds=shiftDate(dateStr,-i);
+        var n=daySolved(ds);
+        var pct=Math.max(10, Math.min(100, n/GOAL*100));
+        var d=new Date(ds+"T12:00:00");
+        var letter=d.toLocaleDateString("en-US",{ weekday:"narrow" });
+        var isToday=ds===dateStr;
+        h+='<div class="wday"><div class="wtrack"><div class="wfill'+(n>=GOAL?" goal":"")+'" style="height:'+pct+'%"></div></div>'
+          +'<span class="wl'+(isToday?" today":"")+'">'+letter+'</span>'
+          +'<span class="wn mono">'+n+'</span></div>';
+      }
+      wrap.innerHTML=h+'<span class="sr-only">Bars show problems solved each day for the last 7 days</span>';
+    }
+
+    function subjectLabel(id){
+      for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===id) return SUBJECTS[i].label;
+      return id;
+    }
+    function prettyDay(ds){
+      var d=new Date(ds+"T12:00:00");
+      var label=d.toLocaleDateString("en-US",{ weekday:"short", month:"short", day:"numeric" });
+      if(ds===dateStr) return "Today · "+label;
+      if(ds===shiftDate(dateStr,-1)) return "Yesterday · "+label;
+      return label;
+    }
+
+    function renderHistory(){
+      var streak=computeStreak();
+      var longest=computeLongest(); store.longestStreak=longest;
+      document.getElementById("statTotalXp").textContent=String(store.totalXp);
+      document.getElementById("statTotalSolved").textContent=String(store.totalSolved);
+      document.getElementById("statStreak").textContent=String(streak);
+      document.getElementById("statBest").textContent=String(longest);
+      var todayRec=store.days[dateStr];
+      document.getElementById("histToday").textContent="Today: "+(todayRec?todayRec.xp:0)+" XP · "+daySolved(dateStr)+" solved";
+      var dayKeys=Object.keys(store.days).filter(function(k){ return store.days[k].xp>0 || (store.days[k].solvedKeys||[]).length>0; });
+      if(dayKeys.indexOf(dateStr)===-1) dayKeys.push(dateStr);
+      dayKeys.sort().reverse();
+      dayKeys=dayKeys.slice(0,14);
+      var dh="";
+      for(var i=0;i<dayKeys.length;i++){
+        var ds=dayKeys[i], rec=store.days[ds]||{ xp:0, solvedKeys:[] }, n=(rec.solvedKeys||[]).length;
+        var pct=Math.min(100, n/GOAL*100);
+        dh+='<div class="hist-row"><div class="hist-date"><b>'+esc(prettyDay(ds))+'</b><span>'+n+' solved</span></div>'
+          +'<div class="hist-bar" aria-hidden="true"><i class="'+(n>=GOAL?"goal":"")+'" style="width:'+pct+'%"></i></div>'
+          +(n>=GOAL?'<span class="goal-badge">Goal met</span>':"")
+          +'<span class="hist-xp mono">+'+(rec.xp||0)+' XP</span></div>';
+      }
+      document.getElementById("histDays").innerHTML=dh;
+      var events=[];
+      var allKeys=Object.keys(store.days).sort().reverse();
+      for(var a=0;a<allKeys.length;a++){
+        var evs=store.days[allKeys[a]].events||[];
+        for(var b=evs.length-1;b>=0;b--) events.push({ ds:allKeys[a], ev:evs[b] });
+      }
+      events=events.slice(0,10);
+      if(events.length===0){
+        document.getElementById("histLog").innerHTML='<p class="hist-empty">Nothing here yet. Solve a problem and the XP lands in this log, where it stays day after day.</p>';
+      } else {
+        var lh="";
+        for(var j=0;j<events.length;j++){
+          var it=events[j], ev=it.ev;
+          var when= it.ds===dateStr
+            ? new Date(ev.ts).toLocaleTimeString("en-US",{ hour:"numeric", minute:"2-digit" })
+            : new Date(it.ds+"T12:00:00").toLocaleDateString("en-US",{ month:"short", day:"numeric" });
+          lh+='<div class="log-row"><span class="log-xp mono">+'+ev.xp+' XP</span>'
+            +'<span class="log-what">'+esc(ev.topic)+' <span>· '+esc(subjectLabel(ev.subject))+' · '+(ev.challenge?"Challenge":(ev.mode==="hard"?"Hard":"Easy"))+'</span></span>'
+            +'<span class="log-when">'+esc(when)+'</span></div>';
+        }
+        document.getElementById("histLog").innerHTML=lh;
+      }
+      var maxXp=0;
+      for(var s=0;s<SUBJECTS.length;s++) maxXp=Math.max(maxXp, store.subjectXp[SUBJECTS[s].id]||0);
+      var sh="";
+      for(var q=0;q<SUBJECTS.length;q++){
+        var meta=SUBJECTS[q], sx=store.subjectXp[meta.id]||0;
+        var w=maxXp>0 ? Math.round(sx/maxXp*100) : 0;
+        sh+='<div class="subj-row"><span class="sl"><span class="dot" style="background:'+meta.color+'"></span>'+esc(meta.label)+'</span>'
+          +'<span class="sb"><i style="width:'+w+'%; background:'+meta.color+'"></i></span>'
+          +'<span class="sx mono">'+sx+' XP</span></div>';
+      }
+      document.getElementById("histSubjects").innerHTML=sh;
+      var fs=document.getElementById("footerStreak");
+      if(fs){
+        if(longest>0){ fs.style.display=""; fs.textContent="Best streak: "+longest+(longest===1?" day":" days")+" · Longest run counts days you hit the 10-problem goal in a row."; }
+        else fs.style.display="none";
+      }
+    }
+
+    function renderSubjects(){
+      var wrap=document.getElementById("subjectTabs");
+      var h="";
+      for(var i=0;i<SUBJECTS.length;i++){
+        var s=SUBJECTS[i];
+        var count=0;
+        for(var k in state.solved){ if(k.indexOf(s.id+"|")===0) count++; }
+        h+='<button type="button" role="tab" class="subj'+(state.subject===s.id?" active":"")+'" data-subject="'+s.id+'" aria-selected="'+(state.subject===s.id)+'" aria-label="'+esc(s.label)+' tab, '+count+' solved today">';
+        h+='<span class="top"><span class="dot" style="background:'+s.color+'"></span>'+(count>0?'<span class="count-badge mono">'+count+' ✓</span>':"")+'</span>';
+        h+='<span class="name">'+esc(s.label)+'</span><span class="desc">'+esc(s.desc)+'</span></button>';
+      }
+      wrap.innerHTML=h;
+    }
+
+    function renderSet(){
+      var meta=null;
+      for(var i=0;i<SUBJECTS.length;i++) if(SUBJECTS[i].id===state.subject) meta=SUBJECTS[i];
+      var problems=generateSet(dateStr, state.subject, state.mode);
+      document.getElementById("setTitle").textContent=meta.label+": "+(state.mode==="easy"?"Easy":"Hard");
+      var solvedHere=0;
+      for(var j=0;j<problems.length;j++) if(state.solved[keyOf(problems[j],false)]) solvedHere++;
+      document.getElementById("setCount").textContent=solvedHere+"/10 solved";
+      document.getElementById("setProgress").style.width=(solvedHere*10)+"%";
+      var h="";
+      for(var q=0;q<problems.length;q++) h+=cardHTML(problems[q], { accent:meta.color });
+      document.getElementById("problemList").innerHTML=h;
+      document.getElementById("clearedWrap").innerHTML= solvedHere===10
+        ? '<div class="cleared"><p>Set cleared: 10/10</p><p>Switch subjects or flip to '+(state.mode==="easy"?"Hard":"Easy")+' for a fresh set. Tomorrow brings all-new numbers.</p></div>'
+        : "";
+      var me=document.getElementById("modeEasy"), mh=document.getElementById("modeHard");
+      me.className="mode"+(state.mode==="easy"?" easy-on":"");
+      mh.className="mode"+(state.mode==="hard"?" hard-on":"");
+      me.setAttribute("aria-pressed", String(state.mode==="easy"));
+      mh.setAttribute("aria-pressed", String(state.mode==="hard"));
+      var notes=MODE_NOTES[state.subject];
+      document.getElementById("modeNote").textContent= notes ? notes[state.mode] : "";
+    }
+
+    function renderChallenge(){
+      document.getElementById("challengeTag").textContent=challenge.subjectLabel+" · +50 XP";
+      document.getElementById("challengeWrap").innerHTML=cardHTML(challenge, { isChallenge:true, accent:"#D97706" });
+    }
+
+    function renderAll(){ renderSubjects(); renderChallenge(); renderSet(); updateHero(); renderHistory(); }
+
+    function handleCheck(card){
+      var found=findProblem(card);
+      var p=found.p, isCh=found.isCh;
+      var input=card.querySelector("input.ans");
+      var fb=card.querySelector(".feedback");
+      var val=input.value;
+      if(!val.trim()) return;
+      var ok=checkAnswer(p, val);
+      var k=keyOf(p, isCh);
+      if(ok){
+        var first=!state.solved[k];
+        state.solved[k]=true; state.answers[k]=val;
+        if(first){
+          var earned=isCh?50:(p.mode==="hard"?25:10);
+          state.xp += earned;
+          var rec=dayRec(dateStr);
+          if(rec.solvedKeys.indexOf(k)===-1) rec.solvedKeys.push(k);
+          rec.answers[k]=val;
+          rec.xp+=earned;
+          rec.events.push({ ts:Date.now(), subject:p.subject, mode:p.mode, topic:p.topic, xp:earned, challenge:!!isCh });
+          if(rec.events.length>60) rec.events=rec.events.slice(rec.events.length-60);
+          store.totalXp+=earned;
+          store.totalSolved+=1;
+          store.subjectXp[p.subject]=(store.subjectXp[p.subject]||0)+earned;
+          store.longestStreak=computeLongest();
+          pruneStore();
+          saveStore();
+        }
+        card.classList.add("solved"); card.classList.remove("wrong");
+        input.disabled=true;
+        card.querySelector(".check-btn").disabled=true;
+        fb.innerHTML='<span class="good">Correct. Answer is '+mathHTML(p.answerDisplay)+'.</span>';
+        var badgeSpot=card.querySelector(".card-top > div:last-child");
+        if(badgeSpot && !badgeSpot.querySelector(".solved-badge")){
+          var sp=document.createElement("span");
+          sp.className="solved-badge"; sp.textContent="Solved";
+          badgeSpot.appendChild(sp);
+        }
+        if(first){
+          showToast("+"+(isCh?50:(p.mode==="hard"?25:10))+" XP earned");
+          if(solvedCount()===GOAL) setTimeout(function(){ showToast("Daily goal smashed. 10 problems down.", 3200); }, 400);
+        }
+        renderSubjects(); renderSetCountOnly(); updateHero(); renderHistory();
+      } else {
+        card.classList.add("wrong");
+        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+        fb.innerHTML='<span class="bad">Not quite. Try again, or peek at the hint. No XP lost.</span>';
+      }
+    }
+
+    function renderSetCountOnly(){
+      var problems=generateSet(dateStr, state.subject, state.mode);
+      var solvedHere=0;
+      for(var j=0;j<problems.length;j++) if(state.solved[keyOf(problems[j],false)]) solvedHere++;
+      document.getElementById("setCount").textContent=solvedHere+"/10 solved";
+      document.getElementById("setProgress").style.width=(solvedHere*10)+"%";
+      if(solvedHere===10){
+        document.getElementById("clearedWrap").innerHTML='<div class="cleared"><p>Set cleared: 10/10</p><p>Switch subjects or flip modes for a fresh set. Tomorrow brings all-new numbers.</p></div>';
+      }
+    }
+
+    /* ---------- Events (delegated) ---------- */
+    document.addEventListener("click", function(e){
+      var t=e.target;
+      var subjBtn=t.closest ? t.closest("[data-subject]") : null;
+      if(subjBtn){ state.subject=subjBtn.getAttribute("data-subject"); renderSubjects(); renderSet(); return; }
+      if(t.closest && t.closest("#modeEasy")){ state.mode="easy"; renderSet(); return; }
+      if(t.closest && t.closest("#modeHard")){ state.mode="hard"; renderSet(); return; }
+      var card=t.closest ? t.closest(".card") : null;
+      if(!card) return;
+      if(t.classList.contains("sym")){
+        var input=card.querySelector("input.ans");
+        if(input && !input.disabled){
+          var ins=t.getAttribute("data-ins");
+          var start=input.selectionStart!=null?input.selectionStart:input.value.length;
+          var end=input.selectionEnd!=null?input.selectionEnd:input.value.length;
+          input.value=input.value.slice(0,start)+ins+input.value.slice(end);
+          var pos=start+ins.length;
+          input.focus();
+          try{ input.setSelectionRange(pos,pos); }catch(err){}
+        }
+        return;
+      }
+      if(t.classList.contains("check-btn")){ handleCheck(card); return; }
+      if(t.classList.contains("kbd-toggle")){
+        var wrap=card.querySelector(".kbd-wrap");
+        var hidden=wrap.style.display==="none";
+        wrap.style.display= hidden ? "" : "none";
+        t.textContent= hidden ? "Hide" : "Show";
+        return;
+      }
+      if(t.classList.contains("hint-btn")){
+        var hb=card.querySelector(".hint-box"); hb.hidden=!hb.hidden;
+        t.textContent= hb.hidden ? "Hint" : "Hide hint";
+        return;
+      }
+      if(t.classList.contains("steps-btn")){
+        var sb=card.querySelector(".steps-box"); sb.hidden=!sb.hidden;
+        t.textContent= sb.hidden ? "Worked solution" : "Hide solution";
+        return;
+      }
+      if(t.classList.contains("clear-btn")){
+        var inp=card.querySelector("input.ans");
+        if(inp && !inp.disabled){ inp.value=""; card.querySelector(".feedback").innerHTML=""; card.classList.remove("wrong"); inp.focus(); }
+        return;
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key==="Enter" && e.target.classList && e.target.classList.contains("ans")){
+        var card=e.target.closest(".card");
+        if(card) handleCheck(card);
+      }
+    });
+    document.addEventListener("input", function(e){
+      if(e.target.classList && e.target.classList.contains("ans")){
+        var card=e.target.closest(".card");
+        if(card && card.classList.contains("wrong")){
+          card.classList.remove("wrong");
+          card.querySelector(".feedback").innerHTML="";
+        }
+      }
+    });
+
+    document.getElementById("dateLine").textContent=prettyDate(dateStr);
+    renderAll();
+    </script>
+  </body>
+</html>
