@@ -1,0 +1,33 @@
+body {
+font-family: Georgia, "Times New Roman", serif;
+max-width: 700px;
+margin: 40px auto;
+padding: 0 20px;
+line-height: 1.6;
+color: #222222;
+background: #faf8f5;
+}
+
+h1 {
+color: #500000;
+margin-bottom: 4px;
+}
+
+h2 {
+color: #500000;
+border-bottom: 2px solid #500000;
+padding-bottom: 4px;
+margin-top: 36px;
+}
+
+a {
+color: #500000;
+}
+
+a:hover {
+text-decoration: none;
+}
+
+li {
+margin-bottom: 8px;
+}
