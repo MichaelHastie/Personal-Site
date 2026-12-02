@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Personal Finance V2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#F7F4EE; --surface:#FFFFFF; --surface2:#EFE9DD; --text:#161A18; --dim:#6B7A72;
+        --border:#E2DDD1; --accent:#0E3B2E; --accent2:#14916B; --amber:#C47A12; --red:#B42318;
+        --font-sans:"Manrope", ui-sans-system, system-ui, sans-serif;
+        --font-serif:"Source Serif 4", Georgia, serif;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{ --bg:#121613; --surface:#1C221F; --surface2:#242B27; --text:#F2EFE8; --dim:#9AA8A0; --border:#2E3631; --accent:#7ED3B2; --accent2:#2FBF8F; --amber:#E8A33D; --red:#F97066; }
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{ font-family:var(--font-sans); background:var(--bg); color:var(--text); padding-bottom:2.5rem; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]){ min-height:2.25rem; }
+      main{ max-width:48rem; margin:0 auto; padding:1.25rem 1rem 0; }
+      main > * + *{ margin-top:1.5rem; }
+      h1,h2,p{ margin:0; }
+      .serif{ font-family:var(--font-serif); }
+
+      /* Top line with V2 tag, same style as the math pages */
+      .topline{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+      .topline p{ font-size:.875rem; font-weight:600; color:var(--dim); }
+      .pill{ border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:.3rem .8rem; font-size:11px; font-weight:800; letter-spacing:.06em; color:var(--dim); white-space:nowrap; display:inline-flex; align-items:center; min-height:2rem; }
+      .pill.v2{ background:#0E3B2E; color:#fff; border-color:#0E3B2E; font-size:12px; padding:.35rem .9rem; }
+      @media (prefers-color-scheme: dark){ .pill.v2{ background:#14916B; border-color:#14916B; } }
+
+      /* Hero */
+      .hero{ border-radius:28px; background:#0E3B2E; color:#fff; padding:1.25rem; position:relative; overflow:hidden; }
+      @media (min-width:640px){ .hero{ padding:1.75rem; } }
+      .hero .blob1{ position:absolute; right:-2.5rem; top:-2.5rem; width:12rem; height:12rem; border-radius:50%; background:rgba(255,255,255,.05); }
+      .hero .blob2{ position:absolute; right:-.5rem; top:4rem; width:7rem; height:7rem; border-radius:50%; background:rgba(255,255,255,.05); }
+      .hero .kicker{ font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); position:relative; }
+      .hero .net{ font-family:var(--font-serif); font-weight:900; line-height:1; margin-top:.5rem; font-size:clamp(48px, 13vw, 76px); position:relative; }
+      .hero .sub{ color:rgba(255,255,255,.8); font-size:14px; line-height:1.55; margin-top:.5rem; position:relative; }
+      .hero .bars{ margin-top:1.25rem; display:flex; flex-direction:column; gap:.75rem; position:relative; }
+      .bar-head{ display:flex; justify-content:space-between; font-size:12px; font-weight:700; }
+      .bar-track{ height:14px; border-radius:999px; background:rgba(255,255,255,.15); margin-top:.25rem; overflow:hidden; }
+      .bar-fill{ height:100%; border-radius:999px; transition:width .3s ease; }
+      .hero .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-top:1.25rem; text-align:center; position:relative; }
+      .hero .stat{ border-radius:12px; background:rgba(255,255,255,.1); padding:.6rem .25rem; }
+      .hero .stat p:first-child{ font-size:11px; color:rgba(255,255,255,.7); font-weight:700; }
+      .hero .stat p:last-child{ font-weight:700; margin-top:.15rem; }
+      .hero .perday-note{ margin-top:.75rem; font-size:12.5px; line-height:1.5; color:rgba(255,255,255,.78); text-align:center; position:relative; }
+
+      /* Generic card + sections */
+      .card{ border-radius:24px; background:var(--surface); border:1px solid var(--border); padding:1.25rem; }
+      .card h2{ font-family:var(--font-serif); font-weight:700; font-size:20px; }
+      .card .hint{ font-size:14px; color:var(--dim); margin-top:.15rem; line-height:1.5; }
+      .sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:.75rem; padding:0 .25rem; }
+      .sec-head h2{ font-family:var(--font-serif); font-weight:900; font-size:24px; }
+      .sec-head .hint{ font-size:14px; color:var(--dim); margin-top:.1rem; }
+      .sec-total{ font-weight:800; font-size:18px; }
+      .grid2{ display:grid; gap:.75rem; margin-top:.75rem; }
+      @media (min-width:640px){ .grid2{ grid-template-columns:1fr 1fr; } }
+
+      /* Slider rows */
+      .row-card{ border-radius:16px; background:var(--surface); border:1px solid var(--border); padding:1rem; }
+      .row-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; }
+      .row-name{ font-weight:600; font-size:15px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .row-sub{ font-size:12px; color:var(--dim); margin-top:.15rem; }
+      .row-amt{ display:flex; align-items:center; gap:.25rem; flex-shrink:0; }
+      .row-amt .dollar{ color:var(--dim); font-weight:700; }
+      .amt-input{ width:84px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); padding:.25rem .5rem; text-align:right; font-weight:700; font-size:15px; font-family:inherit; }
+      .del-btn{ margin-left:.25rem; width:36px; height:36px; min-height:36px; display:grid; place-items:center; border:none; border-radius:50%; background:transparent; color:var(--dim); font-size:18px; line-height:1; cursor:pointer; font-family:inherit; flex-shrink:0; }
+      .del-btn:hover{ color:var(--red); }
+      .slider-labels{ display:flex; justify-content:space-between; font-size:11px; color:var(--dim); margin-top:-.25rem; }
+
+      /* Custom sliders, same as V1 */
+      input[type="range"].fin-slider{ -webkit-appearance:none; appearance:none; width:100%; height:36px; background:transparent; cursor:pointer; min-height:36px !important; }
+      input[type="range"].fin-slider::-webkit-slider-runnable-track{ height:8px; border-radius:999px; background:linear-gradient(to right, var(--track-color, #0E3B2E) 0%, var(--track-color, #0E3B2E) var(--fill, 0%), #E6E0D1 var(--fill, 0%), #E6E0D1 100%); }
+      @media (prefers-color-scheme: dark){ input[type="range"].fin-slider::-webkit-slider-runnable-track{ background:linear-gradient(to right, var(--track-color, #7ED3B2) 0%, var(--track-color, #7ED3B2) var(--fill, 0%), #2E3631 var(--fill, 0%), #2E3631 100%); } }
+      input[type="range"].fin-slider::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; border:3px solid var(--track-color, #0E3B2E); margin-top:-9px; box-shadow:0 2px 8px rgba(0,0,0,.22); }
+      input[type="range"].fin-slider::-moz-range-track{ height:8px; border-radius:999px; background:#E6E0D1; }
+      input[type="range"].fin-slider::-moz-range-progress{ height:8px; border-radius:999px; background:var(--track-color, #0E3B2E); }
+      input[type="range"].fin-slider::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:#fff; border:3px solid var(--track-color, #0E3B2E); box-shadow:0 2px 8px rgba(0,0,0,.22); }
+      @media (prefers-reduced-motion: reduce){ .bar-fill{ transition:none; } }
+
+      /* Targets */
+      .target-block{ margin-top:1rem; }
+      .target-block + .target-block{ margin-top:1.25rem; }
+      .target-head{ display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; }
+      .target-head label{ font-weight:600; font-size:14px; }
+      .target-head .val{ font-weight:800; font-size:18px; }
+      .target-note{ font-size:14px; line-height:1.55; margin-top:-.25rem; }
+
+      /* Add forms */
+      .add-form{ display:flex; gap:.5rem; margin-top:.75rem; }
+      .add-form input[type="text"]{ flex:1; min-width:0; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:.5rem .75rem; font-size:14px; font-family:inherit; }
+      .btn{ border:none; border-radius:12px; padding:.5rem 1rem; font-weight:700; font-size:14px; color:#fff; cursor:pointer; font-family:inherit; }
+      .btn-green{ background:#0E3B2E; }
+      .btn-amber{ background:#C47A12; }
+      .err{ font-size:14px; color:var(--red); margin-top:.35rem; }
+
+      /* Pie */
+      .pie-card{ border-radius:24px; background:var(--surface); border:1px solid var(--border); padding:1rem; margin-top:.75rem; display:flex; align-items:center; gap:.5rem; }
+      .pie-card[hidden]{ display:none; }
+      @media (max-width:560px){ .pie-card{ flex-direction:column; align-items:stretch; } .pie-svg{ align-self:center; } }
+      .pie-svg{ width:150px; height:150px; flex-shrink:0; }
+      .pie-legend{ flex:1; min-width:0; list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.4rem; font-size:14px; }
+      .pie-legend li{ display:flex; align-items:center; gap:.5rem; }
+      .pie-dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+      .pie-name{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .pie-pct{ font-weight:700; }
+      .pie-biggest{ font-size:12px; color:var(--dim); padding-top:.25rem; }
+      .pie-num-btn{ background:var(--surface2); border:1px solid var(--border); border-radius:999px; padding:.3rem .65rem; font-weight:800; font-size:13px; line-height:1.2; color:var(--text); cursor:pointer; font-family:inherit; white-space:nowrap; flex-shrink:0; }
+      .pie-num-btn:hover{ border-color:var(--accent2); color:var(--accent); }
+      @media (prefers-color-scheme: dark){ .pie-num-btn:hover{ color:var(--accent); } }
+      .pie-num-btn:focus-visible{ outline:2px solid var(--accent2); outline-offset:2px; }
+      .pie-hint{ font-size:11px; color:var(--dim); margin-top:.15rem; }
+      /* Expanded pie modal */
+      .pie-modal[hidden]{ display:none !important; }
+      .pie-modal{ position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; padding:1rem; }
+      .pie-modal-backdrop{ position:absolute; inset:0; background:rgba(10,20,16,.62); }
+      .pie-modal-card{ position:relative; background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:1.5rem; width:100%; max-width:540px; max-height:92vh; overflow:auto; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+      .pie-modal-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+      .pie-modal-head h3{ font-family:var(--font-serif); font-weight:900; font-size:24px; margin:0; line-height:1.15; }
+      .pie-modal-head p{ font-size:14px; color:var(--dim); margin-top:.25rem; line-height:1.45; }
+      .pie-modal-close{ width:40px; height:40px; min-height:40px; border-radius:50%; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-size:20px; line-height:1; cursor:pointer; flex-shrink:0; display:grid; place-items:center; font-family:inherit; }
+      .pie-modal-chart{ display:flex; justify-content:center; padding:1rem 0 .5rem; }
+      .pie-modal-chart svg{ width:260px; height:260px; max-width:72vw; max-height:72vw; }
+      .pie-modal-list{ list-style:none; margin:.75rem 0 0; padding:0; display:flex; flex-direction:column; gap:.5rem; }
+      .pie-modal-list li{ border:1px solid var(--border); border-radius:14px; padding:.75rem .85rem; background:var(--bg); }
+      .pie-modal-row{ display:flex; align-items:center; gap:.5rem; }
+      .pie-modal-row .pie-name{ font-weight:700; font-size:15px; }
+      .pie-modal-amt{ font-weight:800; font-size:15px; white-space:nowrap; }
+      .pie-modal-sub{ display:flex; justify-content:space-between; gap:.75rem; font-size:13px; color:var(--dim); margin-top:.4rem; }
+      .pie-modal-bar{ height:8px; border-radius:999px; background:var(--surface2); margin-top:.5rem; overflow:hidden; }
+      .pie-modal-bar-fill{ height:100%; border-radius:999px; }
+      .pie-modal-total{ display:flex; justify-content:space-between; gap:1rem; border-top:1px solid var(--border); margin-top:1rem; padding-top:1rem; font-weight:800; font-size:15px; }
+
+      /* Goals */
+      .empty-box{ border-radius:16px; border:1px dashed var(--border); background:var(--surface); padding:1.25rem; margin-top:.75rem; font-size:14px; line-height:1.55; color:var(--dim); }
+      .goal-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem; }
+      .goal-name{ font-weight:700; font-size:15px; }
+      .goal-sub{ font-size:12px; color:var(--dim); margin-top:.15rem; }
+      .goal-bar{ height:12px; border-radius:999px; background:var(--surface2); margin-top:.75rem; overflow:hidden; }
+      .goal-fill{ height:100%; border-radius:999px; background:#14916B; transition:width .3s ease; }
+      .goal-slider-label{ display:block; font-size:12px; font-weight:600; color:var(--dim); margin-top:.75rem; }
+      .goal-target-row{ display:flex; align-items:center; gap:.5rem; margin-top:.25rem; }
+      .goal-target-row .lbl{ font-size:12px; color:var(--dim); }
+      .goal-target-input{ width:7rem; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); padding:.25rem .5rem; font-weight:600; font-size:14px; font-family:inherit; }
+      .goal-togo{ font-size:12px; color:var(--dim); margin-left:auto; text-align:right; }
+      .goal-form{ border-radius:16px; background:var(--surface); border:1px solid var(--border); padding:1rem; margin-top:.75rem; }
+      .goal-form .gf-title{ font-weight:700; font-size:14px; }
+      .goal-form .gf-row{ display:flex; flex-direction:column; gap:.5rem; margin-top:.5rem; }
+      @media (min-width:640px){ .goal-form .gf-row{ flex-direction:row; align-items:center; } }
+      .goal-form input[type="text"]{ flex:1; min-width:0; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); padding:.5rem .75rem; font-size:14px; font-family:inherit; }
+      .goal-form .target-wrap{ display:flex; align-items:center; gap:.25rem; }
+      .goal-form .target-wrap .dollar{ font-weight:700; color:var(--dim); }
+      .goal-form input[type="number"]{ width:8rem; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); padding:.5rem .75rem; font-size:14px; font-family:inherit; }
+      .quick{ margin-top:.75rem; }
+      .quick label{ font-size:12px; font-weight:600; color:var(--dim); }
+
+      /* Actuals / transactions */
+      .actual-grid{ display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:.75rem; }
+      .actual-card{ border-radius:16px; background:var(--surface); border:1px solid var(--border); padding:1rem; }
+      .actual-card .lbl{ font-size:12px; font-weight:700; color:var(--dim); }
+      .actual-card .amt{ font-weight:800; font-size:20px; margin-top:.25rem; }
+      .actual-card .planned{ font-size:12px; color:var(--dim); margin-top:.15rem; }
+      .actual-bar{ height:8px; border-radius:999px; background:var(--surface2); margin-top:.5rem; overflow:hidden; }
+      .actual-fill{ height:100%; }
+      .txn-form{ border-radius:16px; background:var(--surface); border:1px solid var(--border); padding:1rem; margin-top:.75rem; display:flex; flex-direction:column; gap:.75rem; }
+      .kind-toggle{ display:flex; gap:.5rem; }
+      .kind-btn{ flex:1; padding:.5rem; border-radius:12px; font-weight:700; font-size:14px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-family:inherit; }
+      .kind-btn.on-expense{ background:#C47A12; color:#fff; border-color:transparent; }
+      .kind-btn.on-income{ background:#14916B; color:#fff; border-color:transparent; }
+      .txn-2col{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+      .txn-2col select, .txn-2col input{ width:100%; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); padding:.5rem .75rem; font-size:14px; font-family:inherit; }
+      .txn-amt-row{ display:flex; align-items:center; gap:.5rem; }
+      .txn-amt-row .dollar{ font-weight:700; color:var(--dim); }
+      .txn-amt-row input{ flex:1; min-width:0; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); padding:.5rem .75rem; font-weight:700; font-family:inherit; }
+      .txn-note-input{ width:100%; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); padding:.5rem .75rem; font-size:14px; font-family:inherit; }
+      .log-btn{ width:100%; padding:.75rem; border-radius:12px; border:none; background:#0E3B2E; color:#fff; font-weight:800; font-size:15px; cursor:pointer; font-family:inherit; }
+      .txn-list{ margin-top:.75rem; display:flex; flex-direction:column; gap:.5rem; }
+      .txn-empty{ font-size:14px; color:var(--dim); padding:.5rem .25rem; }
+      .txn-row{ display:flex; align-items:center; gap:.75rem; border-radius:12px; background:var(--surface); border:1px solid var(--border); padding:.6rem .75rem; }
+      .txn-badge{ width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#fff; flex-shrink:0; }
+      .txn-main{ flex:1; min-width:0; }
+      .txn-main .t{ font-weight:600; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .txn-main .s{ font-size:12px; color:var(--dim); }
+      .txn-amt{ font-weight:700; font-size:14px; white-space:nowrap; }
+      .footer-note{ text-align:center; font-size:12px; color:var(--dim); padding-top:.5rem; line-height:1.6; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="topline">
+        <p id="monthLine"></p>
+        <span class="pill v2">V2</span>
+      </div>
+
+      <!-- HERO: net balance -->
+      <section class="hero" aria-label="Monthly summary">
+        <div class="blob1"></div><div class="blob2"></div>
+        <p class="kicker">Left over each month</p>
+        <p class="net" id="heroNet">$0</p>
+        <p class="sub" id="heroSub"></p>
+        <div class="bars">
+          <div>
+            <div class="bar-head"><span>INCOME</span><span id="heroIncomeLbl">$0/mo</span></div>
+            <div class="bar-track"><div class="bar-fill" id="heroIncomeBar" style="width:0%; background:#3ECF9A;"></div></div>
+          </div>
+          <div>
+            <div class="bar-head"><span>EXPENSES</span><span id="heroExpenseLbl">$0/mo</span></div>
+            <div class="bar-track"><div class="bar-fill" id="heroExpenseBar" style="width:0%; background:#F2B544;"></div></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><p>PER DAY SPEND</p><p id="statPerDay">$0</p></div>
+          <div class="stat"><p>YEARLY IN</p><p id="statYearIn">$0</p></div>
+          <div class="stat"><p>YEARLY OUT</p><p id="statYearOut">$0</p></div>
+        </div>
+        <p class="perday-note" id="statPerDayNote"></p>
+      </section>
+
+      <!-- TARGETS -->
+      <section class="card" aria-label="Your targets">
+        <h2>Your targets</h2>
+        <p class="hint">Two sliders that tell you if the plan above is actually good enough.</p>
+        <div class="target-block">
+          <div class="target-head"><label for="savingsRateSlider">Savings rate goal</label><span class="val" id="savingsRateVal">20%</span></div>
+          <input id="savingsRateSlider" aria-label="Savings rate goal percent" type="range" min="0" max="60" step="1" class="fin-slider" value="20" />
+          <p class="target-note" id="savingsRateNote"></p>
+        </div>
+        <div class="target-block">
+          <div class="target-head"><label for="emergencySlider">Emergency fund cushion</label><span class="val" id="emergencyVal">3 mo</span></div>
+          <input id="emergencySlider" aria-label="Emergency fund months" type="range" min="0" max="12" step="1" class="fin-slider" value="3" />
+          <p class="target-note" id="emergencyNote"></p>
+        </div>
+      </section>
+
+      <!-- INCOME -->
+      <section aria-label="Income">
+        <div class="sec-head">
+          <div><h2>Income</h2><p class="hint">Everything coming in, monthly</p></div>
+          <p class="sec-total" id="incomeTotal" style="color:#14916B;">$0</p>
+        </div>
+        <div class="pie-card" id="incomePieCard" hidden>
+          <svg class="pie-svg" id="incomePieSvg" viewBox="0 0 150 150" role="img" aria-label="Income breakdown chart"></svg>
+          <div style="flex:1; min-width:0;">
+            <ul class="pie-legend" id="incomePieLegend"></ul>
+            <p class="pie-hint">Tap a number to see it expanded.</p>
+          </div>
+        </div>
+        <div class="grid2" id="incomeGrid"></div>
+        <form class="add-form" id="addIncomeForm">
+          <input type="text" id="newIncomeName" aria-label="New income category name" placeholder="Add income, e.g. Tutoring, Internship" maxlength="60" />
+          <button type="submit" class="btn btn-green">Add</button>
+        </form>
+        <p class="err" id="incomeErr" hidden></p>
+      </section>
+
+      <!-- EXPENSES -->
+      <section aria-label="Expenses">
+        <div class="sec-head">
+          <div><h2>Expenses</h2><p class="hint">Everything going out, monthly</p></div>
+          <p class="sec-total" id="expenseTotal" style="color:#C47A12;">$0</p>
+        </div>
+        <div class="pie-card" id="pieCard" hidden>
+          <svg class="pie-svg" id="pieSvg" viewBox="0 0 150 150" role="img" aria-label="Expense breakdown chart"></svg>
+          <div style="flex:1; min-width:0;">
+            <ul class="pie-legend" id="pieLegend"></ul>
+            <p class="pie-hint">Tap a number to see it expanded.</p>
+          </div>
+        </div>
+        <div class="grid2" id="expenseGrid"></div>
+        <form class="add-form" id="addExpenseForm">
+          <input type="text" id="newExpenseName" aria-label="New expense category name" placeholder="Add expense, e.g. Gym, Car insurance" maxlength="60" />
+          <button type="submit" class="btn btn-amber">Add</button>
+        </form>
+        <p class="err" id="expenseErr" hidden></p>
+      </section>
+
+      <!-- GOALS -->
+      <section aria-label="Savings goals">
+        <div class="sec-head">
+          <div><h2>Savings goals</h2><p class="hint">Name it, set the target, drag as you save</p></div>
+        </div>
+        <div id="goalsWrap"></div>
+        <form class="goal-form" id="goalForm">
+          <p class="gf-title">New goal</p>
+          <div class="gf-row">
+            <input type="text" id="goalName" aria-label="Goal name" placeholder="e.g. Trip, Emergency fund" maxlength="60" />
+            <div class="target-wrap"><span class="dollar">$</span><input type="number" id="goalTarget" aria-label="Goal target amount" min="1" placeholder="Target" /></div>
+            <button type="submit" class="btn btn-green">Add goal</button>
+          </div>
+          <p class="err" id="goalErr" hidden></p>
+          <div class="quick">
+            <label for="goalQuickSlider">Quick target, drag, then it fills the box</label>
+            <input id="goalQuickSlider" aria-label="Quick goal target slider" type="range" min="100" max="10000" step="50" class="fin-slider" value="0" />
+            <div class="slider-labels"><span>$100</span><span>$10,000</span></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ACTUALS / TRANSACTIONS -->
+      <section aria-label="This month, for real">
+        <div class="sec-head">
+          <div><h2>This month, for real</h2><p class="hint">Log what actually happened, planned vs. real, side by side</p></div>
+        </div>
+        <div class="actual-grid">
+          <div class="actual-card">
+            <p class="lbl">ACTUAL IN</p>
+            <p class="amt" id="actualIn" style="color:#14916B;">$0</p>
+            <p class="planned" id="actualInPlanned">Planned $0</p>
+            <div class="actual-bar"><div class="actual-fill" id="actualInBar" style="width:0%; background:#14916B;"></div></div>
+          </div>
+          <div class="actual-card">
+            <p class="lbl">ACTUAL OUT</p>
+            <p class="amt" id="actualOut" style="color:#C47A12;">$0</p>
+            <p class="planned" id="actualOutPlanned">Planned $0</p>
+            <div class="actual-bar"><div class="actual-fill" id="actualOutBar" style="width:0%; background:#C47A12;"></div></div>
+          </div>
+        </div>
+
+        <form class="txn-form" id="txnForm">
+          <div class="kind-toggle">
+            <button type="button" class="kind-btn on-expense" id="kindExpenseBtn" aria-label="Log an expense">- Expense</button>
+            <button type="button" class="kind-btn" id="kindIncomeBtn" aria-label="Log income">+ Income</button>
+          </div>
+          <div class="txn-2col">
+            <select id="txnCategory" aria-label="Transaction category"></select>
+            <input type="date" id="txnDate" aria-label="Transaction date" />
+          </div>
+          <div>
+            <div class="txn-amt-row">
+              <span class="dollar">$</span>
+              <input type="number" id="txnAmount" aria-label="Transaction amount in dollars" min="0" step="0.01" placeholder="0.00" />
+            </div>
+            <input type="range" id="txnSlider" aria-label="Transaction amount slider" min="0" max="500" step="1" class="fin-slider" value="0" />
+            <div class="slider-labels"><span>$0</span><span>$500, or type any amount above</span></div>
+          </div>
+          <input type="text" class="txn-note-input" id="txnNote" aria-label="Transaction note" placeholder="Note (optional), e.g. H-E-B run, paycheck" maxlength="120" />
+          <p class="err" id="txnErr" hidden></p>
+          <button type="submit" class="log-btn">Log it</button>
+        </form>
+
+        <div class="txn-list" id="txnList"></div>
+      </section>
+
+      <p class="footer-note">All amounts are monthly unless it says otherwise. Drag, type, log, and the totals update live.<br />Your numbers save automatically in this browser, on this device, so they are here when you come back. They do not sync to other devices or browsers, and clearing browser data clears them.</p>
+
+      <!-- Expanded pie view -->
+      <div class="pie-modal" id="pieModal" hidden role="dialog" aria-modal="true" aria-labelledby="pieModalTitle">
+        <div class="pie-modal-backdrop" id="pieModalBackdrop"></div>
+        <div class="pie-modal-card">
+          <div class="pie-modal-head">
+            <div>
+              <h3 id="pieModalTitle">Breakdown</h3>
+              <p id="pieModalSub"></p>
+            </div>
+            <button type="button" class="pie-modal-close" id="pieModalClose" aria-label="Close expanded view">×</button>
+          </div>
+          <div class="pie-modal-chart"><svg id="pieModalSvg" viewBox="0 0 150 150" role="img" aria-label="Expanded breakdown chart"></svg></div>
+          <div id="pieModalFocus"></div>
+          <ul class="pie-modal-list" id="pieModalList"></ul>
+          <div class="pie-modal-total"><span id="pieModalTotalLabel">Total</span><span id="pieModalTotalVal">$0/mo</span></div>
+        </div>
+      </div>
+    </main>
+    <script>
+    "use strict";
+    var EXPENSE_COLORS = ["#0E3B2E", "#14916B", "#C47A12", "#7A5C2E", "#2A7FFF", "#8B5CF6", "#D64545", "#5B7A6B", "#B7791F", "#6B7A72", "#334155", "#0F766E"];
+    var INCOME_COLORS = ["#14916B", "#0E3B2E", "#2FBF8F", "#2A7FFF", "#C47A12", "#8B5CF6", "#0F766E", "#7ED3B2", "#334155", "#B7791F"];
+    var INCOME_COLOR = "#14916B";
+    var EXPENSE_COLOR = "#C47A12";
+
+    function fmt(cents){
+      var v = cents / 100;
+      return v.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: (v % 1 === 0 ? 0 : 2) });
+    }
+    function fmtFull(cents){
+      return (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function el(id){ return document.getElementById(id); }
+    function sliderStyle(input, color, fillPct){
+      input.style.setProperty("--fill", fillPct + "%");
+      input.style.setProperty("--track-color", color);
+    }
+
+    /* State: everything starts at zero, same defaults as V1 */
+    var nextId = 1;
+    function mkItem(kind, name){ return { id: nextId++, kind: kind, name: name, amountCents: 0 }; }
+    var items = [];
+    ["Job / work", "Family support", "Scholarships & aid", "Side income"].forEach(function(n){ items.push(mkItem("income", n)); });
+    ["Rent & housing", "Groceries", "Dining out", "Transport / gas", "Tuition & books", "Subscriptions", "Fun & going out", "Shopping", "Health", "Other spending"].forEach(function(n){ items.push(mkItem("expense", n)); });
+    var transactions = [];
+    var goals = [];
+    var nextTxnId = 1, nextGoalId = 1;
+    var savingsTarget = 20;
+    var emergencyMonths = 3;
+    var txnKind = "expense";
+
+    /* ---------- Persistence: localStorage, this browser / device only ---------- */
+    var STORAGE_KEY = "personal-finance-v2-state-v1";
+    function saveState(){
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          items: items,
+          transactions: transactions,
+          goals: goals,
+          nextId: nextId,
+          nextTxnId: nextTxnId,
+          nextGoalId: nextGoalId,
+          savingsTarget: savingsTarget,
+          emergencyMonths: emergencyMonths
+        }));
+      } catch (e) { /* storage unavailable (private mode, quota) - page still works in-memory */ }
+    }
+    function loadState(){
+      var raw = null;
+      try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { return; }
+      if (!raw) return;
+      var data = null;
+      try { data = JSON.parse(raw); } catch (e) { return; }
+      if (!data || typeof data !== "object") return;
+      if (Array.isArray(data.items)) {
+        var cleanItems = data.items.filter(function(i){
+          return i && typeof i.name === "string" && (i.kind === "income" || i.kind === "expense") && isFinite(Number(i.amountCents));
+        }).map(function(i){
+          return { id: Number(i.id) || 0, kind: i.kind, name: i.name, amountCents: Math.max(0, Math.round(Number(i.amountCents) || 0)) };
+        });
+        items = cleanItems;
+      }
+      if (Array.isArray(data.transactions)) {
+        transactions = data.transactions.filter(function(t){
+          return t && (t.kind === "income" || t.kind === "expense") && isFinite(Number(t.amountCents)) && typeof t.txnDate === "string";
+        }).map(function(t){
+          return { id: Number(t.id) || 0, kind: t.kind, category: String(t.category || "Other"), amountCents: Math.max(0, Math.round(Number(t.amountCents) || 0)), note: String(t.note || ""), txnDate: t.txnDate };
+        });
+      }
+      if (Array.isArray(data.goals)) {
+        goals = data.goals.filter(function(g){
+          return g && typeof g.name === "string" && isFinite(Number(g.targetCents));
+        }).map(function(g){
+          return { id: Number(g.id) || 0, name: g.name, targetCents: Math.max(0, Math.round(Number(g.targetCents) || 0)), savedCents: Math.max(0, Math.round(Number(g.savedCents) || 0)) };
+        });
+      }
+      function nextAfter(list, fallback){
+        var m = 0;
+        list.forEach(function(x){ if (Number(x.id) > m) m = Number(x.id); });
+        return Math.max(fallback || 1, m + 1);
+      }
+      nextId = isFinite(Number(data.nextId)) && Number(data.nextId) > 0 ? Number(data.nextId) : nextAfter(items, 1);
+      /* Ensure ids are unique and counters stay ahead even if saved counters were stale */
+      var seen = {};
+      items.forEach(function(i){ if (!i.id || seen[i.id]) i.id = nextId++; seen[i.id] = true; });
+      nextId = nextAfter(items, nextId);
+      nextTxnId = isFinite(Number(data.nextTxnId)) && Number(data.nextTxnId) > 0 ? Number(data.nextTxnId) : nextAfter(transactions, 1);
+      transactions.forEach(function(t){ if (!t.id) t.id = nextTxnId++; });
+      nextTxnId = nextAfter(transactions, nextTxnId);
+      nextGoalId = isFinite(Number(data.nextGoalId)) && Number(data.nextGoalId) > 0 ? Number(data.nextGoalId) : nextAfter(goals, 1);
+      goals.forEach(function(g){ if (!g.id) g.id = nextGoalId++; });
+      nextGoalId = nextAfter(goals, nextGoalId);
+      if (isFinite(Number(data.savingsTarget))) savingsTarget = Math.min(60, Math.max(0, Math.round(Number(data.savingsTarget))));
+      if (isFinite(Number(data.emergencyMonths))) emergencyMonths = Math.min(12, Math.max(0, Math.round(Number(data.emergencyMonths))));
+    }
+    loadState();
+
+    function incomeItems(){ return items.filter(function(i){ return i.kind === "income"; }); }
+    function expenseItems(){ return items.filter(function(i){ return i.kind === "expense"; }); }
+    function totalIncome(){ return incomeItems().reduce(function(s, i){ return s + i.amountCents; }, 0); }
+    function totalExpenses(){ return expenseItems().reduce(function(s, i){ return s + i.amountCents; }, 0); }
+    function currentMonthInfo(){
+      var now = new Date();
+      var days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      var monthName = now.toLocaleDateString("en-US", { month: "long" });
+      return { days: days, monthName: monthName, year: now.getFullYear() };
+    }
+
+    /* ---------- Summary: hero, targets, pie, actuals ---------- */
+    function renderSummary(){
+      var ti = totalIncome(), te = totalExpenses(), net = ti - te;
+      var rate = ti > 0 ? Math.max(0, (net / ti) * 100) : 0;
+
+      el("heroNet").textContent = (net < 0 ? "-" : "") + fmt(Math.abs(net));
+      el("heroSub").textContent =
+        (ti === 0 && te === 0) ? "Drag the sliders below to build your month. Everything updates live."
+        : net >= 0 ? "You keep " + rate.toFixed(0) + "% of what comes in. That's " + fmt(net * 12) + " a year if you hold this."
+        : "You're " + fmt(Math.abs(net)) + " over each month, " + fmt(Math.abs(net * 12)) + " a year. Trim an expense slider and watch this flip.";
+      var barTotal = Math.max(ti, te, 1);
+      el("heroIncomeLbl").textContent = fmt(ti) + "/mo";
+      el("heroExpenseLbl").textContent = fmt(te) + "/mo";
+      el("heroIncomeBar").style.width = ((ti / barTotal) * 100) + "%";
+      el("heroExpenseBar").style.width = ((te / barTotal) * 100) + "%";
+      var monthInfo = currentMonthInfo();
+      var perDayCents = Math.round(te / monthInfo.days);
+      el("statPerDay").textContent = fmt(perDayCents);
+      el("statPerDayNote").textContent = "Per day spend: planned expenses " + fmt(te) + "/mo ÷ " + monthInfo.days + " days in " + monthInfo.monthName;
+      el("statYearIn").textContent = fmt(ti * 12);
+      el("statYearOut").textContent = fmt(te * 12);
+      el("incomeTotal").textContent = fmt(ti);
+      el("expenseTotal").textContent = fmt(te);
+
+      /* Targets */
+      el("savingsRateVal").textContent = savingsTarget + "%";
+      sliderStyle(el("savingsRateSlider"), "#14916B", (savingsTarget / 60) * 100);
+      var targetSave = Math.round(ti * (savingsTarget / 100));
+      var gap = targetSave - Math.max(0, net);
+      el("savingsRateNote").textContent =
+        ti === 0 ? "At " + savingsTarget + "%, you'd aim to keep " + savingsTarget + "% of any income."
+        : gap <= 0 ? "You're beating it. Target is " + fmt(targetSave) + "/mo and you're at " + fmt(Math.max(0, net)) + "."
+        : "You'd need " + fmt(targetSave) + "/mo saved to hit " + savingsTarget + "%. You're " + fmt(gap) + " short. That's the gap to close.";
+
+      el("emergencyVal").textContent = emergencyMonths + " mo";
+      sliderStyle(el("emergencySlider"), "#C47A12", (emergencyMonths / 12) * 100);
+      var emergTarget = te * emergencyMonths;
+      el("emergencyNote").textContent =
+        te > 0 ? emergencyMonths + " months of expenses = " + fmt(emergTarget) + " set aside. At " + fmt(Math.max(0, net)) + "/mo saved, that's " + (net > 0 ? Math.ceil(emergTarget / Math.max(1, net)) + " months to build it." : "not building yet. Get the monthly leftover above $0 first.")
+        : "Set your expenses below and this will show the cushion you need.";
+
+      renderPie();
+      renderIncomePie();
+      renderActuals();
+      saveState();
+    }
+
+    function escHtml(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function buildPieSvgInner(data, totalDollars){
+      var C = 2 * Math.PI * 59;
+      var offset = 0;
+      var svg = "";
+      data.forEach(function(d){
+        var frac = totalDollars > 0 ? d.value / totalDollars : 0;
+        var len = frac * C;
+        var draw = data.length > 1 ? Math.max(0, len - 3) : len;
+        svg += '<circle cx="75" cy="75" r="59" fill="none" stroke="' + d.color + '" stroke-width="22" stroke-dasharray="' + draw + ' ' + (C - draw) + '" stroke-dashoffset="' + (-offset) + '" transform="rotate(-90 75 75)"><title>' + escHtml(d.name) + ": " + fmtFull(Math.round(d.value * 100)) + '</title></circle>';
+        offset += len;
+      });
+      return svg;
+    }
+    function wirePieButtons(container, kind){
+      if (!container) return;
+      var btns = container.querySelectorAll(".pie-num-btn");
+      for (var i = 0; i < btns.length; i++){
+        (function(btn){
+          btn.addEventListener("click", function(){ openPieModal(kind, btn.getAttribute("data-name") || ""); });
+        })(btns[i]);
+      }
+    }
+
+    function renderPie(){
+      var data = expenseItems().filter(function(i){ return i.amountCents > 0; }).map(function(i, idx){
+        return { name: i.name, value: i.amountCents / 100, color: EXPENSE_COLORS[idx % EXPENSE_COLORS.length] };
+      });
+      var card = el("pieCard");
+      if (!data.length){ card.hidden = true; el("pieSvg").innerHTML = ""; el("pieLegend").innerHTML = ""; return; }
+      card.hidden = false;
+      var te = totalExpenses();
+      var totalDollars = data.reduce(function(s, d){ return s + d.value; }, 0);
+      el("pieSvg").innerHTML = buildPieSvgInner(data, totalDollars);
+      var sorted = data.slice().sort(function(a, b){ return b.value - a.value; });
+      var html = "";
+      sorted.slice(0, 5).forEach(function(d){
+        var pct = te > 0 ? Math.round((d.value / (te / 100)) * 1000) / 10 : 0;
+        html += '<li><span class="pie-dot" style="background:' + d.color + '"></span><span class="pie-name">' + escHtml(d.name) + '</span><button type="button" class="pie-num-btn" data-name="' + escHtml(d.name) + '" aria-label="Expand ' + escHtml(d.name) + ' expense details">' + fmt(Math.round(d.value * 100)) + ' · ' + pct + '%</button></li>';
+      });
+      html += '<li class="pie-biggest">Biggest: ' + escHtml(sorted[0].name) + " at " + fmt(Math.round(sorted[0].value * 100)) + "/mo</li>";
+      el("pieLegend").innerHTML = html;
+      wirePieButtons(el("pieLegend"), "expense");
+    }
+
+    function renderIncomePie(){
+      var data = incomeItems().filter(function(i){ return i.amountCents > 0; }).map(function(i, idx){
+        return { name: i.name, value: i.amountCents / 100, color: INCOME_COLORS[idx % INCOME_COLORS.length] };
+      });
+      var card = el("incomePieCard");
+      if (!card) return;
+      if (!data.length){ card.hidden = true; el("incomePieSvg").innerHTML = ""; el("incomePieLegend").innerHTML = ""; return; }
+      card.hidden = false;
+      var ti = totalIncome();
+      var totalDollars = data.reduce(function(s, d){ return s + d.value; }, 0);
+      el("incomePieSvg").innerHTML = buildPieSvgInner(data, totalDollars);
+      var sorted = data.slice().sort(function(a, b){ return b.value - a.value; });
+      var html = "";
+      sorted.slice(0, 5).forEach(function(d){
+        var pct = ti > 0 ? Math.round((d.value / (ti / 100)) * 1000) / 10 : 0;
+        html += '<li><span class="pie-dot" style="background:' + d.color + '"></span><span class="pie-name">' + escHtml(d.name) + '</span><button type="button" class="pie-num-btn" data-name="' + escHtml(d.name) + '" aria-label="Expand ' + escHtml(d.name) + ' income details">' + fmt(Math.round(d.value * 100)) + ' · ' + pct + '%</button></li>';
+      });
+      html += '<li class="pie-biggest">Biggest source: ' + escHtml(sorted[0].name) + " at " + fmt(Math.round(sorted[0].value * 100)) + "/mo</li>";
+      el("incomePieLegend").innerHTML = html;
+      wirePieButtons(el("incomePieLegend"), "income");
+    }
+
+    /* ---------- Expanded pie modal ---------- */
+    var lastPieTrigger = null;
+    function openPieModal(kind, focusName){
+      var isIncome = kind === "income";
+      var source = isIncome ? incomeItems() : expenseItems();
+      var colors = isIncome ? INCOME_COLORS : EXPENSE_COLORS;
+      var data = source.filter(function(i){ return i.amountCents > 0; }).map(function(i, idx){
+        var origIdx = source.indexOf(i);
+        return { name: i.name, value: i.amountCents / 100, cents: i.amountCents, color: colors[origIdx % colors.length] };
+      });
+      /* Keep colors consistent with the small charts, which color by filtered order */
+      var smallData = source.filter(function(i){ return i.amountCents > 0; }).map(function(i, idx){
+        return { name: i.name, value: i.amountCents / 100, cents: i.amountCents, color: colors[idx % colors.length] };
+      });
+      data = smallData;
+      if (!data.length) return;
+      var totalCents = data.reduce(function(s, d){ return s + d.cents; }, 0);
+      var totalDollars = totalCents / 100;
+      el("pieModalTitle").textContent = isIncome ? "Income breakdown" : "Expenses breakdown";
+      el("pieModalSub").textContent = isIncome ? "Where your money comes from, expanded. Monthly and yearly, with each source's share." : "Where your money goes, expanded. Monthly and yearly, with each category's share.";
+      el("pieModalSvg").innerHTML = buildPieSvgInner(data, totalDollars);
+      el("pieModalSvg").setAttribute("aria-label", isIncome ? "Expanded income breakdown chart" : "Expanded expense breakdown chart");
+      var sorted = data.slice().sort(function(a, b){ return b.value - a.value; });
+      var focus = null;
+      sorted.forEach(function(d){ if (d.name === focusName) focus = d; });
+      var focusHtml = "";
+      if (focus){
+        var fpct = totalCents > 0 ? (focus.cents / totalCents) * 100 : 0;
+        var modalMonth = currentMonthInfo();
+        var focusPerDay = Math.round(focus.cents / modalMonth.days);
+        focusHtml = '<div style="border:1px solid var(--border); border-radius:14px; padding:.9rem 1rem; background:var(--surface2);">' +
+          '<p style="font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--dim);">YOU TAPPED</p>' +
+          '<p style="font-weight:800; font-size:20px; margin-top:.2rem;">' + escHtml(focus.name) + ' — ' + fmt(focus.cents) + '/mo</p>' +
+          '<p style="font-size:14px; color:var(--dim); margin-top:.2rem; line-height:1.5;">' + fpct.toFixed(1) + '% of ' + (isIncome ? "income" : "expenses") + ' · ' + fmt(focus.cents * 12) + '/yr · ' + fmt(focusPerDay) + '/day</p>' +
+          '<p style="font-size:12.5px; color:var(--dim); margin-top:.25rem; line-height:1.5;">Per day = ' + fmt(focus.cents) + '/mo ÷ ' + modalMonth.days + ' days in ' + escHtml(modalMonth.monthName) + '</p></div>';
+      }
+      el("pieModalFocus").innerHTML = focusHtml;
+      var listHtml = "";
+      sorted.forEach(function(d){
+        var pct = totalCents > 0 ? (d.cents / totalCents) * 100 : 0;
+        var hl = focus && d.name === focus.name ? ' style="border-color:var(--accent2);"' : '';
+        listHtml += '<li' + hl + '><div class="pie-modal-row"><span class="pie-dot" style="background:' + d.color + '"></span><span class="pie-name">' + escHtml(d.name) + '</span><span class="pie-modal-amt">' + fmt(d.cents) + '/mo</span></div>' +
+          '<div class="pie-modal-sub"><span>' + pct.toFixed(1) + '% of total</span><span>' + fmt(d.cents * 12) + '/yr</span></div>' +
+          '<div class="pie-modal-bar"><div class="pie-modal-bar-fill" style="width:' + pct.toFixed(1) + '%; background:' + d.color + ';"></div></div></li>';
+      });
+      el("pieModalList").innerHTML = listHtml;
+      el("pieModalTotalLabel").textContent = isIncome ? "Total income" : "Total expenses";
+      el("pieModalTotalVal").textContent = fmt(totalCents) + "/mo · " + fmt(totalCents * 12) + "/yr";
+      lastPieTrigger = document.activeElement;
+      el("pieModal").hidden = false;
+      document.body.style.overflow = "hidden";
+      el("pieModalClose").focus();
+    }
+    function closePieModal(){
+      el("pieModal").hidden = true;
+      document.body.style.overflow = "";
+      if (lastPieTrigger && lastPieTrigger.focus) lastPieTrigger.focus();
+    }
+
+    /* ---------- Budget slider rows ---------- */
+    function buildRow(item, maxDefault, color){
+      var wrap = document.createElement("div");
+      wrap.className = "row-card";
+      var dollars = item.amountCents / 100;
+      var max = Math.max(maxDefault, Math.ceil(dollars * 1.6 / 50) * 50, 500);
+
+      var top = document.createElement("div"); top.className = "row-top";
+      var left = document.createElement("div"); left.style.minWidth = "0";
+      var nm = document.createElement("p"); nm.className = "row-name"; nm.textContent = item.name;
+      var sub = document.createElement("p"); sub.className = "row-sub";
+      left.appendChild(nm); left.appendChild(sub);
+      var right = document.createElement("div"); right.className = "row-amt";
+      var ds = document.createElement("span"); ds.className = "dollar"; ds.textContent = "$";
+      var input = document.createElement("input");
+      input.type = "number"; input.min = "0"; input.inputMode = "decimal"; input.className = "amt-input";
+      input.setAttribute("aria-label", item.name + " monthly amount in dollars");
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del-btn"; del.textContent = "×";
+      del.setAttribute("aria-label", "Delete " + item.name);
+      right.appendChild(ds); right.appendChild(input); right.appendChild(del);
+      top.appendChild(left); top.appendChild(right);
+
+      var slider = document.createElement("input");
+      slider.type = "range"; slider.min = "0"; slider.max = String(max); slider.step = "5"; slider.className = "fin-slider";
+      slider.setAttribute("aria-label", "Slider for " + item.name);
+      var labels = document.createElement("div"); labels.className = "slider-labels";
+      labels.innerHTML = "<span>$0</span><span>$" + max.toLocaleString("en-US") + "</span>";
+
+      wrap.appendChild(top); wrap.appendChild(slider); wrap.appendChild(labels);
+
+      /* Steady range growth and shrinkage, paced by a timer, not by input events.
+         While the slider is held pinned at the top end, the max grows by $500
+         every 750ms (about $1,000 every second or two) and the value rides up
+         with it. While it is held pulled well back, the max shrinks at the same
+         pace, down to the starting range. Only the max money amount changes;
+         the slider itself always stays the same physical size. */
+      var GROW_STEP = 500, GROW_MS = 750;
+      var floorMax = max;
+      var holdTimer = null;
+      function setMax(nm){
+        max = nm;
+        slider.max = String(max);
+        if (labels.children[1]) labels.children[1].textContent = "$" + max.toLocaleString("en-US");
+      }
+      function growMax(){ setMax(max + GROW_STEP); }
+      function shrinkMax(){
+        var d = item.amountCents / 100;
+        var target = Math.max(floorMax, Math.ceil((d * 2) / 50) * 50);
+        if (max > target) setMax(Math.max(target, max - GROW_STEP));
+      }
+      function ensureHeadroom(){
+        /* Only for values typed into the number box: jump the range past the value in one step */
+        var d = item.amountCents / 100;
+        if (d > max) setMax(Math.max(max + GROW_STEP, Math.ceil((d * 1.2) / 50) * 50));
+      }
+      function stopHold(){ if (holdTimer){ clearInterval(holdTimer); holdTimer = null; } }
+      function tickHold(){
+        var d = Number(slider.value);
+        if (d >= max){
+          growMax();
+          item.amountCents = max * 100;
+          slider.value = String(max);
+          paint(); renderSummary();
+        } else if (d <= max * 0.45 && max > floorMax){
+          shrinkMax();
+          paint();
+        }
+      }
+      slider.addEventListener("pointerdown", function(){
+        stopHold();
+        holdTimer = setInterval(tickHold, GROW_MS);
+      });
+      window.addEventListener("pointerup", stopHold);
+      window.addEventListener("pointercancel", stopHold);
+
+      function paint(){
+        ensureHeadroom();
+        var d = item.amountCents / 100;
+        sub.textContent = d > 0 ? fmt(item.amountCents) + " / mo · " + fmt(item.amountCents * 12) + " / yr" : "Not set, drag to add";
+        if (document.activeElement !== input) input.value = String(d);
+        if (document.activeElement !== slider) slider.value = String(d);
+        sliderStyle(slider, color, Math.min(100, (d / max) * 100));
+      }
+      slider.addEventListener("input", function(){
+        item.amountCents = Math.round(Number(slider.value) * 100);
+        paint(); renderSummary();
+      });
+      input.addEventListener("input", function(){
+        var v = Number(input.value) || 0;
+        item.amountCents = Math.max(0, Math.round(v * 100));
+        paint(); renderSummary();
+      });
+      input.addEventListener("blur", function(){ renderItems(); });
+      input.addEventListener("keydown", function(e){ if (e.key === "Enter") input.blur(); });
+      del.addEventListener("click", function(){
+        items = items.filter(function(i){ return i.id !== item.id; });
+        renderItems(); renderSummary(); populateCategories();
+      });
+      paint();
+      return wrap;
+    }
+
+    function renderItems(){
+      var ig = el("incomeGrid"); ig.innerHTML = "";
+      incomeItems().forEach(function(item){ ig.appendChild(buildRow(item, 6000, INCOME_COLOR)); });
+      var eg = el("expenseGrid"); eg.innerHTML = "";
+      expenseItems().forEach(function(item, idx){
+        eg.appendChild(buildRow(item, item.name.toLowerCase().indexOf("rent") >= 0 ? 2500 : 1000, EXPENSE_COLORS[idx % EXPENSE_COLORS.length]));
+      });
+    }
+
+    /* ---------- Goals ---------- */
+    function renderGoals(){
+      var wrap = el("goalsWrap"); wrap.innerHTML = "";
+      if (!goals.length){
+        var d = document.createElement("div"); d.className = "empty-box";
+        d.textContent = "No goals yet. A trip? A car? An emergency cushion? Add your first one below, it takes ten seconds.";
+        wrap.appendChild(d);
+        saveState();
+        return;
+      }
+      var grid = document.createElement("div"); grid.className = "grid2"; grid.style.marginTop = ".75rem";
+      goals.forEach(function(g){ grid.appendChild(buildGoal(g)); });
+      wrap.appendChild(grid);
+      saveState();
+    }
+
+    function buildGoal(goal){
+      var card = document.createElement("div"); card.className = "row-card";
+      var pct = goal.targetCents > 0 ? Math.min(100, (goal.savedCents / goal.targetCents) * 100) : 0;
+      var max = Math.max(goal.targetCents / 100, 1000);
+
+      var top = document.createElement("div"); top.className = "goal-top";
+      var left = document.createElement("div");
+      var nm = document.createElement("p"); nm.className = "goal-name"; nm.textContent = goal.name;
+      var sub = document.createElement("p"); sub.className = "goal-sub";
+      left.appendChild(nm); left.appendChild(sub);
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del-btn"; del.textContent = "×";
+      del.setAttribute("aria-label", "Delete goal " + goal.name);
+      top.appendChild(left); top.appendChild(del);
+
+      var bar = document.createElement("div"); bar.className = "goal-bar";
+      var fill = document.createElement("div"); fill.className = "goal-fill";
+      bar.appendChild(fill);
+
+      var lbl = document.createElement("label"); lbl.className = "goal-slider-label"; lbl.textContent = "Saved so far, drag to update";
+      var slider = document.createElement("input");
+      slider.type = "range"; slider.min = "0"; slider.max = String(max); slider.step = "10"; slider.className = "fin-slider";
+      slider.setAttribute("aria-label", "Saved amount slider for " + goal.name);
+
+      var trow = document.createElement("div"); trow.className = "goal-target-row";
+      var tl = document.createElement("span"); tl.className = "lbl"; tl.textContent = "Target $";
+      var tinput = document.createElement("input");
+      tinput.type = "number"; tinput.min = "1"; tinput.className = "goal-target-input";
+      tinput.setAttribute("aria-label", "Target for " + goal.name);
+      var togo = document.createElement("span"); togo.className = "goal-togo";
+      trow.appendChild(tl); trow.appendChild(tinput); trow.appendChild(togo);
+
+      card.appendChild(top); card.appendChild(bar); card.appendChild(lbl); card.appendChild(slider); card.appendChild(trow);
+
+      function paint(){
+        var p = goal.targetCents > 0 ? Math.min(100, (goal.savedCents / goal.targetCents) * 100) : 0;
+        sub.textContent = fmt(goal.savedCents) + " saved of " + fmt(goal.targetCents) + " · " + p.toFixed(0) + "%";
+        fill.style.width = p + "%";
+        if (document.activeElement !== slider) slider.value = String(goal.savedCents / 100);
+        sliderStyle(slider, "#14916B", Math.min(100, ((goal.savedCents / 100) / max) * 100));
+        if (document.activeElement !== tinput) tinput.value = String(goal.targetCents / 100);
+        togo.textContent = goal.targetCents - goal.savedCents > 0 ? fmt(goal.targetCents - goal.savedCents) + " to go" : "Reached";
+      }
+      slider.addEventListener("input", function(){
+        goal.savedCents = Math.round(Number(slider.value) * 100);
+        paint();
+        saveState();
+      });
+      tinput.addEventListener("blur", function(){
+        var v = Number(tinput.value);
+        if (v > 0){ goal.targetCents = Math.round(v * 100); renderGoals(); }
+      });
+      tinput.addEventListener("keydown", function(e){ if (e.key === "Enter") tinput.blur(); });
+      del.addEventListener("click", function(){
+        goals = goals.filter(function(x){ return x.id !== goal.id; });
+        renderGoals();
+      });
+      paint();
+      return card;
+    }
+
+    /* ---------- Transactions ---------- */
+    function thisMonthPrefix(){ return new Date().toISOString().slice(0, 7); }
+    function renderActuals(){
+      var prefix = thisMonthPrefix();
+      var mt = transactions.filter(function(t){ return t.txnDate.indexOf(prefix) === 0; });
+      var ai = mt.filter(function(t){ return t.kind === "income"; }).reduce(function(s, t){ return s + t.amountCents; }, 0);
+      var ae = mt.filter(function(t){ return t.kind === "expense"; }).reduce(function(s, t){ return s + t.amountCents; }, 0);
+      var ti = totalIncome(), te = totalExpenses();
+      el("actualIn").textContent = fmt(ai);
+      el("actualOut").textContent = fmt(ae);
+      el("actualInPlanned").textContent = "Planned " + fmt(ti);
+      el("actualOutPlanned").textContent = "Planned " + fmt(te);
+      el("actualInBar").style.width = (ti > 0 ? Math.min(100, (ai / ti) * 100) : 0) + "%";
+      el("actualOutBar").style.width = (te > 0 ? Math.min(100, (ae / te) * 100) : 0) + "%";
+    }
+
+    function renderTxns(){
+      var list = el("txnList"); list.innerHTML = "";
+      if (!transactions.length){
+        var p = document.createElement("p"); p.className = "txn-empty";
+        p.textContent = "Nothing logged yet. Your first entry will show up here, newest first.";
+        list.appendChild(p);
+        saveState();
+        return;
+      }
+      var sorted = transactions.slice().sort(function(a, b){
+        if (a.txnDate !== b.txnDate) return a.txnDate < b.txnDate ? 1 : -1;
+        return b.id - a.id;
+      }).slice(0, 30);
+      sorted.forEach(function(t){
+        var row = document.createElement("div"); row.className = "txn-row";
+        var badge = document.createElement("span"); badge.className = "txn-badge";
+        badge.style.background = t.kind === "income" ? INCOME_COLOR : EXPENSE_COLOR;
+        badge.textContent = t.kind === "income" ? "+" : "-";
+        var main = document.createElement("div"); main.className = "txn-main";
+        var tt = document.createElement("p"); tt.className = "t"; tt.textContent = t.note || t.category;
+        var ss = document.createElement("p"); ss.className = "s"; ss.textContent = t.category + " · " + t.txnDate;
+        main.appendChild(tt); main.appendChild(ss);
+        var amt = document.createElement("p"); amt.className = "txn-amt";
+        amt.textContent = (t.kind === "income" ? "+" : "-") + fmt(t.amountCents);
+        var del = document.createElement("button");
+        del.type = "button"; del.className = "del-btn"; del.textContent = "×";
+        del.setAttribute("aria-label", "Delete transaction " + (t.note || t.category));
+        del.addEventListener("click", function(){
+          transactions = transactions.filter(function(x){ return x.id !== t.id; });
+          renderTxns(); renderActuals();
+        });
+        row.appendChild(badge); row.appendChild(main); row.appendChild(amt); row.appendChild(del);
+        list.appendChild(row);
+      });
+      saveState();
+    }
+
+    function populateCategories(){
+      var sel = el("txnCategory");
+      var current = sel.value;
+      var list = txnKind === "income" ? incomeItems() : expenseItems();
+      var html = '<option value="">Category…</option>';
+      list.forEach(function(c){ html += '<option value="' + c.name.replace(/"/g, "") + '">' + c.name.replace(/</g, "") + '</option>'; });
+      html += '<option value="Other">Other</option>';
+      sel.innerHTML = html;
+      if (current) sel.value = current;
+    }
+
+    function setTxnKind(kind){
+      txnKind = kind;
+      el("kindExpenseBtn").className = "kind-btn" + (kind === "expense" ? " on-expense" : "");
+      el("kindIncomeBtn").className = "kind-btn" + (kind === "income" ? " on-income" : "");
+      populateCategories();
+      paintTxnSlider();
+    }
+    function paintTxnSlider(){
+      var v = Number(el("txnAmount").value) || 0;
+      el("txnSlider").value = String(Math.min(500, v));
+      sliderStyle(el("txnSlider"), txnKind === "income" ? INCOME_COLOR : EXPENSE_COLOR, Math.min(100, (v / 500) * 100));
+    }
+
+    /* ---------- Wiring ---------- */
+    el("pieModalClose").addEventListener("click", closePieModal);
+    el("pieModalBackdrop").addEventListener("click", closePieModal);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !el("pieModal").hidden) closePieModal(); });
+
+    el("savingsRateSlider").addEventListener("input", function(e){
+      savingsTarget = Number(e.target.value);
+      renderSummary();
+    });
+    el("emergencySlider").addEventListener("input", function(e){
+      emergencyMonths = Number(e.target.value);
+      renderSummary();
+    });
+
+    el("addIncomeForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = el("newIncomeName").value.trim();
+      if (!name){ el("incomeErr").textContent = "Name the income source first."; el("incomeErr").hidden = false; return; }
+      el("incomeErr").hidden = true;
+      items.push(mkItem("income", name));
+      el("newIncomeName").value = "";
+      renderItems(); renderSummary(); populateCategories();
+    });
+    el("addExpenseForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = el("newExpenseName").value.trim();
+      if (!name){ el("expenseErr").textContent = "Name the expense first."; el("expenseErr").hidden = false; return; }
+      el("expenseErr").hidden = true;
+      items.push(mkItem("expense", name));
+      el("newExpenseName").value = "";
+      renderItems(); renderSummary(); populateCategories();
+    });
+
+    el("goalQuickSlider").addEventListener("input", function(e){
+      el("goalTarget").value = e.target.value;
+      sliderStyle(e.target, "#14916B", ((Number(e.target.value) || 0) / 10000) * 100);
+    });
+    el("goalForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = el("goalName").value.trim();
+      var t = Number(el("goalTarget").value);
+      if (!name){ el("goalErr").textContent = "Give the goal a name."; el("goalErr").hidden = false; return; }
+      if (!t || t <= 0){ el("goalErr").textContent = "Set a target amount above $0."; el("goalErr").hidden = false; return; }
+      el("goalErr").hidden = true;
+      goals.push({ id: nextGoalId++, name: name, targetCents: Math.round(t * 100), savedCents: 0 });
+      el("goalName").value = ""; el("goalTarget").value = "";
+      el("goalQuickSlider").value = "0";
+      sliderStyle(el("goalQuickSlider"), "#14916B", 0);
+      renderGoals();
+    });
+
+    el("kindExpenseBtn").addEventListener("click", function(){ setTxnKind("expense"); });
+    el("kindIncomeBtn").addEventListener("click", function(){ setTxnKind("income"); });
+    el("txnAmount").addEventListener("input", paintTxnSlider);
+    el("txnSlider").addEventListener("input", function(e){
+      el("txnAmount").value = e.target.value;
+      paintTxnSlider();
+    });
+    el("txnForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var amt = Number(el("txnAmount").value);
+      var cat = el("txnCategory").value;
+      if (!cat){ el("txnErr").textContent = "Pick a category."; el("txnErr").hidden = false; return; }
+      if (!amt || amt <= 0){ el("txnErr").textContent = "Enter an amount above $0."; el("txnErr").hidden = false; return; }
+      el("txnErr").hidden = true;
+      transactions.push({ id: nextTxnId++, kind: txnKind, category: cat, amountCents: Math.round(amt * 100), note: el("txnNote").value.trim(), txnDate: el("txnDate").value || new Date().toISOString().slice(0, 10) });
+      el("txnAmount").value = ""; el("txnNote").value = "";
+      paintTxnSlider();
+      renderTxns(); renderActuals();
+    });
+
+    /* Init */
+    var now = new Date();
+    el("monthLine").textContent = now.toLocaleDateString("en-US", { month: "long", year: "numeric" }) + " budget";
+    el("txnDate").value = now.toISOString().slice(0, 10);
+    el("savingsRateSlider").value = String(savingsTarget);
+    el("emergencySlider").value = String(emergencyMonths);
+    sliderStyle(el("goalQuickSlider"), "#14916B", 0);
+    renderItems();
+    renderGoals();
+    populateCategories();
+    paintTxnSlider();
+    renderTxns();
+    renderSummary();
+    </script>
+  </body>
+</html>
