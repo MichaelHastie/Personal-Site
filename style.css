@@ -31,3 +31,38 @@ text-decoration: none;
 li {
 margin-bottom: 8px;
 }
+.feedback label {
+  display: block;
+  margin: 14px 0 4px;
+}
+
+.feedback input,
+.feedback textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.feedback textarea {
+  min-height: 100px;
+}
+
+.feedback button {
+  background: #500000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 14px;
+}
+
+.feedback button:hover {
+  background: #6e0000;
+}
