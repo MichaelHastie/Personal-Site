@@ -1,0 +1,2207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Chemistry Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,700;6..72,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#edf1ec; --line:#d9e0d7;
+  --text:#17201b; --muted:#5b6b60; --accent:#0f766e; --accent2:#b45309;
+  --good:#15803d; --bad:#b91c1c; --warn:#fef3c7;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1412; --surface:#171f1c; --surface2:#1f2a26; --line:#2b3a34; --text:#e8efe9; --muted:#9db0a4; --accent:#2dd4bf; --accent2:#fbbf24; --good:#4ade80; --bad:#f87171; --warn:#422006; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 90px}
+h1{font-family:"Newsreader",serif;font-size:42px;line-height:.95;letter-spacing:-.02em;margin:6px 0 8px}
+h2{font-size:20px;margin:0}
+h3{font-size:16px;margin:0}
+.sub{color:var(--muted);max-width:640px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)} h1{font-size:34px}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.stat b{font-family:"IBM Plex Mono",monospace;font-size:22px;display:block;line-height:1}
+.stat span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 14px;border-radius:99px;font-weight:600;cursor:pointer;min-height:40px}
+.tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:99px;font-weight:700;cursor:pointer;min-height:36px;color:var(--muted)}
+.seg button.active{background:var(--accent);color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:nowrap}
+.card-tools{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin-left:auto}
+@media(max-width:640px){.xp-pill{display:none}.card-head .btn-ref{padding:7px 10px}}
+.pill{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--surface2);padding:5px 9px;border-radius:99px}
+.pill.teal{background:#ccfbf1;color:#134e4a}
+@media(prefers-color-scheme:dark){.pill.teal{background:#134e4a;color:#ccfbf1}}
+.prompt{font-size:17px;margin:12px 0}
+.prompt strong{font-family:"IBM Plex Mono",monospace}
+.info-btn{flex-shrink:0;width:36px;height:36px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--accent);font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
+.info-btn[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.info-bubble{display:none;background:var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin:10px 0}
+.info-bubble.show{display:block}
+.info-bubble b{display:block;margin-bottom:4px}
+.info-bubble p{margin:0}
+.info-bubble p+p{margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.help-row{margin-top:8px}
+input[type=text],input[type=number],select{flex:1;min-width:140px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:16px;min-height:44px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+.btn-sm{min-height:36px;padding:7px 12px;font-size:14px}
+.btn-ref{border-color:var(--accent)!important;color:var(--accent);font-weight:700;background:var(--surface)}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:600;display:none}
+.feedback.ok{display:block;background:#dcfce7;color:#14532d}
+.feedback.no{display:block;background:#fee2e2;color:#7f1d1d}
+@media(prefers-color-scheme:dark){.feedback.ok{background:#14532d;color:#dcfce7}.feedback.no{background:#450a0a;color:#fee2e2}}
+.solution{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:14px}
+.solution.show{display:block}
+.solution ol{margin:8px 0 0 18px;padding:0}
+.solution li{margin:5px 0}
+.info{display:none;background:var(--surface2);border-radius:10px;padding:12px;margin-top:10px;font-size:14px}
+.info.show{display:block}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.path button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-height:56px}
+.path button.active{border-color:var(--accent);outline:2px solid var(--accent)}
+.path b{font-size:13px;display:block}
+.path span{font-size:12px;color:var(--muted)}
+.kbd{font-family:"IBM Plex Mono",monospace;background:var(--surface2);padding:2px 6px;border-radius:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.ref-overlay{position:fixed;inset:0;background:rgba(10,16,13,.55);z-index:40;display:none;align-items:flex-start;justify-content:center;padding:20px 14px;overflow-y:auto}
+.ref-overlay.show{display:flex}
+.ref-panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;max-width:860px;width:100%;padding:18px;margin:auto 0;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.ref-panel .card{margin:0}
+.calc{position:fixed;right:16px;bottom:16px;z-index:20}
+.calc-panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;width:260px;box-shadow:0 16px 40px rgba(0,0,0,.18);margin-bottom:10px}
+.calc-panel.show{display:block}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.calc-grid button{min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);font-weight:700;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+#chem1List{scroll-margin-top:16px}
+.refresh-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.refresh-bar p{margin:4px 0 0}
+@media(max-width:640px){.refresh-bar .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+    <div>
+      <div style="font-weight:700;letter-spacing:.08em;font-size:12px;text-transform:uppercase;color:var(--accent)">Dual Credit • Gen Chem 1 and 2</div>
+      <h1>Chemistry Practice</h1>
+      <p class="sub">Same system as Higher Math Practice. Daily sets, XP, and streaks in its own store. Chem 1 is a rebuild from the ground up, starting with measurement and the mole. Chem 2 picks up once that base is solid.</p>
+    </div>
+    <div style="text-align:right">
+      <div class="small" id="todayLabel"></div>
+      <div class="seg" role="group" aria-label="Difficulty">
+        <button id="easyBtn" class="active" onclick="setDiff('easy')">Easy</button>
+        <button id="hardBtn" onclick="setDiff('hard')">Hard</button>
+      </div>
+      <div class="small" style="margin-top:6px">Easy 10 XP • Hard 20 XP per correct</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>Total XP</span><b id="xpVal">0</b><div class="bar"><i id="xpBar" style="width:0%"></i></div><div class="small" id="levelLabel">Level 1</div></div>
+    <div class="stat"><span>Streak</span><b id="streakVal">0 days</b><div class="small">Practice on a day to keep it going</div></div>
+    <div class="stat"><span>Today</span><b id="todayVal">0 / 10</b><div class="small">Daily set progress</div></div>
+    <div class="stat"><span>Accuracy</span><b id="accVal">-</b><div class="small" id="accSub">No attempts yet</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="daily" onclick="showTab('daily')">Today's Set</button>
+    <button class="tab" data-tab="chem1" onclick="showTab('chem1')">Chem 1 Rebuild</button>
+    <button class="tab" data-tab="chem2" onclick="showTab('chem2')">Chem 2</button>
+    <button class="tab" type="button" onclick="openRef()">Reference</button>
+  </div>
+
+  <!-- DAILY -->
+  <section id="tab-daily">
+    <div class="card" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div><h2>Today's set</h2><p class="small" style="margin:4px 0 0">10 problems following the Chem 1 rebuild order, Steps 1 to 10. Same set on this date and difficulty. Chem 2 stays in its own tab until the Chem 1 base is solid. Finish all 10 to lock in the day.</p></div>
+      <button class="btn btn-ghost" onclick="newDaily()">Reload today's set</button>
+    </div>
+    <div id="dailyList"></div>
+  </section>
+
+  <!-- CHEM 1 -->
+  <section id="tab-chem1" style="display:none">
+    <div class="card">
+      <h2>Chem 1 rebuild path</h2>
+      <p class="small">Work in order if you are relearning. Each step is one idea at a time in Easy. Hard adds multi step problems and less round numbers. On every topic here, sig figs, balancing, and the rest, the idea behind the problem stays hidden until you tap the i button at the top right of the card. Tap Refresh problems any time for 3 fresh problems on the selected step, so you can keep working a concept until it sticks.</p>
+      <div class="path" id="chem1Path"></div>
+      <div class="row">
+        <button class="btn btn-primary" type="button" onclick="refreshChem1()" aria-label="Refresh problems: get 3 new problems on the selected Chem 1 step">&#8635; Refresh problems</button>
+        <button class="btn btn-ghost" onclick="openRef()">Reference</button>
+        <span class="small" id="chem1TopicLabel"></span>
+      </div>
+    </div>
+    <div id="chem1List"></div>
+    <div class="card refresh-bar">
+      <div>
+        <h3>More work on this concept?</h3>
+        <p class="small" id="chem1RefreshLabel">Refresh for 3 new problems on the selected step.</p>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="refreshChem1()" aria-label="Refresh problems: get 3 new problems on the selected Chem 1 step">&#8635; Refresh problems</button>
+    </div>
+  </section>
+
+  <!-- CHEM 2 -->
+  <section id="tab-chem2" style="display:none">
+    <div class="card">
+      <h2>Chem 2 topics</h2>
+      <p class="small">Normal dual credit level. Assumes the Chem 1 rebuild above, especially moles, molarity, and equilibrium basics.</p>
+      <div class="path" id="chem2Path"></div>
+      <div class="row">
+        <button class="btn btn-primary" onclick="newPractice('chem2',true)">New problem</button>
+        <button class="btn btn-ghost" onclick="openRef()">Reference</button>
+        <span class="small" id="chem2TopicLabel"></span>
+      </div>
+    </div>
+    <div id="chem2List"></div>
+  </section>
+
+  <p class="small" style="margin-top:20px">Progress and your answers save in this browser only, under its own key, separate from Math Practice. Reload the page and today's set plus your last Chem 1 and Chem 2 practice sets come back with your answers filled in. Clearing browser data clears it. No account, no sync.</p>
+</div>
+
+<!-- REFERENCE POPUP -->
+<div class="ref-overlay" id="refOverlay" role="dialog" aria-modal="true" aria-label="Reference tables" onclick="if(event.target===this) closeRef()">
+  <div class="ref-panel">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <div><h2>Reference</h2><p class="small" style="margin:4px 0 0">Constants, formulas, and molar masses. Close this to go right back to the problem you were on.</p></div>
+      <button class="btn btn-primary" type="button" onclick="closeRef()">Close</button>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Constants to know</h3><table>
+        <tr><td>Avogadro</td><td><span class="kbd">6.022 × 10^23 /mol</span></td></tr>
+        <tr><td>Gas constant R</td><td><span class="kbd">0.08206 L·atm/mol·K</span> or <span class="kbd">8.314 J/mol·K</span></td></tr>
+        <tr><td>Kelvin</td><td><span class="kbd">K = °C + 273.15</span></td></tr>
+        <tr><td>Faraday F</td><td><span class="kbd">96,485 C/mol e-</span></td></tr>
+        <tr><td>Kw at 25 °C</td><td><span class="kbd">1.0 × 10^-14</span></td></tr>
+      </table></div>
+      <div class="card"><h3>Core formulas</h3><table>
+        <tr><td>Molarity</td><td>M = moles / liters</td></tr>
+        <tr><td>Dilution</td><td>M1V1 = M2V2</td></tr>
+        <tr><td>Ideal gas</td><td>PV = nRT</td></tr>
+        <tr><td>Heat</td><td>q = m c ΔT</td></tr>
+        <tr><td>pH</td><td>pH = -log[H+], pH + pOH = 14</td></tr>
+        <tr><td>Gibbs</td><td>ΔG = ΔH - TΔS</td></tr>
+        <tr><td>Henderson Hasselbalch</td><td>pH = pKa + log([A-]/[HA])</td></tr>
+      </table></div>
+      <div class="card"><h3>Molar masses you will use a lot</h3><p class="small">H 1.008, C 12.01, N 14.01, O 16.00, Na 22.99, Cl 35.45, Ca 40.08, S 32.06, K 39.10, Fe 55.85. So H2O is 18.02, CO2 is 44.01, NaCl is 58.44 g/mol.</p></div>
+      <div class="card"><h3>How grading works</h3><p class="small">Numeric answers allow a small tolerance for rounding, usually 2 to 3 percent. Give 3 significant figures when you can. For names, spelling counts but capitals do not. Check the worked solution after you try, it teaches the idea first in Chem 1.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="calc">
+  <div class="calc-panel" id="calcPanel">
+    <input type="text" id="calcDisplay" value="0" style="width:100%;text-align:right;font-family:monospace">
+    <div class="calc-grid" id="calcGrid"></div>
+    <div class="row" style="margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="calcLog()">log</button><button class="btn btn-ghost btn-sm" onclick="calcPow()">10^x</button><button class="btn btn-ghost btn-sm" onclick="calcSqrt()">√</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('calcDisplay').value='0'">Clear</button></div>
+  </div>
+  <button class="btn btn-primary" style="border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.2)" onclick="document.getElementById('calcPanel').classList.toggle('show')">Calculator</button>
+</div>
+
+<script>
+// ---------- Store ----------
+var KEY='chemistry-practice-v1';
+var store={xp:0,streak:0,lastDate:'',totalCorrect:0,totalAttempts:0,daily:{},attempts:{},practice:{},lastIdeaShown:{},seenHashes:[]};
+try{ var raw=localStorage.getItem(KEY); if(raw) store=Object.assign(store,JSON.parse(raw)); }catch(e){}
+if(!store.attempts) store.attempts={};
+if(!store.practice) store.practice={};
+if(!store.daily) store.daily={};
+if(!store.lastIdeaShown) store.lastIdeaShown={};
+if(!store.seenHashes) store.seenHashes=[];
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){} }
+function saveAttempt(key,data){ if(!key) return; store.attempts[key]=data; save(); }
+function getAttempt(key){ return key ? store.attempts[key] : null; }
+function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function updateStats(){
+  document.getElementById('xpVal').textContent=store.xp;
+  var lvl=Math.floor(store.xp/200)+1; document.getElementById('levelLabel').textContent='Level '+lvl+' • '+(store.xp%200)+' / 200 to next';
+  document.getElementById('xpBar').style.width=((store.xp%200)/2)+'%';
+  document.getElementById('streakVal').textContent=store.streak+(store.streak===1?' day':' days');
+  var done=(store.daily[todayStr()]||0); document.getElementById('todayVal').textContent=Math.min(done,10)+' / 10';
+  if(store.totalAttempts>0){ document.getElementById('accVal').textContent=Math.round(store.totalCorrect/store.totalAttempts*100)+'%'; document.getElementById('accSub').textContent=store.totalCorrect+' correct of '+store.totalAttempts; } 
+  document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+}
+function award(correct){
+  store.totalAttempts++;
+  if(correct){
+    store.totalCorrect++;
+    store.xp += (diff==='hard'?20:10);
+    var t=todayStr();
+    if(store.lastDate!==t){
+      var y=new Date(); y.setDate(y.getDate()-1); var ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+      store.streak = (store.lastDate===ys)? store.streak+1 : 1;
+      store.lastDate=t;
+    }
+    store.daily[t]= (store.daily[t]||0)+1;
+  }
+  save(); updateStats();
+}
+
+// ---------- RNG ----------
+function mulberry(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; } }
+function hashStr(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+var diff='easy';
+function setDiff(d){ diff=d; document.getElementById('easyBtn').classList.toggle('active',d==='easy'); document.getElementById('hardBtn').classList.toggle('active',d==='hard'); newDaily(); if(currentTab==='chem1') newPractice('chem1',true); if(currentTab==='chem2') newPractice('chem2',true); }
+function pick(rng,arr){ return arr[Math.floor(rng()*arr.length)]; }
+function ri(rng,a,b){ return Math.floor(rng()*(b-a+1))+a; }
+function rf(rng,a,b,dec){ var v=rng()*(b-a)+a; return parseFloat(v.toFixed(dec||2)); }
+function fmt(n,d){ if(d===undefined) d=3; var p=Math.pow(10,d); return Math.round(n*p)/p; }
+function countSigFigs(s){
+  s=String(s).trim().toLowerCase().replace(/\s+/g,'');
+  var ei=s.indexOf('e'); if(ei>=0) s=s.slice(0,ei);
+  s=s.replace(/^[+-]/,'');
+  if(s.indexOf('.')>=0){ var t=s.replace('.','').replace(/^0+/,''); return t.length; }
+  var u=s.replace(/^0+/,'').replace(/0+$/,''); return u.length;
+}
+function sigDigits(rng,sf){
+  var d=[String(ri(rng,1,9))];
+  for(var i=1;i<sf;i++) d.push(String(ri(rng,0,9)));
+  // Add nuance often: force a captive zero or a trailing zero so zeros get tested, not avoided
+  var roll=rng();
+  if(sf>=3 && roll<0.30) d[ri(rng,1,sf-2)]='0';
+  else if(sf>=2 && roll<0.52) d[sf-1]='0';
+  if(sf>=2 && d[sf-1]==='0' && rng()<0.4){ /* keep trailing zero */ }
+  // Avoid an all-zero tail making the last digit ambiguous in plain-integer form; handled by form choice
+  return d.join('');
+}
+function buildSigFigNumber(rng,sf){
+  var digits=sigDigits(rng,sf);
+  var forms=['small','decimal','sci','plain'];
+  if(sf>=2) forms.push('trailingDot','captive');
+  if(sf>=3) forms.push('trailingDot','decimal');
+  var form=pick(rng,forms);
+  var str='';
+  if(form==='small'){ str='0.'+'0'.repeat(ri(rng,1,4))+digits; }
+  else if(form==='decimal'){
+    if(sf===1){ str=digits+'.'+String(ri(rng,1,9)); /* 1 sig fig case avoided: fall back to small */ str='0.'+'0'.repeat(ri(rng,0,2))+digits; }
+    else { var cut=ri(rng,1,sf-1); str=digits.slice(0,cut)+'.'+digits.slice(cut); }
+  }
+  else if(form==='sci'){
+    var mant= sf===1? digits : digits[0]+'.'+digits.slice(1);
+    var exp=0; while(exp===0) exp=ri(rng,-5,6);
+    str=mant+'e'+exp;
+  }
+  else if(form==='trailingDot'){
+    var extra=ri(rng,1,3); var coreLen=sf-extra;
+    if(coreLen<1){ str=digits+'.'; }
+    else { var core=sigDigits(rng,coreLen); str=core+'0'.repeat(extra)+'.'; }
+  }
+  else if(form==='captive'){
+    var dd=digits.split(''); if(sf>=3) dd[ri(rng,1,sf-2)]='0';
+    // Decimal point present, so every digit from the first non-zero counts, captive and trailing zeros included
+    str= sf===1? dd.join('') : dd[0]+'.'+dd.slice(1).join('');
+  }
+  else { // plain integer / plain decimal, last digit non-zero so count is unambiguous
+    var d3=digits.split(''); if(d3[sf-1]==='0') d3[sf-1]=String(ri(rng,1,9));
+    str=d3.join('');
+    if(sf>=4 && rng()<0.45) str=str+'0'.repeat(0); // keep plain
+  }
+  if(countSigFigs(str)!==sf){
+    // Guaranteed fallback: small-decimal form always counts exactly sf
+    str='0.'+'0'.repeat(ri(rng,1,3))+digits;
+  }
+  return str;
+}
+
+// ---------- Topics ----------
+var CHEM1=[
+ {id:'sigfigs',step:1,name:'Measurement and Sig Figs',desc:'Start here. How to read numbers.'},
+ {id:'atoms',step:2,name:'Atoms and the Periodic Table',desc:'Protons, neutrons, isotopes.'},
+ {id:'mole',step:3,name:'The Mole and Molar Mass',desc:'The counting unit of chemistry.'},
+ {id:'naming',step:4,name:'Naming and Formulas',desc:'Ionic and covalent names.'},
+ {id:'reactions',step:5,name:'Reactions and Balancing',desc:'Coefficients and conservation.'},
+ {id:'stoich',step:6,name:'Stoichiometry',desc:'Mole ratios from equations.'},
+ {id:'solutions',step:7,name:'Solutions and Molarity',desc:'Concentration and dilution.'},
+ {id:'gas',step:8,name:'Gas Laws',desc:'Pressure, volume, temperature.'},
+ {id:'thermo1',step:9,name:'Thermochemistry Basics',desc:'Heat, q = mcΔT.'},
+ {id:'bonding',step:10,name:'Bonding and Lewis',desc:'Valence electrons and shapes.'},
+];
+var CHEM2=[
+ {id:'kinetics',name:'Kinetics',desc:'Rates and half life.'},
+ {id:'equil',name:'Equilibrium',desc:'Kc, Q, Le Chatelier.'},
+ {id:'acidbase',name:'Acids, Bases and pH',desc:'Strong and weak, pH scale.'},
+ {id:'buffers',name:'Buffers and Titrations',desc:'Henderson Hasselbalch.'},
+ {id:'ksp',name:'Solubility and Ksp',desc:'Dissolving and precipitation.'},
+ {id:'thermo2',name:'Thermodynamics',desc:'Entropy and Gibbs energy.'},
+ {id:'electro',name:'Electrochemistry',desc:'Cell potential and ΔG.'},
+];
+var selChem1='sigfigs', selChem2='kinetics';
+function renderPaths(){
+  document.getElementById('chem1Path').innerHTML=CHEM1.map(function(t){ return '<button class="'+(selChem1===t.id?'active':'')+'" onclick="selChem1=\''+t.id+'\';renderPaths();newPractice(\'chem1\',true)"><b>Step '+t.step+'. '+t.name+'</b><span>'+t.desc+'</span></button>'; }).join('');
+  document.getElementById('chem2Path').innerHTML=CHEM2.map(function(t){ return '<button class="'+(selChem2===t.id?'active':'')+'" onclick="selChem2=\''+t.id+'\';renderPaths();newPractice(\'chem2\',true)"><b>'+t.name+'</b><span>'+t.desc+'</span></button>'; }).join('');
+  var chem1Name=(CHEM1.find(function(x){return x.id===selChem1})||{}).name;
+  document.getElementById('chem1TopicLabel').textContent='Current: '+chem1Name;
+  var refreshLabel=document.getElementById('chem1RefreshLabel');
+  if(refreshLabel) refreshLabel.textContent='Get 3 new '+chem1Name+' problems ('+diff+') without changing steps. Finished or stuck, refresh and keep going.';
+  document.getElementById('chem2TopicLabel').textContent='Current: '+(CHEM2.find(function(x){return x.id===selChem2})||{}).name;
+}
+
+// ---------- Generators ----------
+// Problem pools are sized so daily practice plus topic practice can run for
+// roughly two years before repeats get common: numeric topics draw from wide
+// continuous ranges, discrete topics (naming, balancing, atoms, bonding) draw
+// from large combination tables, and practice sets also avoid recently seen
+// prompts (see store.seenHashes). Every problem must pass verifyProblem()
+// below, a separate checker that recomputes the answer from the rendered
+// problem text alone, before it is shown. A problem the checker cannot
+// confirm is discarded and regenerated, so a wrong answer key never reaches
+// the page.
+// Each generator returns {label, prompt, answer, unit, tol, type, hint, idea, steps, info}
+function sig3(x){ return parseFloat(Number(x).toPrecision(3)); }
+function sig2(x){ return parseFloat(Number(x).toPrecision(2)); }
+function relTol(ans,frac,minAbs){ return Math.max(Math.abs(ans)*(frac||0.02), minAbs||0.01); }
+function sciStr(x){ // 0.00032 -> "3.2e-4"
+  if(x===0) return '0';
+  var e=Math.floor(Math.log10(Math.abs(x))); var m=x/Math.pow(10,e);
+  m=parseFloat(m.toPrecision(2));
+  if(m>=10){ m/=10; e++; }
+  return m+'e'+e;
+}
+function logUniform(rng,loExp,hiExp){ // value between 10^loExp and 10^hiExp, 2 sig figs
+  var v=Math.pow(10, loExp + rng()*(hiExp-loExp));
+  return sig2(v);
+}
+// Generator-side formula parser (stack method) and atomic masses.
+var GEN_MASS={H:1.008,Li:6.94,B:10.81,C:12.01,N:14.01,O:16.00,F:19.00,Na:22.99,Mg:24.31,Al:26.98,Si:28.09,P:30.97,S:32.06,Cl:35.45,K:39.10,Ca:40.08,Cr:52.00,Mn:54.94,Fe:55.85,Co:58.93,Ni:58.69,Cu:63.55,Zn:65.38,Br:79.90,Ag:107.87,I:126.90,Ba:137.33,Pb:207.20,Sn:118.71,Sr:87.62,Ti:47.87,Hg:200.59};
+function genMolarMass(formula){
+  var stack=[{}]; var i=0;
+  while(i<formula.length){
+    var ch=formula[i];
+    if(ch==='('){ stack.push({}); i++; }
+    else if(ch===')'){
+      i++; var num=''; while(i<formula.length && /[0-9]/.test(formula[i])) num+=formula[i++];
+      var mult=num?parseInt(num,10):1; var top=stack.pop();
+      for(var el in top) stack[stack.length-1][el]=(stack[stack.length-1][el]||0)+top[el]*mult;
+    } else if(/[A-Z]/.test(ch)){
+      var sym=ch; i++;
+      if(i<formula.length && /[a-z]/.test(formula[i])) sym+=formula[i++];
+      var n=''; while(i<formula.length && /[0-9]/.test(formula[i])) n+=formula[i++];
+      var cnt=n?parseInt(n,10):1;
+      stack[stack.length-1][sym]=(stack[stack.length-1][sym]||0)+cnt;
+    } else i++;
+  }
+  var total=0; var counts=stack[0];
+  for(var e2 in counts) total+=(GEN_MASS[e2]||0)*counts[e2];
+  return total;
+}
+function genAtomCounts(formula){
+  var stack=[{}]; var i=0;
+  while(i<formula.length){
+    var ch=formula[i];
+    if(ch==='('){ stack.push({}); i++; }
+    else if(ch===')'){
+      i++; var num=''; while(i<formula.length && /[0-9]/.test(formula[i])) num+=formula[i++];
+      var mult=num?parseInt(num,10):1; var top=stack.pop();
+      for(var el in top) stack[stack.length-1][el]=(stack[stack.length-1][el]||0)+top[el]*mult;
+    } else if(/[A-Z]/.test(ch)){
+      var sym=ch; i++;
+      if(i<formula.length && /[a-z]/.test(formula[i])) sym+=formula[i++];
+      var n=''; while(i<formula.length && /[0-9]/.test(formula[i])) n+=formula[i++];
+      var cnt=n?parseInt(n,10):1;
+      stack[stack.length-1][sym]=(stack[stack.length-1][sym]||0)+cnt;
+    } else i++;
+  }
+  return stack[0];
+}
+
+// name, symbol, atomic number, common mass numbers, valence electrons (null = transition metal)
+var ELEMENTS=[
+ ['Hydrogen','H',1,[1,2],1],['Helium','He',2,[3,4],2],['Lithium','Li',3,[6,7],1],
+ ['Beryllium','Be',4,[9],2],['Boron','B',5,[10,11],3],['Carbon','C',6,[12,13,14],4],
+ ['Nitrogen','N',7,[14,15],5],['Oxygen','O',8,[16,17,18],6],['Fluorine','F',9,[19],7],
+ ['Neon','Ne',10,[20,22],8],['Sodium','Na',11,[23],1],['Magnesium','Mg',12,[24,25,26],2],
+ ['Aluminum','Al',13,[27],3],['Silicon','Si',14,[28,29,30],4],['Phosphorus','P',15,[31],5],
+ ['Sulfur','S',16,[32,34],6],['Chlorine','Cl',17,[35,37],7],['Argon','Ar',18,[40],8],
+ ['Potassium','K',19,[39,40,41],1],['Calcium','Ca',20,[40,42,44],2],
+ ['Chromium','Cr',24,[52,53],null],['Manganese','Mn',25,[55],null],['Iron','Fe',26,[54,56,57,58],null],
+ ['Cobalt','Co',27,[59],null],['Nickel','Ni',28,[58,60],null],['Copper','Cu',29,[63,65],null],
+ ['Zinc','Zn',30,[64,66,68],null],['Bromine','Br',35,[79,81],7],['Silver','Ag',47,[107,109],null],
+ ['Tin','Sn',50,[118,120],null],['Iodine','I',53,[127],7],['Barium','Ba',56,[137,138],2],
+ ['Lead','Pb',82,[206,207,208],null],['Strontium','Sr',38,[87,88],2],['Rubidium','Rb',37,[85,87],1],
+ ['Cesium','Cs',55,[133],1],['Gold','Au',79,[197],null],['Mercury','Hg',80,[200,202],null],
+ ['Platinum','Pt',78,[195],null],['Titanium','Ti',22,[48],null],
+ ['Scandium','Sc',21,[45],null],['Vanadium','V',23,[51],null],['Gallium','Ga',31,[69,71],3],
+ ['Germanium','Ge',32,[73,74],4],['Arsenic','As',33,[75],5],['Selenium','Se',34,[80,82],6],
+ ['Krypton','Kr',36,[84,86],8],['Yttrium','Y',39,[89],null],['Zirconium','Zr',40,[90,94],null],
+ ['Molybdenum','Mo',42,[96,98],null],['Cadmium','Cd',48,[112,114],null],['Indium','In',49,[115],3],
+ ['Antimony','Sb',51,[121,123],5],['Tellurium','Te',52,[130],6],['Xenon','Xe',54,[132,134],8],
+ ['Bismuth','Bi',83,[209],5],['Uranium','U',92,[235,238],null]
+];
+var COMPOUNDS=['H2O','CO2','O2','N2','H2','CH4','NH3','HCl','NaCl','KCl','CaCO3','Ca(OH)2','H2SO4','HNO3','NaOH','KOH','C6H12O6','C2H6O','Fe2O3','Al2O3','CuSO4','AgNO3','BaCl2','MgCl2','Na2CO3','NaHCO3','NH4Cl','(NH4)2SO4','Al2(SO4)3','CaCl2','ZnO','CO','SO2','NO2','PCl5','C3H8','C4H10','CH4O','H2O2','Na2SO4','K2Cr2O7','KMnO4','Ca3(PO4)2','FeCl3','Pb(NO3)2','MgO','SiO2','Na2O','K2O','ZnCl2','AgCl','BaSO4','CaF2','NH4NO3','(NH4)3PO4','FeSO4','CuCl2','AlCl3','Na3PO4','K3PO4','LiCl','Li2CO3','SrCl2','Ba(OH)2','H3PO4','CH2O','C2H4','C2H2','SO3','N2O','PCl3','SF6','CCl4','NaBr','KBr','KI','CaBr2','MgSO4','ZnSO4','FeCl2','CuO','PbO','SnCl2'];
+
+function genSigfigs(rng,hard){
+  var kindRoll=rng();
+  if(kindRoll < (hard?0.52:0.68)){
+    var sfPool= hard? [1,2,2,3,3,4,4,5,5,6] : [1,1,2,2,3,3,4,4,5];
+    var sfT=pick(rng,sfPool);
+    var numStr=buildSigFigNumber(rng,sfT);
+    var ansSF=countSigFigs(numStr);
+    return {label:'Sig Figs',prompt:'How many significant figures are in <strong>'+numStr+'</strong>?',answer:ansSF,tol:0,type:'int',hint:'Leading zeros never count. Captive zeros (between non-zero digits) always count. Trailing zeros count only if there is a decimal point.',steps:['Look for a decimal point.','Leading zeros are just placeholders, they do not count.','Zeros between non-zero digits (captive zeros) always count.','If a decimal point is present, count from the first non-zero digit all the way to the end, trailing zeros included. If there is no decimal point, trailing zeros do not count.','Answer: '+ansSF]};
+  } else if(kindRoll < (hard?0.78:1.0)){
+    var origSF=ri(rng,4,6); var targetSF=ri(rng,1,origSF-1);
+    var rawStr=buildSigFigNumber(rng,origSF);
+    if(rawStr.indexOf('e')>=0 || rawStr.slice(-1)==='.'){ rawStr='0.'+'0'.repeat(ri(rng,0,3))+sigDigits(rng,origSF); if(countSigFigs(rawStr)!==origSF) rawStr='0.'+sigDigits(rng,origSF); }
+    var rawVal=parseFloat(rawStr);
+    var rounded=parseFloat(rawVal.toPrecision(targetSF));
+    var roundedStr=rounded.toPrecision(targetSF);
+    return {label:'Sig Figs: Rounding',prompt:'Round <strong>'+rawStr+'</strong> to <strong>'+targetSF+' significant figure'+(targetSF===1?'':'s')+'</strong>. Type the rounded number.',answer:rounded,tol:Math.max(Math.abs(rounded)*0.011,1e-9),hint:'Find the first '+targetSF+' significant digit(s) starting from the first non-zero digit, then look at the next digit: 5 or more rounds up.',steps:['Count in '+targetSF+' significant digit(s) from the first non-zero digit of '+rawStr+'.','Look at the digit right after: round up if it is 5 or more, leave it if it is 4 or less.','Rounded value: '+roundedStr+'.']};
+  } else {
+    var sfA=ri(rng,2,4), sfB=ri(rng,2,4); if(sfB===sfA) sfB= sfA===4?3:sfA+1;
+    var aStr=buildSigFigNumber(rng,sfA); if(aStr.indexOf('e')>=0||aStr.slice(-1)==='.') aStr=sigDigits(rng,sfA)[0]+'.'+sigDigits(rng,sfA).slice(1);
+    var bStr=buildSigFigNumber(rng,sfB); if(bStr.indexOf('e')>=0||bStr.slice(-1)==='.') bStr=sigDigits(rng,sfB)[0]+'.'+sigDigits(rng,sfB).slice(1);
+    var aVal=parseFloat(aStr), bVal=parseFloat(bStr);
+    var keep=Math.min(countSigFigs(aStr),countSigFigs(bStr));
+    var prod=parseFloat((aVal*bVal).toPrecision(keep));
+    return {label:'Sig Figs: Calculating',prompt:'Calculate <strong>'+aStr+' × '+bStr+'</strong> and give the answer rounded to the correct number of significant figures.',answer:prod,tol:Math.max(Math.abs(prod)*0.02,1e-9),hint:'For multiplication, the answer keeps the same number of sig figs as the input with the fewest sig figs.',steps:[aStr+' has '+countSigFigs(aStr)+' sig figs and '+bStr+' has '+countSigFigs(bStr)+' sig figs, so the answer keeps '+keep+'.','Raw product: '+sig3(aVal*bVal)+'.','Rounded to '+keep+' sig figs: '+prod+'.']};
+  }
+}
+
+function genAtoms(rng,hard){
+  var e=pick(rng,ELEMENTS); var mass=pick(rng,e[3]); var Z=e[2];
+  var roll=rng();
+  var ask, ans;
+  if(roll<0.30){
+    ask=pick(rng,['protons','neutrons','electrons']);
+    ans= ask==='protons'?Z : ask==='neutrons'?mass-Z : Z;
+    return {label:'Atoms',prompt:'A neutral atom of <strong>'+e[0]+'</strong> has atomic number '+Z+' and mass number '+mass+'. How many <strong>'+ask+'</strong> does it have?',answer:ans,tol:0,type:'int',hint:'Atomic number is protons. Neutral means electrons equals protons. Neutrons is mass minus protons.',steps:['Protons = atomic number = '+Z+'.','Mass number = protons + neutrons, so neutrons = '+mass+' - '+Z+' = '+(mass-Z)+'.','Neutral atom: electrons = protons = '+Z+'.','So '+ask+' = '+ans+'.']};
+  } else if(roll<0.52){
+    ask=pick(rng,['protons','neutrons','electrons']);
+    ans= ask==='protons'?Z : ask==='neutrons'?mass-Z : Z;
+    return {label:'Atoms',prompt:'How many <strong>'+ask+'</strong> are in a neutral atom of <strong>'+e[0].toLowerCase()+'-'+mass+'</strong>?',answer:ans,tol:0,type:'int',hint:'The number after the name is the mass number. The element name tells you the proton count from the periodic table.',steps:[e[0]+' has atomic number '+Z+', so protons = '+Z+' and (neutral) electrons = '+Z+'.','Neutrons = mass number - protons = '+mass+' - '+Z+' = '+(mass-Z)+'.','So '+ask+' = '+ans+'.']};
+  } else if(roll<0.72){
+    var charge=pick(rng,[1,2,3,-1,-2,-3]);
+    if(Z-charge<=0) charge=1;
+    ask= rng()<0.7 ? 'electrons' : pick(rng,['protons','neutrons']);
+    ans= ask==='electrons'? Z-charge : ask==='protons'? Z : mass-Z;
+    var chargeStr=(charge>0?'+':'')+charge;
+    return {label:'Atoms',prompt:'An ion of <strong>'+e[0]+'</strong> has atomic number '+Z+', mass number '+mass+', and a charge of <strong>'+chargeStr+'</strong>. How many <strong>'+ask+'</strong> does it have?',answer:ans,tol:0,type:'int',hint:'Protons never change in an ion. A positive charge means electrons were lost, a negative charge means electrons were gained.',steps:['Protons = atomic number = '+Z+'.','Neutrons = '+mass+' - '+Z+' = '+(mass-Z)+'.','Electrons = protons - charge = '+Z+' - ('+chargeStr+') = '+(Z-charge)+'.','So '+ask+' = '+ans+'.']};
+  } else if(roll<0.86){
+    ask=pick(rng,['protons','neutrons','electrons']);
+    ans= ask==='protons'?Z : ask==='neutrons'?mass-Z : Z;
+    return {label:'Atoms',prompt:'How many <strong>'+ask+'</strong> are in a neutral atom written as <strong>'+mass+e[1]+'</strong>?',answer:ans,tol:0,type:'int',hint:'The number in front is the mass number. The symbol tells you the element, and the periodic table gives its proton count.',steps:[e[1]+' is '+e[0].toLowerCase()+', atomic number '+Z+', so protons = '+Z+' and (neutral) electrons = '+Z+'.','Neutrons = '+mass+' - '+Z+' = '+(mass-Z)+'.','So '+ask+' = '+ans+'.']};
+  } else {
+    var variant=pick(rng,['mass','protons','neutrons','atomic']);
+    if(variant==='mass'){
+      return {label:'Atoms',prompt:'An atom has <strong>'+Z+' protons</strong> and <strong>'+(mass-Z)+' neutrons</strong>. What is its mass number?',answer:mass,tol:0,type:'int',hint:'Mass number counts protons plus neutrons.',steps:['Mass number = '+Z+' + '+(mass-Z)+' = '+mass+'.']};
+    } else if(variant==='protons'){
+      return {label:'Atoms',prompt:'An atom has mass number <strong>'+mass+'</strong> and <strong>'+(mass-Z)+' neutrons</strong>. How many protons does it have?',answer:Z,tol:0,type:'int',hint:'Protons = mass number minus neutrons.',steps:['Protons = '+mass+' - '+(mass-Z)+' = '+Z+'.']};
+    } else if(variant==='neutrons'){
+      return {label:'Atoms',prompt:'An atom has mass number <strong>'+mass+'</strong> and <strong>'+Z+' protons</strong>. How many neutrons does it have?',answer:mass-Z,tol:0,type:'int',hint:'Neutrons = mass number minus protons.',steps:['Neutrons = '+mass+' - '+Z+' = '+(mass-Z)+'.']};
+    }
+    return {label:'Atoms',prompt:'A neutral atom has <strong>'+Z+' electrons</strong>. What is its atomic number?',answer:Z,tol:0,type:'int',hint:'Neutral means electrons equals protons, and protons is the atomic number.',steps:['Protons = electrons = '+Z+', so the atomic number is '+Z+'.']};
+  }
+}
+
+function genMole(rng,hard){
+  var formula=pick(rng,COMPOUNDS);
+  var mm=fmt(genMolarMass(formula),2);
+  var roll=rng();
+  var moles, grams, particles, ans;
+  if(roll<0.22){
+    return {label:'The Mole',prompt:'What is the molar mass of <strong>'+formula+'</strong> in g/mol? Use the reference values behind the Reference button.',answer:mm,tol:Math.max(0.35,mm*0.01),unit:'g/mol',hint:'Add up each atom: count times atomic mass. Parentheses multiply everything inside.',steps:['Break '+formula+' into atoms and counts.','Multiply each count by its atomic mass and add.','Molar mass of '+formula+' = '+mm+' g/mol.']};
+  } else if(roll<0.45){
+    moles= hard? rf(rng,0.05,8,2) : pick(rng,[0.25,0.5,0.75,1,1.5,2,2.5,3,4,0.125,rf(rng,0.3,3.8,2)]);
+    ans=sig3(moles*mm);
+    return {label:'The Mole',prompt:'How many grams are in <strong>'+moles+' mol</strong> of '+formula+' (molar mass '+mm+' g/mol)?',answer:ans,tol:relTol(ans,0.02,0.05),unit:'g',hint:'grams = moles × molar mass',steps:['grams = moles × molar mass',' = '+moles+' × '+mm,' = '+ans+' g']};
+  } else if(roll<0.68){
+    grams= hard? rf(rng,1.5,400,1) : rf(rng,5,200,1);
+    ans=sig3(grams/mm);
+    return {label:'The Mole',prompt:'How many moles are in <strong>'+grams+' g</strong> of '+formula+' (molar mass '+mm+' g/mol)? Give 3 significant figures.',answer:ans,tol:relTol(ans,0.02,0.005),unit:'mol',hint:'moles = grams ÷ molar mass',steps:['moles = '+grams+' ÷ '+mm,' = '+ans+' mol']};
+  } else if(roll<0.84){
+    moles=pick(rng,[0.25,0.5,1,2,3,0.1,0.75,1.5,rf(rng,0.2,5,2)]);
+    if(rng()<0.5){
+      ans=sig3(moles*6.022e23);
+      return {label:'The Mole',prompt:'How many particles are in <strong>'+moles+' mol</strong> of '+formula+'? Use Avogadro\'s number, 6.022e23 particles/mol. Type your answer in e notation, like 1.20e24.',answer:ans,tol:Math.abs(ans)*0.03,hint:'particles = moles × 6.022e23',steps:['particles = '+moles+' × 6.022e23',' = '+sciStr(ans)+' particles']};
+    }
+    particles=parseFloat(sciStr(sig3(moles*6.022e23)));
+    ans=sig3(particles/6.022e23);
+    return {label:'The Mole',prompt:'How many moles is <strong>'+sciStr(particles)+' particles</strong> of '+formula+'? Use Avogadro\'s number, 6.022e23 particles/mol.',answer:ans,tol:relTol(ans,0.03,0.01),unit:'mol',hint:'moles = particles ÷ 6.022e23',steps:['moles = '+sciStr(particles)+' ÷ 6.022e23',' = '+ans+' mol']};
+  } else {
+    grams=rf(rng,5,250,1);
+    if(rng()<0.5){
+      ans=sig3(grams/mm*6.022e23);
+      return {label:'The Mole',prompt:'How many particles are in <strong>'+grams+' g</strong> of '+formula+' (molar mass '+mm+' g/mol)? Use Avogadro\'s number, 6.022e23 particles/mol. Type your answer in e notation, like 1.20e24.',answer:ans,tol:Math.abs(ans)*0.03,hint:'Grams to moles first, then moles to particles.',steps:['moles = '+grams+' ÷ '+mm+' = '+sig3(grams/mm)+' mol','particles = '+sig3(grams/mm)+' × 6.022e23 = '+sciStr(ans)]};
+    }
+    moles=rf(rng,0.2,4,2); particles=parseFloat(sciStr(sig3(moles*6.022e23))); ans=sig3(particles/6.022e23*mm);
+    return {label:'The Mole',prompt:'What is the mass in grams of <strong>'+sciStr(particles)+' particles</strong> of '+formula+' (molar mass '+mm+' g/mol)? Use Avogadro\'s number, 6.022e23 particles/mol.',answer:ans,tol:relTol(ans,0.03,0.05),unit:'g',hint:'Particles to moles first, then moles to grams.',steps:['moles = '+sciStr(particles)+' ÷ 6.022e23 = '+sig3(particles/6.022e23)+' mol','grams = '+sig3(particles/6.022e23)+' × '+mm+' = '+ans+' g']};
+  }
+}
+
+// Naming: ionic names are built from cation/anion tables so combinations run
+// into the hundreds; covalent comes from a curated list. The verifier rebuilds
+// names and formulas from the prompt text with its own tables.
+var CATIONS=[ // formula part, name, charge, needs roman numeral
+ ['Li','lithium',1,0],['Na','sodium',1,0],['K','potassium',1,0],['Ag','silver',1,0],['NH4','ammonium',1,0],
+ ['Mg','magnesium',2,0],['Ca','calcium',2,0],['Ba','barium',2,0],['Sr','strontium',2,0],['Zn','zinc',2,0],
+ ['Cu','copper(I)',1,1],['Cu','copper(II)',2,1],['Fe','iron(II)',2,1],['Fe','iron(III)',3,1],
+ ['Pb','lead(II)',2,1],['Sn','tin(II)',2,1],['Co','cobalt(II)',2,1],['Ni','nickel(II)',2,1],['Mn','manganese(II)',2,1],
+ ['Al','aluminum',3,0],['Cr','chromium(III)',3,1]
+];
+var ANIONS=[ // formula part, name, charge magnitude, is polyatomic
+ ['F','fluoride',1,0],['Cl','chloride',1,0],['Br','bromide',1,0],['I','iodide',1,0],
+ ['O','oxide',2,0],['S','sulfide',2,0],['OH','hydroxide',1,1],['NO3','nitrate',1,1],
+ ['NO2','nitrite',1,1],['CN','cyanide',1,1],['SO4','sulfate',2,1],['SO3','sulfite',2,1],
+ ['CO3','carbonate',2,1],['CrO4','chromate',2,1],['PO4','phosphate',3,1],
+ ['HCO3','bicarbonate',1,1],['HSO4','bisulfate',1,1],['MnO4','permanganate',1,1],
+ ['ClO3','chlorate',1,1],['ClO4','perchlorate',1,1],['ClO2','chlorite',1,1],
+ ['ClO','hypochlorite',1,1],['BrO3','bromate',1,1],['IO3','iodate',1,1],
+ ['SCN','thiocyanate',1,1],['C2H3O2','acetate',1,1],['C2O4','oxalate',2,1],
+ ['Cr2O7','dichromate',2,1],['SeO4','selenate',2,1]
+];
+var COVALENT=[['CO','carbon monoxide'],['CO2','carbon dioxide'],['N2O','dinitrogen monoxide'],['NO','nitrogen monoxide'],['NO2','nitrogen dioxide'],['N2O4','dinitrogen tetroxide'],['N2O5','dinitrogen pentoxide'],['SO2','sulfur dioxide'],['SO3','sulfur trioxide'],['PCl3','phosphorus trichloride'],['PCl5','phosphorus pentachloride'],['SF6','sulfur hexafluoride'],['SF4','sulfur tetrafluoride'],['Cl2O','dichlorine monoxide'],['CCl4','carbon tetrachloride'],['SiO2','silicon dioxide'],['BCl3','boron trichloride'],['BF3','boron trifluoride'],['NF3','nitrogen trifluoride'],['OF2','oxygen difluoride'],['CS2','carbon disulfide'],['P4O10','tetraphosphorus decoxide'],['ClF3','chlorine trifluoride'],['BrF5','bromine pentafluoride'],['XeF4','xenon tetrafluoride'],['XeF2','xenon difluoride'],['SeO2','selenium dioxide'],['SiCl4','silicon tetrachloride'],['CBr4','carbon tetrabromide'],['NCl3','nitrogen trichloride'],['SCl2','sulfur dichloride'],['PBr3','phosphorus tribromide'],['AsCl3','arsenic trichloride'],['Cl2O7','dichlorine heptoxide'],['ICl','iodine monochloride'],['H2S','dihydrogen sulfide']];
+function gcd2(a,b){ return b?gcd2(b,a%b):a; }
+function ionicFormula(cat,an){
+  var l=cat[2]*an[2]/gcd2(cat[2],an[2]);
+  var nc=l/cat[2], na=l/an[2];
+  var catPart=cat[0]; var anPart=an[0];
+  if(nc>1) catPart=(cat[0]==='NH4' ? '('+cat[0]+')' : cat[0])+nc;
+  if(na>1) anPart=(an[3] ? '('+an[0]+')' : an[0])+na;
+  return catPart+anPart;
+}
+function genNaming(rng,hard){
+  var formula,name;
+  if(rng()<0.72){
+    var cat,an,tries=0;
+    do{ cat=pick(rng,CATIONS); an=pick(rng,ANIONS); tries++; }
+    while(tries<20 && (((cat[0]==='NH4'||cat[0]==='Ag') && an[0]==='OH') || (cat[0]==='NH4' && ['MnO4','ClO3','ClO4'].indexOf(an[0])>=0) || (cat[0]==='Ag' && an[0]==='ClO')));
+    formula=ionicFormula(cat,an);
+    name=cat[1]+' '+an[1];
+  } else {
+    var p=pick(rng,COVALENT); formula=p[0]; name=p[1];
+  }
+  if(rng()>0.5) return {label:'Naming',prompt:'What is the name of <strong>'+formula+'</strong>? Type the full name in lower case.',answer:name,type:'text',hint:'Metals keep their name, with a Roman numeral if the metal can have more than one charge. Nonmetals get an ide ending for ionic, prefixes for covalent.',steps:['Decide if it is ionic or covalent.','Apply the naming pattern.','Name: '+name]};
+  return {label:'Naming',prompt:'What is the chemical formula for <strong>'+name+'</strong>? Type it like NaCl or CO2 (no subscripts needed).',answer:formula,type:'text',hint:'Write symbols, then counts as plain numbers. Leave out 1s. For ionic compounds, balance the charges.',steps:['Write the symbols in order.','Balance charges or use prefixes for counts.','Formula: '+formula]};
+}
+
+// Reactions: reactants, products, balanced coefficients. The verifier does
+// not trust these coefficients; it balances the equation from the prompt
+// text with its own solver and compares.
+var REACTIONS=[
+ [['H2','O2'],['H2O'],[2,1,2]],
+ [['N2','H2'],['NH3'],[1,3,2]],
+ [['CH4','O2'],['CO2','H2O'],[1,2,1,2]],
+ [['Fe','O2'],['Fe2O3'],[4,3,2]],
+ [['Na','Cl2'],['NaCl'],[2,1,2]],
+ [['KClO3'],['KCl','O2'],[2,2,3]],
+ [['CaCO3'],['CaO','CO2'],[1,1,1]],
+ [['Zn','HCl'],['ZnCl2','H2'],[1,2,1,1]],
+ [['Mg','HCl'],['MgCl2','H2'],[1,2,1,1]],
+ [['Al','HCl'],['AlCl3','H2'],[2,6,2,3]],
+ [['AgNO3','NaCl'],['AgCl','NaNO3'],[1,1,1,1]],
+ [['BaCl2','Na2SO4'],['BaSO4','NaCl'],[1,1,1,2]],
+ [['Pb(NO3)2','KI'],['PbI2','KNO3'],[1,2,1,2]],
+ [['C3H8','O2'],['CO2','H2O'],[1,5,3,4]],
+ [['C2H6','O2'],['CO2','H2O'],[2,7,4,6]],
+ [['NH3','O2'],['NO','H2O'],[4,5,4,6]],
+ [['SO2','O2'],['SO3'],[2,1,2]],
+ [['CO','O2'],['CO2'],[2,1,2]],
+ [['H2O2'],['H2O','O2'],[2,2,1]],
+ [['NaHCO3'],['Na2CO3','CO2','H2O'],[2,1,1,1]],
+ [['Fe','HCl'],['FeCl2','H2'],[1,2,1,1]],
+ [['Cu','AgNO3'],['Cu(NO3)2','Ag'],[1,2,1,2]],
+ [['Zn','CuSO4'],['ZnSO4','Cu'],[1,1,1,1]],
+ [['Ca(OH)2','HCl'],['CaCl2','H2O'],[1,2,1,2]],
+ [['H2SO4','NaOH'],['Na2SO4','H2O'],[1,2,1,2]],
+ [['Al','O2'],['Al2O3'],[4,3,2]],
+ [['P4','O2'],['P2O5'],[1,5,2]],
+ [['S','O2'],['SO2'],[1,1,1]],
+ [['C','O2'],['CO2'],[1,1,1]],
+ [['N2','O2'],['NO'],[1,1,2]],
+ [['NO','O2'],['NO2'],[2,1,2]],
+ [['K','Br2'],['KBr'],[2,1,2]],
+ [['Ca','H2O'],['Ca(OH)2','H2'],[1,2,1,1]],
+ [['Na','H2O'],['NaOH','H2'],[2,2,2,1]],
+ [['Fe2O3','CO'],['Fe','CO2'],[1,3,2,3]],
+ [['CH4','Cl2'],['CH3Cl','HCl'],[1,1,1,1]],
+ [['C6H12O6','O2'],['CO2','H2O'],[1,6,6,6]],
+ [['Mg','O2'],['MgO'],[2,1,2]],
+ [['Li','O2'],['Li2O'],[4,1,2]],
+ [['Ca','O2'],['CaO'],[2,1,2]],
+ [['Zn','O2'],['ZnO'],[2,1,2]],
+ [['Cu','O2'],['CuO'],[2,1,2]],
+ [['Ba','O2'],['BaO'],[2,1,2]],
+ [['K','O2'],['K2O'],[4,1,2]],
+ [['H2','Cl2'],['HCl'],[1,1,2]],
+ [['H2','Br2'],['HBr'],[1,1,2]],
+ [['Na','H2O'],['NaOH','H2'],[2,2,2,1]],
+ [['C2H4','O2'],['CO2','H2O'],[1,3,2,2]],
+ [['C2H2','O2'],['CO2','H2O'],[2,5,4,2]],
+ [['C4H10','O2'],['CO2','H2O'],[2,13,8,10]],
+ [['C5H12','O2'],['CO2','H2O'],[1,8,5,6]],
+ [['C6H14','O2'],['CO2','H2O'],[2,19,12,14]],
+ [['HNO3','KOH'],['KNO3','H2O'],[1,1,1,1]],
+ [['HCl','NaOH'],['NaCl','H2O'],[1,1,1,1]],
+ [['H2SO4','KOH'],['K2SO4','H2O'],[1,2,1,2]],
+ [['H3PO4','NaOH'],['Na3PO4','H2O'],[1,3,1,3]],
+ [['Fe','CuSO4'],['FeSO4','Cu'],[1,1,1,1]],
+ [['Mg','ZnCl2'],['MgCl2','Zn'],[1,1,1,1]],
+ [['Cl2','KI'],['KCl','I2'],[1,2,2,1]],
+ [['Br2','NaI'],['NaBr','I2'],[1,2,2,1]],
+ [['CaCl2','Na2CO3'],['CaCO3','NaCl'],[1,1,1,2]],
+ [['AgNO3','KCl'],['AgCl','KNO3'],[1,1,1,1]],
+ [['NH4Cl','NaOH'],['NaCl','NH3','H2O'],[1,1,1,1,1]],
+ [['KClO3'],['KCl','O2'],[2,2,3]],
+ [['HgO'],['Hg','O2'],[2,2,1]],
+ [['H2O'],['H2','O2'],[2,2,1]],
+ [['NH3'],['N2','H2'],[2,1,3]],
+ [['SO3','H2O'],['H2SO4'],[1,1,1]],
+ [['CO2','H2O'],['H2CO3'],[1,1,1]],
+ [['CaO','H2O'],['Ca(OH)2'],[1,1,1]],
+ [['Na2O','H2O'],['NaOH'],[1,1,2]],
+ [['N2','O2'],['N2O'],[2,1,2]],
+ [['C','H2'],['CH4'],[1,2,1]],
+ [['Si','O2'],['SiO2'],[1,1,1]],
+ [['B','O2'],['B2O3'],[4,3,2]],
+ [['Cr','O2'],['Cr2O3'],[4,3,2]],
+ [['Mn','O2'],['MnO2'],[1,1,1]],
+ [['Sn','O2'],['SnO2'],[1,1,1]],
+ [['Pb','O2'],['PbO2'],[1,1,1]],
+ [['Ti','O2'],['TiO2'],[1,1,1]]
+];
+function unbalancedEq(r){ return r[0].join(' + ')+' → '+r[1].join(' + '); }
+function balancedEq(r){
+  var all=r[0].concat(r[1]); var parts=[];
+  for(var i=0;i<all.length;i++) parts.push((r[2][i]>1?r[2][i]+' ':'')+all[i]);
+  return parts.slice(0,r[0].length).join(' + ')+' → '+parts.slice(r[0].length).join(' + ');
+}
+var EL_NAME={H:'hydrogen',C:'carbon',N:'nitrogen',O:'oxygen',Na:'sodium',Cl:'chlorine',Fe:'iron',Ca:'calcium',K:'potassium',S:'sulfur',P:'phosphorus',Mg:'magnesium',Al:'aluminum',Zn:'zinc',Cu:'copper',Ag:'silver',Br:'bromine',I:'iodine',Ba:'barium',Pb:'lead',Li:'lithium',Si:'silicon',B:'boron',Cr:'chromium',Mn:'manganese',Sn:'tin',Ti:'titanium',Hg:'mercury',Sr:'strontium',Co:'cobalt',Ni:'nickel',Rb:'rubidium',Cs:'cesium',Se:'selenium',As:'arsenic',Xe:'xenon'};
+
+// Parametric reaction families: neutralization, metal + acid, carbonate and
+// chlorate decomposition, halogen displacement, oxide reactions, acid +
+// carbonate. Combined with the stored list this gives hundreds of distinct
+// equations. Coefficients here are still checked by the verifier's balancer.
+function genReactionFamily(rng,forStoich){
+  for(var attempt=0;attempt<20;attempt++){
+    var fam=ri(rng,1,10); var r=null; var M,n;
+    if(fam===1 || fam===2){
+      var metals1=[['Mg',2],['Ca',2],['Ba',2],['Zn',2],['Cu',2],['Fe',2],['Al',3],['Na',1],['K',1],['Li',1],['Sr',2],['Mn',2],['Ni',2],['Co',2]];
+      var pick1=pick(rng,metals1); M=pick1[0]; n=pick1[1];
+      var hydroxide=ionicFormula([M,'',n],['OH','',1,1]);
+      if(fam===1){
+        var chloride=ionicFormula([M,'',n],['Cl','',1,0]);
+        r=[[hydroxide,'HCl'],[chloride,'H2O'],[1,n,1,n]];
+      } else {
+        var sulfate=ionicFormula([M,'',n],['SO4','',2,1]);
+        r= n===1 ? [[hydroxide,'H2SO4'],[sulfate,'H2O'],[2,1,1,2]]
+          : n===2 ? [[hydroxide,'H2SO4'],[sulfate,'H2O'],[1,1,1,2]]
+          : [[hydroxide,'H2SO4'],[sulfate,'H2O'],[2,3,1,6]];
+      }
+    } else if(fam===3){
+      var metals3=[['Zn',2],['Mg',2],['Fe',2],['Ca',2],['Ba',2],['Al',3],['Na',1],['K',1],['Li',1],['Sr',2],['Mn',2]];
+      var pick3=pick(rng,metals3); M=pick3[0]; n=pick3[1];
+      var chloride3=ionicFormula([M,'',n],['Cl','',1,0]);
+      r= n%2===0 ? [[M,'HCl'],[chloride3,'H2'],[1,n,1,n/2]] : [[M,'HCl'],[chloride3,'H2'],[2,2*n,2,n]];
+    } else if(fam===4){
+      M=pick(rng,['Ca','Mg','Ba','Sr','Zn','Cu','Fe','Pb','Mn','Co','Ni']);
+      r=[[M+'CO3'],[M+'O','CO2'],[1,1,1]];
+    } else if(fam===5){
+      if(rng()<0.5){ M=pick(rng,['Na','K','Li']); r=[[M+'ClO3'],[M+'Cl','O2'],[2,2,3]]; }
+      else { M=pick(rng,['Ca','Ba','Sr']); r=[[M+'(ClO3)2'],[M+'Cl2','O2'],[1,1,3]]; }
+    } else if(fam===6){
+      var hal=pick(rng,[['Cl2','Br','Br2'],['Cl2','I','I2'],['Br2','I','I2']]);
+      var productHalide= hal[0]==='Cl2' ? 'Cl' : 'Br';
+      if(rng()<0.5){ M=pick(rng,['Na','K','Li']); r=[[hal[0],M+hal[1]],[M+productHalide,hal[2]],[1,2,2,1]]; }
+      else { M=pick(rng,['Ca','Ba','Mg','Sr']); r=[[hal[0],M+hal[1]+'2'],[M+productHalide+'2',hal[2]],[1,1,1,1]]; }
+    } else if(fam===7){
+      M=pick(rng,['Mg','Ca','Zn','Cu','Fe','Ba','Sr','Mn','Ni','Co','Pb']);
+      r=[[M+'O','HCl'],[M+'Cl2','H2O'],[1,2,1,1]];
+    } else if(fam===8){
+      if(rng()<0.5){ M=pick(rng,['Na','K','Li']); r=[[M+'2O','H2O'],[M+'OH'],[1,1,2]]; }
+      else { M=pick(rng,['Ca','Ba','Sr']); r=[[M+'O','H2O'],[M+'(OH)2'],[1,1,1]]; }
+    } else if(fam===9){
+      var sulfide=pick(rng,[['Zn','ZnS',1,1,1],['Fe','FeS',1,1,1],['Cu','CuS',1,1,1],['Pb','PbS',1,1,1],['Hg','HgS',1,1,1],['Ag','Ag2S',2,1,1],['Na','Na2S',2,1,1],['K','K2S',2,1,1],['Al','Al2S3',2,3,1],['Ca','CaS',1,1,1],['Mg','MgS',1,1,1]]);
+      r=[[sulfide[0],'S'],[sulfide[1]],[sulfide[2],sulfide[3],sulfide[4]]];
+    } else {
+      if(rng()<0.65){
+        M=pick(rng,['Ca','Mg','Ba','Zn','Cu','Fe','Sr','Mn','Ni','Co']);
+        r=[[M+'CO3','HCl'],[M+'Cl2','CO2','H2O'],[1,2,1,1,1]];
+      } else if(rng()<0.5){
+        M=pick(rng,['Na','K']);
+        r=[[M+'2CO3','HCl'],[M+'Cl','CO2','H2O'],[1,2,2,1,1]];
+      } else {
+        M=pick(rng,['Na','K']);
+        r=[[M+'HCO3','HCl'],[M+'Cl','CO2','H2O'],[1,1,1,1,1]];
+      }
+    }
+    if(r && (!forStoich || r[0].length>=2)) return r;
+  }
+  return REACTIONS[0];
+}
+function genReactions(rng,hard){
+  var r= rng()<0.45 ? genReactionFamily(rng,false) : pick(rng,REACTIONS);
+  var all=r[0].concat(r[1]);
+  var roll=rng();
+  if(!hard && roll>0.82) roll=0.5;
+  if(roll<0.58){
+    var idx=ri(rng,0,all.length-1);
+    return {label:'Balancing',prompt:'When this equation is balanced with smallest whole numbers, what is the coefficient in front of <strong>'+all[idx]+'</strong>?<br><strong>'+unbalancedEq(r)+'</strong>',answer:r[2][idx],tol:0,type:'int',hint:'Balance one element at a time. Save O and H for last.',steps:['Count each element on both sides.','Add coefficients until counts match.','Balanced: '+balancedEq(r),'Coefficient of '+all[idx]+' is '+r[2][idx]+'.']};
+  } else if(roll<0.85){
+    // atoms of an element on one side of the balanced equation
+    var side=rng()<0.5?0:1;
+    var species=side===0?r[0]:r[1];
+    var coeffs=side===0?r[2].slice(0,r[0].length):r[2].slice(r[0].length);
+    var els={};
+    species.forEach(function(sp,i){ var counts=genAtomCounts(sp); for(var el in counts){ if(EL_NAME[el]) els[el]=(els[el]||0)+coeffs[i]*counts[el]; } });
+    var elList=Object.keys(els);
+    var el=pick(rng,elList);
+    var sideName=side===0?'reactant':'product';
+    return {label:'Balancing',prompt:'In the balanced equation for <strong>'+unbalancedEq(r)+'</strong>, how many <strong>'+EL_NAME[el]+' atoms</strong> are on the <strong>'+sideName+'</strong> side in total?',answer:els[el],tol:0,type:'int',hint:'Balance first, then multiply each coefficient by the subscript for that element and add across the side.',steps:['Balanced: '+balancedEq(r),'Count '+EL_NAME[el]+' on the '+sideName+' side, coefficient times subscript for each species.','Total: '+els[el]+' atoms.']};
+  } else {
+    var sum=r[2].reduce(function(a,b){return a+b;},0);
+    return {label:'Balancing',prompt:'When this equation is balanced with smallest whole numbers, what is the sum of all the coefficients?<br><strong>'+unbalancedEq(r)+'</strong>',answer:sum,tol:0,type:'int',hint:'Balance it fully first, then add every coefficient, counting an unwritten coefficient as 1.',steps:['Balanced: '+balancedEq(r),'Add the coefficients: '+r[2].join(' + ')+' = '+sum+'.']};
+  }
+}
+
+function genStoich(rng,hard){
+  var pool=REACTIONS.filter(function(r){ return r[0].length>=2 && r[1].length>=1; });
+  var r= rng()<0.4 ? genReactionFamily(rng,true) : pick(rng,pool);
+  var all=r[0].concat(r[1]);
+  var roll=rng();
+  if(hard && roll>0.82){
+    // limiting reactant: given moles of both reactants, ask product moles or which limits
+    var aMol=rf(rng,1,12,1), bMol=rf(rng,1,12,1);
+    var prodIdx=r[0].length; // first product
+    var fromA=aMol/r[2][0]*r[2][prodIdx];
+    var fromB=bMol/r[2][1]*r[2][prodIdx];
+    if(Math.abs(fromA-fromB)<0.05) bMol=sig3(bMol*1.7), fromB=bMol/r[2][1]*r[2][prodIdx];
+    var limiting= fromA<fromB ? r[0][0] : r[0][1];
+    var prodMol=sig3(Math.min(fromA,fromB));
+    if(rng()<0.5){
+      return {label:'Stoichiometry',prompt:'For the reaction <strong>'+balancedEq(r)+'</strong>, you start with <strong>'+aMol+' mol '+r[0][0]+'</strong> and <strong>'+bMol+' mol '+r[0][1]+'</strong>. How many moles of <strong>'+all[prodIdx]+'</strong> form?',answer:prodMol,tol:relTol(prodMol,0.02,0.02),unit:'mol',hint:'Work out how much product each reactant could make on its own. The smaller amount is what actually forms.',steps:['From '+r[0][0]+': '+aMol+' mol × ('+r[2][prodIdx]+'/'+r[2][0]+') = '+sig3(fromA)+' mol '+all[prodIdx]+'.','From '+r[0][1]+': '+bMol+' mol × ('+r[2][prodIdx]+'/'+r[2][1]+') = '+sig3(fromB)+' mol '+all[prodIdx]+'.','The limiting reactant is '+limiting+', so '+prodMol+' mol forms.']};
+    }
+    return {label:'Stoichiometry',prompt:'For the reaction <strong>'+balancedEq(r)+'</strong>, you start with <strong>'+aMol+' mol '+r[0][0]+'</strong> and <strong>'+bMol+' mol '+r[0][1]+'</strong>. Which reactant is the limiting reactant? Type its formula.',answer:limiting,type:'text',hint:'The limiting reactant is the one that runs out first: compare moles divided by coefficient for each reactant.',steps:['Moles per coefficient: '+r[0][0]+' gives '+sig3(aMol/r[2][0])+', '+r[0][1]+' gives '+sig3(bMol/r[2][1])+'.','The smaller value runs out first: '+limiting+'.']};
+  }
+  var givenIdx=ri(rng,0,r[0].length-1);
+  var targetIdx=ri(rng,r[0].length,all.length-1);
+  var ratio=r[2][targetIdx]/r[2][givenIdx];
+  var givenMol= hard? rf(rng,0.2,15,2) : pick(rng,[1,2,3,4,5,6,8,10,0.5,1.5,2.5,rf(rng,0.5,9,1)]);
+  var mode=pick(rng, hard?['mol-mol','g-mol','mol-g','g-g'] : ['mol-mol','mol-mol','g-mol','mol-g']);
+  var givenMM=fmt(genMolarMass(all[givenIdx]),2);
+  var targetMM=fmt(genMolarMass(all[targetIdx]),2);
+  var targetMol=givenMol*ratio;
+  var givenText, askText, ans, unit, steps;
+  if(mode==='mol-mol'){
+    givenText=givenMol+' mol '+all[givenIdx]; askText='moles of <strong>'+all[targetIdx]+'</strong>';
+    ans=sig3(targetMol); unit='mol';
+    steps=['Mole ratio: '+r[2][targetIdx]+' mol '+all[targetIdx]+' per '+r[2][givenIdx]+' mol '+all[givenIdx]+'.',givenMol+' × ('+r[2][targetIdx]+'/'+r[2][givenIdx]+') = '+ans+' mol.'];
+  } else if(mode==='g-mol'){
+    var givenG=sig3(givenMol*givenMM);
+    givenText=givenG+' g '+all[givenIdx]+' (molar mass '+givenMM+' g/mol)'; askText='moles of <strong>'+all[targetIdx]+'</strong>';
+    ans=sig3(targetMol); unit='mol';
+    steps=['Moles of '+all[givenIdx]+': '+givenG+' ÷ '+givenMM+' = '+sig3(givenMol)+' mol.','Mole ratio: × ('+r[2][targetIdx]+'/'+r[2][givenIdx]+') = '+ans+' mol '+all[targetIdx]+'.'];
+  } else if(mode==='mol-g'){
+    givenText=givenMol+' mol '+all[givenIdx]; askText='grams of <strong>'+all[targetIdx]+'</strong> (molar mass '+targetMM+' g/mol)';
+    ans=sig3(targetMol*targetMM); unit='g';
+    steps=['Moles of '+all[targetIdx]+': '+givenMol+' × ('+r[2][targetIdx]+'/'+r[2][givenIdx]+') = '+sig3(targetMol)+' mol.','Grams: '+sig3(targetMol)+' × '+targetMM+' = '+ans+' g.'];
+  } else {
+    var gG=sig3(givenMol*givenMM);
+    givenText=gG+' g '+all[givenIdx]+' (molar mass '+givenMM+' g/mol)'; askText='grams of <strong>'+all[targetIdx]+'</strong> (molar mass '+targetMM+' g/mol)';
+    ans=sig3(targetMol*targetMM); unit='g';
+    steps=['Moles of '+all[givenIdx]+': '+gG+' ÷ '+givenMM+' = '+sig3(givenMol)+' mol.','Mole ratio: × ('+r[2][targetIdx]+'/'+r[2][givenIdx]+') = '+sig3(targetMol)+' mol '+all[targetIdx]+'.','Grams: '+sig3(targetMol)+' × '+targetMM+' = '+ans+' g.'];
+  }
+  return {label:'Stoichiometry',prompt:'For the reaction <strong>'+balancedEq(r)+'</strong>, you start with <strong>'+givenText+'</strong> and excess of the other reactant. How many '+askText+' form?',answer:ans,tol:relTol(ans,0.02,0.02),unit:unit,hint:'Use the coefficients as a mole ratio. Convert grams to moles before the ratio and moles to grams after it.',steps:steps};
+}
+
+function genSolutions(rng,hard){
+  var roll=rng();
+  var mol,L,M,ans,formula,mm;
+  if(roll<0.24){
+    mol=rf(rng,0.05,3,2); L=pick(rng,[0.1,0.25,0.5,0.75,1,1.5,2,rf(rng,0.15,2.5,2)]);
+    ans=sig3(mol/L);
+    return {label:'Molarity',prompt:'A solution contains <strong>'+mol+' mol</strong> of solute in <strong>'+L+' L</strong> of solution. What is its molarity in M?',answer:ans,tol:relTol(ans,0.02,0.01),unit:'M',hint:'M = moles ÷ liters',steps:['M = '+mol+' ÷ '+L,' = '+ans+' M']};
+  } else if(roll<0.42){
+    M=rf(rng,0.1,6,2); var mL=pick(rng,[100,150,200,250,300,400,500,750,1000,rf(rng,50,900,0)]);
+    ans=sig3(M*mL/1000);
+    return {label:'Molarity',prompt:'How many moles of solute are in <strong>'+mL+' mL</strong> of a <strong>'+M+' M</strong> solution?',answer:ans,tol:relTol(ans,0.02,0.005),unit:'mol',hint:'Convert mL to L first, then moles = M × L.',steps:[mL+' mL = '+(mL/1000)+' L','moles = '+M+' × '+(mL/1000)+' = '+ans+' mol']};
+  } else if(roll<0.56){
+    M=rf(rng,0.1,4,2); mol=rf(rng,0.05,2,2); ans=sig3(mol/M);
+    return {label:'Molarity',prompt:'What volume in liters of a <strong>'+M+' M</strong> solution contains <strong>'+mol+' mol</strong> of solute?',answer:ans,tol:relTol(ans,0.02,0.01),unit:'L',hint:'Rearrange M = mol/L to L = mol/M.',steps:['L = '+mol+' ÷ '+M,' = '+ans+' L']};
+  } else if(roll<0.72){
+    formula=pick(rng,['NaCl','KCl','NaOH','KOH','CaCl2','MgCl2','Na2CO3','CuSO4','AgNO3','NH4Cl','KNO3','NaHCO3','Ca(OH)2','BaCl2','ZnCl2']);
+    mm=fmt(genMolarMass(formula),2); M=rf(rng,0.1,3,2); L=pick(rng,[0.1,0.25,0.5,1,2,rf(rng,0.2,1.5,2)]);
+    ans=sig3(M*L*mm);
+    return {label:'Molarity',prompt:'How many grams of '+formula+' (molar mass '+mm+' g/mol) are needed to make <strong>'+L+' L</strong> of a <strong>'+M+' M</strong> solution?',answer:ans,tol:relTol(ans,0.02,0.05),unit:'g',hint:'Moles needed is M × L, then grams is moles × molar mass.',steps:['moles = '+M+' × '+L+' = '+sig3(M*L)+' mol','grams = '+sig3(M*L)+' × '+mm+' = '+ans+' g']};
+  } else if(roll<0.9){
+    var M1=rf(rng,1,12,1), V1=pick(rng,[5,10,15,20,25,30,40,50,rf(rng,5,60,0)]);
+    var mode=pick(rng,['M2','V2','V1']);
+    if(mode==='M2'){
+      var V2=pick(rng,[100,150,200,250,500,1000]); if(V2<=V1) V2=V1*10;
+      ans=sig3(M1*V1/V2);
+      return {label:'Dilution',prompt:'You dilute <strong>'+V1+' mL</strong> of <strong>'+M1+' M</strong> stock solution to a final volume of <strong>'+V2+' mL</strong>. What is the new molarity in M?',answer:ans,tol:relTol(ans,0.02,0.01),unit:'M',hint:'M1V1 = M2V2, solve for M2.',steps:['M2 = M1V1 ÷ V2 = '+M1+'×'+V1+' ÷ '+V2,' = '+ans+' M']};
+    } else if(mode==='V2'){
+      var M2=rf(rng,0.05,1,2); ans=sig3(M1*V1/M2);
+      return {label:'Dilution',prompt:'You dilute <strong>'+V1+' mL</strong> of <strong>'+M1+' M</strong> stock to make a <strong>'+M2+' M</strong> solution. What is the final volume in mL?',answer:ans,tol:relTol(ans,0.02,0.5),unit:'mL',hint:'M1V1 = M2V2, solve for V2.',steps:['V2 = M1V1 ÷ M2 = '+M1+'×'+V1+' ÷ '+M2,' = '+ans+' mL']};
+    }
+    var M2b=rf(rng,0.05,1.5,2), V2b=pick(rng,[100,200,250,500,1000]);
+    ans=sig3(M2b*V2b/M1);
+    return {label:'Dilution',prompt:'How many mL of <strong>'+M1+' M</strong> stock solution do you need to make <strong>'+V2b+' mL</strong> of a <strong>'+M2b+' M</strong> solution?',answer:ans,tol:relTol(ans,0.02,0.2),unit:'mL',hint:'M1V1 = M2V2, solve for V1.',steps:['V1 = M2V2 ÷ M1 = '+M2b+'×'+V2b+' ÷ '+M1,' = '+ans+' mL']};
+  } else {
+    var solute=rf(rng,2,60,1), total=solute+rf(rng,40,400,0);
+    ans=sig3(solute/total*100);
+    return {label:'Solutions',prompt:'A solution is made by dissolving <strong>'+solute+' g</strong> of solute in enough water to make <strong>'+sig3(total)+' g</strong> of solution. What is the mass percent of solute?',answer:ans,tol:relTol(ans,0.02,0.05),unit:'%',hint:'Mass percent = solute mass ÷ solution mass × 100.',steps:['mass percent = '+solute+' ÷ '+sig3(total)+' × 100',' = '+ans+' %']};
+  }
+}
+
+function genGas(rng,hard){
+  var roll=rng(); var ans;
+  if(roll<0.2){
+    var P1=rf(rng,0.5,4,2), V1=rf(rng,2,10,1), V2=rf(rng,0.5,12,1);
+    ans=sig3(P1*V1/V2);
+    return {label:'Gas Laws',prompt:'A gas at <strong>'+P1+' atm</strong> occupies <strong>'+V1+' L</strong>. At constant temperature its volume changes to <strong>'+V2+' L</strong>. What is the new pressure in atm?',answer:ans,tol:relTol(ans,0.02,0.01),unit:'atm',hint:'Boyle law: P1V1 = P2V2',steps:['P2 = P1V1 ÷ V2',' = '+P1+'×'+V1+' ÷ '+V2,' = '+ans+' atm']};
+  } else if(roll<0.38){
+    var V1c=rf(rng,1,8,1);
+    if(rng()<0.5){
+      var T1=ri(rng,250,330), T2=ri(rng,250,450); ans=sig3(V1c*T2/T1);
+      return {label:'Gas Laws',prompt:'A gas occupies <strong>'+V1c+' L</strong> at <strong>'+T1+' K</strong>. At constant pressure its temperature changes to <strong>'+T2+' K</strong>. What is the new volume in L?',answer:ans,tol:relTol(ans,0.02,0.02),unit:'L',hint:'Charles law: V1/T1 = V2/T2, with T in Kelvin.',steps:['V2 = V1 × T2/T1 = '+V1c+' × '+T2+'/'+T1,' = '+ans+' L']};
+    }
+    var Tc1=ri(rng,-20,60), Tc2=ri(rng,60,180);
+    ans=sig3(V1c*(Tc2+273.15)/(Tc1+273.15));
+    return {label:'Gas Laws',prompt:'A gas occupies <strong>'+V1c+' L</strong> at <strong>'+Tc1+' °C</strong>. At constant pressure it is heated to <strong>'+Tc2+' °C</strong>. What is the new volume in L?',answer:ans,tol:relTol(ans,0.02,0.02),unit:'L',hint:'Convert to Kelvin first: K = °C + 273.15. Then V1/T1 = V2/T2.',steps:['T1 = '+(Tc1+273.15)+' K, T2 = '+(Tc2+273.15)+' K','V2 = '+V1c+' × '+(Tc2+273.15)+'/'+(Tc1+273.15),' = '+ans+' L']};
+  } else if(roll<0.5){
+    var P1g=rf(rng,0.5,3,2), T1g=ri(rng,250,330), T2g=ri(rng,280,480);
+    ans=sig3(P1g*T2g/T1g);
+    return {label:'Gas Laws',prompt:'A sealed gas sample has pressure <strong>'+P1g+' atm</strong> at <strong>'+T1g+' K</strong>. At constant volume it is heated to <strong>'+T2g+' K</strong>. What is the new pressure in atm?',answer:ans,tol:relTol(ans,0.02,0.01),unit:'atm',hint:'Gay-Lussac law: P1/T1 = P2/T2, with T in Kelvin.',steps:['P2 = P1 × T2/T1 = '+P1g+' × '+T2g+'/'+T1g,' = '+ans+' atm']};
+  } else if(roll<0.66){
+    var Pa=rf(rng,0.5,3,2), Va=rf(rng,1,10,1), Ta=ri(rng,250,340), Pb=rf(rng,0.5,4,2), Tb=ri(rng,250,450);
+    ans=sig3(Pa*Va*Tb/(Ta*Pb));
+    return {label:'Gas Laws',prompt:'A gas has P1 = '+Pa+' atm, V1 = '+Va+' L, and T1 = '+Ta+' K. It changes to P2 = '+Pb+' atm and T2 = '+Tb+' K. What is V2 in L?',answer:ans,tol:relTol(ans,0.02,0.02),unit:'L',hint:'Combined gas law: P1V1/T1 = P2V2/T2. Solve for V2.',steps:['V2 = P1V1T2 ÷ (T1P2)',' = '+Pa+'×'+Va+'×'+Tb+' ÷ ('+Ta+'×'+Pb+')',' = '+ans+' L']};
+  } else if(roll<0.92){
+    var n=rf(rng,0.05,3,2), T=ri(rng,250,400), V=rf(rng,1,30,1), P=rf(rng,0.4,4,2);
+    var solve=pick(rng,['P','V','n','T']);
+    if(solve==='P'){ ans=sig3(n*0.08206*T/V);
+      return {label:'Ideal Gas',prompt:'Use PV = nRT with R = 0.08206 L·atm/mol·K. Given n = '+n+' mol, T = '+T+' K, and V = '+V+' L, what is P in atm?',answer:ans,tol:relTol(ans,0.02,0.01),unit:'atm',hint:'P = nRT ÷ V',steps:['P = '+n+'×0.08206×'+T+' ÷ '+V,' = '+ans+' atm']};
+    } else if(solve==='V'){ ans=sig3(n*0.08206*T/P);
+      return {label:'Ideal Gas',prompt:'Use PV = nRT with R = 0.08206 L·atm/mol·K. Given n = '+n+' mol, T = '+T+' K, and P = '+P+' atm, what is V in L?',answer:ans,tol:relTol(ans,0.02,0.02),unit:'L',hint:'V = nRT ÷ P',steps:['V = '+n+'×0.08206×'+T+' ÷ '+P,' = '+ans+' L']};
+    } else if(solve==='n'){ ans=sig3(P*V/(0.08206*T));
+      return {label:'Ideal Gas',prompt:'Use PV = nRT with R = 0.08206 L·atm/mol·K. Given P = '+P+' atm, V = '+V+' L, and T = '+T+' K, what is n in mol?',answer:ans,tol:relTol(ans,0.02,0.005),unit:'mol',hint:'n = PV ÷ RT',steps:['n = '+P+'×'+V+' ÷ (0.08206×'+T+')',' = '+ans+' mol']};
+    }
+    ans=sig3(P*V/(n*0.08206));
+    return {label:'Ideal Gas',prompt:'Use PV = nRT with R = 0.08206 L·atm/mol·K. Given P = '+P+' atm, V = '+V+' L, and n = '+n+' mol, what is T in K?',answer:ans,tol:relTol(ans,0.02,1),unit:'K',hint:'T = PV ÷ nR',steps:['T = '+P+'×'+V+' ÷ ('+n+'×0.08206)',' = '+ans+' K']};
+  } else {
+    var d=rf(rng,0.5,3.5,2), Pd=rf(rng,0.7,1.5,2), Td=ri(rng,280,330);
+    ans=sig3(d*0.08206*Td/Pd);
+    return {label:'Ideal Gas',prompt:'A gas has density <strong>'+d+' g/L</strong> at P = '+Pd+' atm and T = '+Td+' K. What is its molar mass in g/mol? Use M = dRT/P with R = 0.08206 L·atm/mol·K.',answer:ans,tol:relTol(ans,0.02,0.2),unit:'g/mol',hint:'Plug density, R, T, and P into M = dRT/P.',steps:['M = '+d+'×0.08206×'+Td+' ÷ '+Pd,' = '+ans+' g/mol']};
+  }
+}
+
+var HEAT_SUBSTANCES=[['water',4.184],['aluminum',0.897],['iron',0.449],['copper',0.385],['ethanol',2.44],['ice',2.09],['olive oil',2.0],['silver',0.235],['gold',0.129],['lead',0.128],['glass',0.84],['sand',0.83]];
+function genThermo1(rng,hard){
+  var sub=pick(rng,HEAT_SUBSTANCES); var c=sub[1];
+  var roll=rng(); var ans,m,dT,q;
+  if(roll<0.4){
+    m=pick(rng,[ri(rng,10,600),rf(rng,15,450,1)]); dT=pick(rng,[ri(rng,2,60),rf(rng,3,55,1)]);
+    ans=sig3(m*c*dT);
+    return {label:'Thermochemistry',prompt:'How much heat in joules is needed to raise <strong>'+m+' g</strong> of '+sub[0]+' (c = '+c+' J/g°C) by <strong>'+dT+' °C</strong>? Use q = mcΔT.',answer:ans,tol:relTol(ans,0.02,5),unit:'J',hint:'Multiply all three: mass × specific heat × temperature change.',steps:['q = '+m+' × '+c+' × '+dT,' = '+ans+' J']};
+  } else if(roll<0.55){
+    m=rf(rng,20,400,1); dT=ri(rng,5,80); ans=sig3(-m*c*dT);
+    return {label:'Thermochemistry',prompt:'A <strong>'+m+' g</strong> sample of '+sub[0]+' (c = '+c+' J/g°C) cools by <strong>'+dT+' °C</strong>. What is q in joules for the '+sub[0]+'? Heat lost is negative.',answer:ans,tol:relTol(ans,0.02,5),unit:'J',hint:'Same q = mcΔT, but ΔT is negative because the temperature drops.',steps:['q = '+m+' × '+c+' × (-'+dT+')',' = '+ans+' J']};
+  } else if(roll<0.72){
+    m=pick(rng,[ri(rng,25,500),rf(rng,30,400,1)]); dT=ri(rng,3,50); q=sig3(m*c*dT);
+    return {label:'Thermochemistry',prompt:'How many degrees Celsius will <strong>'+m+' g</strong> of '+sub[0]+' (c = '+c+' J/g°C) warm if it absorbs <strong>'+q+' J</strong> of heat?',answer:dT,tol:relTol(dT,0.03,0.2),unit:'°C',hint:'Rearrange q = mcΔT to ΔT = q/(mc).',steps:['ΔT = '+q+' ÷ ('+m+' × '+c+')',' = '+dT+' °C']};
+  } else if(roll<0.86){
+    dT=ri(rng,5,60); m=pick(rng,[ri(rng,20,500),rf(rng,25,350,1)]); q=sig3(m*c*dT);
+    return {label:'Thermochemistry',prompt:'What mass in grams of '+sub[0]+' (c = '+c+' J/g°C) absorbs <strong>'+q+' J</strong> of heat when it warms by <strong>'+dT+' °C</strong>?',answer:m,tol:relTol(m,0.03,0.5),unit:'g',hint:'Rearrange q = mcΔT to m = q/(cΔT).',steps:['m = '+q+' ÷ ('+c+' × '+dT+')',' = '+m+' g']};
+  } else {
+    m=rf(rng,20,300,1); dT=ri(rng,5,50); q=sig3(m*c*dT);
+    var start=ri(rng,5,40); var finalT=start+dT;
+    if(rng()<0.5){
+      return {label:'Thermochemistry',prompt:'A <strong>'+m+' g</strong> sample of '+sub[0]+' absorbs <strong>'+q+' J</strong> of heat and warms by <strong>'+dT+' °C</strong>. What is its specific heat c in J/g°C?',answer:c,tol:relTol(c,0.03,0.01),unit:'J/g°C',hint:'Rearrange q = mcΔT to c = q/(mΔT).',steps:['c = '+q+' ÷ ('+m+' × '+dT+')',' = '+c+' J/g°C']};
+    }
+    return {label:'Thermochemistry',prompt:'<strong>'+m+' g</strong> of '+sub[0]+' (c = '+c+' J/g°C) starts at <strong>'+start+' °C</strong> and absorbs <strong>'+q+' J</strong> of heat. What is its final temperature in °C?',answer:finalT,tol:relTol(finalT,0.03,0.3),unit:'°C',hint:'Find ΔT from q = mcΔT first, then add it to the starting temperature.',steps:['ΔT = '+q+' ÷ ('+m+' × '+c+') = '+dT+' °C','Final temperature = '+start+' + '+dT+' = '+finalT+' °C']};
+  }
+}
+
+var SHAPES=[['CH4','tetrahedral'],['NH3','trigonal pyramidal'],['H2O','bent'],['CO2','linear'],['BF3','trigonal planar'],['PCl5','trigonal bipyramidal'],['SF6','octahedral'],['SO2','bent'],['BeCl2','linear'],['CCl4','tetrahedral'],['PF5','trigonal bipyramidal'],['XeF4','square planar'],['ClF3','t-shaped'],['SiCl4','tetrahedral'],['BCl3','trigonal planar'],['H2S','bent'],['CS2','linear'],['SO3','trigonal planar'],['NH4+','tetrahedral'],['PCl3','trigonal pyramidal'],['SF4','seesaw'],['BrF5','square pyramidal'],['XeF2','linear'],['O3','bent']];
+var LONE_PAIRS=[['NH3',1],['H2O',2],['SO2',1],['ClF3',2],['XeF4',2],['SF4',1],['BrF5',1],['XeF2',3],['O3',1],['PCl3',1],['H2S',2],['CH4',0],['CO2',0],['BF3',0],['SF6',0],['PCl5',0],['CCl4',0],['SO3',0],['BeCl2',0],['CS2',0],['BCl3',0],['SiCl4',0],['NH4+',0],['PF5',0]];
+var VALENCE_MOLECULES=[['CH4',0],['NH3',0],['H2O',0],['CO2',0],['O2',0],['N2',0],['HCl',0],['BF3',0],['SO2',0],['SO3',0],['PCl3',0],['PCl5',0],['SF6',0],['CCl4',0],['NH4',1],['OH',-1],['CO3',-2],['NO3',-1],['SO4',-2],['H3O',1],['CN',-1],['O3',0],['ClO',-1],['NO2',-1],['PO4',-3],['C2H6',0],['C2H4',0],['H2S',0],['CS2',0],['SiCl4',0],['BCl3',0],['NF3',0],['OF2',0],['Cl2O',0],['H2O2',0]];
+function genBonding(rng,hard){
+  var roll=rng();
+  if(roll<0.15){
+    var mainGroup=ELEMENTS.filter(function(e){ return e[4]!==null; });
+    var e=pick(rng,mainGroup);
+    var askBySymbol=rng()<0.5;
+    var shown=askBySymbol?e[1]:e[0];
+    return {label:'Bonding',prompt:'How many valence electrons does a neutral atom of <strong>'+shown+'</strong> have?',answer:e[4],tol:0,type:'int',hint:'For main group elements, valence electrons follows the group pattern in the periodic table.',steps:['Find the element group.','Count outer electrons.','Valence electrons = '+e[4]+'.']};
+    } else if(roll<0.58){
+    var vm;
+    if(rng()<0.55){
+      // Constructed formulas: counting valence electrons from a formula is
+      // the skill, and combinations run into the thousands.
+      var centrals=['C','N','O','S','P','B','Si'];
+      var terminals=['H','F','Cl','Br','O','S','I'];
+      var cEl=pick(rng,centrals); var tEl=pick(rng,terminals);
+      if(tEl===cEl) tEl= tEl==='O' ? 'H' : 'O';
+      var cN=ri(rng,1,2), tN=ri(rng,1,6);
+      var built=cEl+(cN>1?cN:'')+tEl+(tN>1?tN:'');
+      if(rng()<0.35){
+        var third=pick(rng,['H','O','N']);
+        if(third!==cEl && third!==tEl){ var thN=ri(rng,1,4); built+=third+(thN>1?thN:''); }
+      }
+      var builtCharge= rng()<0.15 ? pick(rng,[-2,-1,1,2]) : 0;
+      vm=[built,builtCharge];
+    } else {
+      vm=pick(rng,VALENCE_MOLECULES);
+    }
+    var counts=genAtomCounts(vm[0]);
+    var valenceBySymbol={};
+    ELEMENTS.forEach(function(e){ if(e[4]!==null) valenceBySymbol[e[1]]=e[4]; });
+    var total=0; var parts=[];
+    for(var sym in counts){ total+=counts[sym]*valenceBySymbol[sym]; parts.push(counts[sym]+'×'+valenceBySymbol[sym]+' ('+sym+')'); }
+    total-=vm[1];
+    var chargeText= vm[1]===0 ? '' : ' with a charge of <strong>'+(vm[1]>0?'+':'')+vm[1]+'</strong>';
+    var chargeStep= vm[1]===0 ? '' : (vm[1]>0 ? ' Subtract '+vm[1]+' for the positive charge.' : ' Add '+Math.abs(vm[1])+' for the negative charge.');
+    return {label:'Bonding',prompt:'How many total valence electrons are in <strong>'+vm[0]+'</strong>'+chargeText+'?',answer:total,tol:0,type:'int',hint:'Add the valence electrons of every atom. A negative charge adds electrons, a positive charge removes them.',steps:['Valence electrons by atom: '+parts.join(' + ')+'.'+chargeStep,'Total = '+total+'.']};
+    } else if(roll<0.67){
+    var s=pick(rng,SHAPES);
+    return {label:'Bonding',prompt:'What is the molecular shape of <strong>'+s[0]+'</strong>? Type the shape name in lower case, like bent or tetrahedral.',answer:s[1],type:'text',hint:'Count bonding pairs and lone pairs on the central atom (VSEPR). Lone pairs push bonds together and do not show in the shape name.',steps:['Count electron domains on the central atom, separating bonding pairs from lone pairs.','Shape: '+s[1]+'.']};
+  } else if(roll<0.76){
+    var lp=pick(rng,LONE_PAIRS);
+    return {label:'Bonding',prompt:'How many lone pairs are on the central atom in <strong>'+lp[0]+'</strong>?',answer:lp[1],tol:0,type:'int',hint:'Draw the Lewis structure: bonding pairs first, leftover electrons on the central atom form lone pairs.',steps:['Count electron domains on the central atom and subtract the bonding pairs.','Lone pairs on the central atom: '+lp[1]+'.']};
+  } else {
+    var en1=rf(rng,0.8,4.0,2), en2=rf(rng,0.8,4.0,2);
+    var diffEN=Math.abs(en1-en2);
+    var kind= diffEN<0.4 ? 'nonpolar covalent' : diffEN<=1.7 ? 'polar covalent' : 'ionic';
+    return {label:'Bonding',prompt:'One atom has electronegativity <strong>'+en1+'</strong> and the other has electronegativity <strong>'+en2+'</strong>. The bond between them is best described as which of these: nonpolar covalent, polar covalent, or ionic?',answer:kind,type:'text',hint:'Difference under 0.4 is nonpolar covalent, 0.4 to 1.7 is polar covalent, over 1.7 is ionic.',steps:['Difference = |'+en1+' - '+en2+'| = '+sig3(diffEN)+'.','That falls in the '+kind+' range.']};
+  }
+}
+
+// ---------- Chem 2 generators ----------
+function genKinetics(rng,hard){
+  var roll=rng(); var ans;
+  if(roll<0.26){
+    if(rng()<0.6){
+      var k=rf(rng,0.005,0.5,3); ans=sig3(0.693/k);
+      return {label:'Kinetics',prompt:'A first order reaction has rate constant k = <strong>'+k+' s^-1</strong>. What is its half life in seconds? Use t1/2 = 0.693 / k.',answer:ans,tol:relTol(ans,0.02,0.1),unit:'s',hint:'Divide 0.693 by k.',steps:['t1/2 = 0.693 ÷ '+k,' = '+ans+' s']};
+    }
+    var th=rf(rng,2,300,1); ans=sig3(0.693/th);
+    return {label:'Kinetics',prompt:'A first order reaction has a half life of <strong>'+th+' s</strong>. What is its rate constant k in s^-1? Use k = 0.693 / t1/2.',answer:ans,tol:relTol(ans,0.02,0.0005),unit:'s^-1',hint:'Divide 0.693 by the half life.',steps:['k = 0.693 ÷ '+th,' = '+ans+' s^-1']};
+  } else if(roll<0.52){
+    var m=pick(rng,[0,1,1,2,2]), n=pick(rng,[0,1,1,2]);
+    var k2=rf(rng,0.05,5,2), A=rf(rng,0.05,1,2), B=rf(rng,0.05,1,2);
+    ans=sig3(k2*Math.pow(A,m)*Math.pow(B,n));
+    return {label:'Kinetics',prompt:'For the rate law rate = k[A]^'+m+'[B]^'+n+', with k = '+k2+', [A] = '+A+' M, and [B] = '+B+' M, what is the rate in M/s?',answer:ans,tol:relTol(ans,0.03,0.001),unit:'M/s',hint:'Raise each concentration to its order, then multiply by k. Anything to the zero power is 1.',steps:['rate = '+k2+' × '+A+'^'+m+' × '+B+'^'+n,' = '+ans+' M/s']};
+  } else if(roll<0.82){
+    var k3=rf(rng,0.005,0.3,3), A0=rf(rng,0.2,2,2), t=ri(rng,5,200);
+    var mode=pick(rng,['conc','time','k']);
+    if(mode==='conc'){
+      ans=sig3(A0*Math.exp(-k3*t));
+      return {label:'Kinetics',prompt:'A first order reaction has k = '+k3+' s^-1. Starting at [A]0 = '+A0+' M, what is [A] in M after '+t+' s? Use [A] = [A]0 e^(-kt).',answer:ans,tol:relTol(ans,0.03,0.002),unit:'M',hint:'Compute kt first, then e to the negative of that, then multiply by the starting concentration.',steps:['kt = '+k3+' × '+t+' = '+sig3(k3*t),'[A] = '+A0+' × e^(-'+sig3(k3*t)+') = '+ans+' M']};
+    } else if(mode==='time'){
+      var Aend=sig3(A0*rf(rng,0.1,0.8,2));
+      ans=sig3(Math.log(A0/Aend)/k3);
+      return {label:'Kinetics',prompt:'A first order reaction has k = '+k3+' s^-1. How long in seconds does it take for [A] to fall from [A]0 = '+A0+' M to [A] = '+Aend+' M? Use t = ln([A]0/[A]) / k.',answer:ans,tol:relTol(ans,0.03,0.2),unit:'s',hint:'Take the natural log of the concentration ratio, then divide by k.',steps:['t = ln('+A0+'/'+Aend+') ÷ '+k3,' = '+ans+' s']};
+    }
+    var Aend2=sig3(A0*rf(rng,0.1,0.8,2));
+    ans=sig3(Math.log(A0/Aend2)/t);
+    return {label:'Kinetics',prompt:'A first order reaction falls from [A]0 = '+A0+' M to [A] = '+Aend2+' M in '+t+' s. What is k in s^-1? Use k = ln([A]0/[A]) / t.',answer:ans,tol:relTol(ans,0.03,0.0005),unit:'s^-1',hint:'Natural log of the ratio, divided by time.',steps:['k = ln('+A0+'/'+Aend2+') ÷ '+t,' = '+ans+' s^-1']};
+  } else {
+    var k4=rf(rng,0.05,2,2), A04=rf(rng,0.1,1.5,2);
+    ans=sig3(1/(k4*A04));
+    return {label:'Kinetics',prompt:'A second order reaction has k = '+k4+' M^-1 s^-1 and [A]0 = '+A04+' M. What is its half life in seconds? Use t1/2 = 1/(k[A]0).',answer:ans,tol:relTol(ans,0.02,0.1),unit:'s',hint:'Second order half life depends on the starting concentration, unlike first order.',steps:['t1/2 = 1 ÷ ('+k4+' × '+A04+')',' = '+ans+' s']};
+  }
+}
+
+function genEquil(rng,hard){
+  var roll=rng(); var ans;
+  if(roll<0.5){
+    var patterns=[
+      {eq:'A + B ⇌ C',terms:[['A',1],['B',1]],prod:[['C',1]]},
+      {eq:'A ⇌ B',terms:[['A',1]],prod:[['B',1]]},
+      {eq:'2A ⇌ B',terms:[['A',2]],prod:[['B',1]]},
+      {eq:'A ⇌ 2B',terms:[['A',1]],prod:[['B',2]]},
+      {eq:'2A + B ⇌ C',terms:[['A',2],['B',1]],prod:[['C',1]]},
+      {eq:'A + B ⇌ C + D',terms:[['A',1],['B',1]],prod:[['C',1],['D',1]]},
+      {eq:'2A ⇌ B + C',terms:[['A',2]],prod:[['B',1],['C',1]]},
+      {eq:'A ⇌ B + C',terms:[['A',1]],prod:[['B',1],['C',1]]}
+    ];
+    var pat=pick(rng,patterns);
+    var concs={}; var concText=[];
+    pat.terms.concat(pat.prod).forEach(function(sp){ concs[sp[0]]=rf(rng,0.05,1.2,2); concText.push('['+sp[0]+'] = '+concs[sp[0]]+' M'); });
+    var num=1, den=1;
+    pat.prod.forEach(function(sp){ num*=Math.pow(concs[sp[0]],sp[1]); });
+    pat.terms.forEach(function(sp){ den*=Math.pow(concs[sp[0]],sp[1]); });
+    ans=sig3(num/den);
+    return {label:'Equilibrium',prompt:'For '+pat.eq+' at equilibrium, '+concText.join(', ')+'. What is Kc?',answer:ans,tol:relTol(ans,0.03,0.01),hint:'Kc = products over reactants, each concentration raised to its coefficient.',steps:['Kc = (products) ÷ (reactants) with coefficients as powers.','Kc = '+ans+'.']};
+  } else if(roll<0.68){
+    var K=pick(rng,[rf(rng,0.01,100,2),logUniform(rng,-4,4)]);
+    var relation=pick(rng,['forward','reverse','at equilibrium']);
+    var Q= relation==='forward' ? sig3(K*rf(rng,0.05,0.6,2)) : relation==='reverse' ? sig3(K*rf(rng,1.8,20,1)) : K;
+    return {label:'Equilibrium',prompt:'For a reaction, Q = <strong>'+Q+'</strong> and K = <strong>'+K+'</strong>. Which way does the reaction shift to reach equilibrium: forward, reverse, or is it at equilibrium?',answer:relation,type:'text',hint:'Q smaller than K means too few products, so it shifts forward. Q larger than K shifts reverse.',steps:['Compare Q = '+Q+' with K = '+K+'.','Shift: '+relation+'.']};
+  } else if(roll<0.86){
+    var Kc=pick(rng,[rf(rng,0.05,50,2),logUniform(rng,-3,3)]);
+    var T=ri(rng,280,600); var dn=pick(rng,[-2,-1,1,2]);
+    ans=sig3(Kc*Math.pow(0.08206*T,dn));
+    return {label:'Equilibrium',prompt:'Kc = <strong>'+Kc+'</strong> at T = '+T+' K for a gas reaction with Δn = '+dn+'. What is Kp? Use Kp = Kc(RT)^Δn with R = 0.08206 L·atm/mol·K.',answer:ans,tol:relTol(ans,0.03,0.01),hint:'Δn is gas moles of products minus gas moles of reactants. Raise RT to that power.',steps:['Kp = '+Kc+' × (0.08206×'+T+')^('+dn+')',' = '+ans]};
+  } else {
+    var mode=pick(rng,['Ato2B','2AtoB','AtoB']);
+    var Kc2=rf(rng,0.1,20,2);
+    if(mode==='Ato2B'){
+      var Aconc=rf(rng,0.05,1,2); ans=sig3(Math.sqrt(Kc2*Aconc));
+      return {label:'Equilibrium',prompt:'For A ⇌ 2B, Kc = <strong>'+Kc2+'</strong> and [A] = '+Aconc+' M at equilibrium. What is [B] in M?',answer:ans,tol:relTol(ans,0.03,0.01),unit:'M',hint:'Kc = [B]^2/[A], so [B] = sqrt(Kc × [A]).',steps:['[B] = sqrt('+Kc2+' × '+Aconc+')',' = '+ans+' M']};
+    } else if(mode==='2AtoB'){
+      var Aconc2=rf(rng,0.05,1,2); ans=sig3(Kc2*Aconc2*Aconc2);
+      return {label:'Equilibrium',prompt:'For 2A ⇌ B, Kc = <strong>'+Kc2+'</strong> and [A] = '+Aconc2+' M at equilibrium. What is [B] in M?',answer:ans,tol:relTol(ans,0.03,0.01),unit:'M',hint:'Kc = [B]/[A]^2, so [B] = Kc × [A]^2.',steps:['[B] = '+Kc2+' × '+Aconc2+'^2',' = '+ans+' M']};
+    }
+    var Bconc=rf(rng,0.05,1,2); ans=sig3(Bconc/Kc2);
+    return {label:'Equilibrium',prompt:'For A ⇌ B, Kc = <strong>'+Kc2+'</strong> and [B] = '+Bconc+' M at equilibrium. What is [A] in M?',answer:ans,tol:relTol(ans,0.03,0.01),unit:'M',hint:'Kc = [B]/[A], so [A] = [B]/Kc.',steps:['[A] = '+Bconc+' ÷ '+Kc2,' = '+ans+' M']};
+  }
+}
+
+function genAcidBase(rng,hard){
+  var roll=rng(); var ans, conc;
+  if(roll<0.24){
+    conc=logUniform(rng,-6,-1);
+    ans=sig3(-Math.log10(conc));
+    return {label:'pH',prompt:'What is the pH of a solution with [H+] = <strong>'+sciStr(conc)+' M</strong>? Use pH = -log[H+].',answer:ans,tol:0.05,hint:'Take log base 10, then flip the sign. Use the calculator.',steps:['pH = -log('+sciStr(conc)+')',' = '+ans]};
+  } else if(roll<0.38){
+    var pH=rf(rng,1,13,2);
+    if(rng()<0.5){
+      ans=sig3(Math.pow(10,-pH));
+      return {label:'pH',prompt:'A solution has pH = <strong>'+pH+'</strong>. What is [H+] in M? Type your answer in e notation, like 3.2e-5.',answer:ans,tol:Math.abs(ans)*0.04,unit:'M',hint:'[H+] = 10^(-pH). Use the 10^x button on the calculator.',steps:['[H+] = 10^(-'+pH+')',' = '+sciStr(ans)+' M']};
+    }
+    ans=sig3(14-pH);
+    return {label:'pH',prompt:'A solution has pH = <strong>'+pH+'</strong> at 25 °C. What is its pOH?',answer:ans,tol:0.05,hint:'pH + pOH = 14 at 25 °C.',steps:['pOH = 14 - '+pH,' = '+ans]};
+  } else if(roll<0.52){
+    conc=logUniform(rng,-5,-1);
+    var askPH=rng()<0.6;
+    var pOH=-Math.log10(conc);
+    ans=sig3(askPH?14-pOH:pOH);
+    return {label:'pH',prompt:'What is the '+(askPH?'pH':'pOH')+' of a solution with [OH-] = <strong>'+sciStr(conc)+' M</strong> at 25 °C? Use pOH = -log[OH-] and pH + pOH = 14.',answer:ans,tol:0.05,hint:'Find pOH from [OH-] first, then convert if the question asks for pH.',steps:['pOH = -log('+sciStr(conc)+') = '+sig3(pOH),'pH = 14 - '+sig3(pOH)+' = '+sig3(14-pOH),'Answer: '+ans]};
+  } else if(roll<0.72){
+    conc=pick(rng,[rf(rng,0.001,1,3),logUniform(rng,-4,0)]);
+    if(rng()<0.55){
+      var acid=pick(rng,['HCl','HNO3','HBr']);
+      ans=sig3(-Math.log10(conc));
+      return {label:'pH',prompt:'What is the pH of <strong>'+conc+' M '+acid+'</strong>? Assume complete dissociation.',answer:ans,tol:0.05,hint:'A strong acid dissociates completely, so [H+] equals the acid concentration.',steps:['[H+] = '+conc+' M','pH = -log('+conc+') = '+ans]};
+    }
+    var base=pick(rng,['NaOH','KOH','LiOH']);
+    ans=sig3(14+Math.log10(conc));
+    return {label:'pH',prompt:'What is the pH of <strong>'+conc+' M '+base+'</strong> at 25 °C? Assume complete dissociation.',answer:ans,tol:0.05,hint:'[OH-] equals the base concentration. Find pOH, then pH = 14 - pOH.',steps:['[OH-] = '+conc+' M','pOH = -log('+conc+') = '+sig3(-Math.log10(conc)),'pH = 14 - '+sig3(-Math.log10(conc))+' = '+ans]};
+  } else {
+    var weakAcids=[['acetic acid',1.8e-5],['formic acid',1.8e-4],['hydrofluoric acid',6.8e-4],['hypochlorous acid',3.5e-8],['hydrocyanic acid',4.9e-10],['lactic acid',1.4e-4],['benzoic acid',6.3e-5],['nitrous acid',4.5e-4]];
+    var wa=pick(rng,weakAcids);
+    var Ka= rng()<0.6 ? wa[1] : logUniform(rng,-10,-3);
+    var C=rf(rng,0.05,1,2);
+    var H=Math.sqrt(Ka*C);
+    if(hard && rng()<0.4){
+      ans=sig3(H/C*100);
+      return {label:'pH',prompt:'A weak acid solution has Ka = <strong>'+sciStr(Ka)+'</strong> and concentration <strong>'+C+' M</strong>. Using [H+] = sqrt(Ka × C), what is the percent ionization?',answer:ans,tol:relTol(ans,0.04,0.01),unit:'%',hint:'Percent ionization = [H+] ÷ starting concentration × 100.',steps:['[H+] = sqrt('+sciStr(Ka)+' × '+C+') = '+sciStr(H)+' M','Percent = '+sciStr(H)+' ÷ '+C+' × 100 = '+ans+' %']};
+    }
+    ans=sig3(-Math.log10(H));
+    return {label:'pH',prompt:'What is the pH of a <strong>'+C+' M</strong> solution of '+wa[0]+' with Ka = <strong>'+sciStr(Ka)+'</strong>? Estimate using [H+] = sqrt(Ka × C).',answer:ans,tol:0.06,hint:'A weak acid only partly dissociates. [H+] = sqrt(Ka × C) is the standard estimate when Ka is small.',steps:['[H+] = sqrt('+sciStr(Ka)+' × '+C+') = '+sciStr(H)+' M','pH = -log('+sciStr(H)+') = '+ans]};
+  }
+}
+
+function genBuffers(rng,hard){
+  var roll=rng(); var ans;
+  if(roll<0.3){
+    var pKa=rf(rng,3,10,2), ratio=rf(rng,0.1,10,2);
+    ans=sig3(pKa+Math.log10(ratio));
+    return {label:'Buffers',prompt:'A buffer has pKa = <strong>'+pKa+'</strong> and [A-] / [HA] = <strong>'+ratio+'</strong>. What is the pH? Use pH = pKa + log([A-]/[HA]).',answer:ans,tol:0.05,hint:'Add pKa and log of the ratio.',steps:['pH = '+pKa+' + log('+ratio+')',' = '+pKa+' + '+sig3(Math.log10(ratio)),' = '+ans]};
+  } else if(roll<0.45){
+    var pKa2=rf(rng,3,10,2); var pH=sig3(pKa2+rf(rng,-1.5,1.5,2));
+    ans=sig3(Math.pow(10,pH-pKa2));
+    return {label:'Buffers',prompt:'A buffer has pKa = <strong>'+pKa2+'</strong> and pH = <strong>'+pH+'</strong>. What is the ratio [A-] / [HA]? Use [A-]/[HA] = 10^(pH - pKa).',answer:ans,tol:relTol(ans,0.04,0.01),hint:'Subtract pKa from pH, then raise 10 to that power.',steps:['[A-]/[HA] = 10^('+pH+' - '+pKa2+')',' = '+ans]};
+  } else if(roll<0.58){
+    var Ka=logUniform(rng,-10,-3);
+    ans=sig3(-Math.log10(Ka));
+    return {label:'Buffers',prompt:'An acid has Ka = <strong>'+sciStr(Ka)+'</strong>. What is its pKa? Use pKa = -log(Ka).',answer:ans,tol:0.05,hint:'Same pattern as pH: negative log.',steps:['pKa = -log('+sciStr(Ka)+')',' = '+ans]};
+  } else if(roll<0.82){
+    var acidM=rf(rng,0.05,1,3), acidV=pick(rng,[10,15,20,25,30,40,50,rf(rng,5,60,1)]), baseM=rf(rng,0.05,1,3);
+    if(hard && rng()<0.35){
+      ans=sig3(2*acidM*acidV/baseM);
+      return {label:'Buffers',prompt:'What volume in mL of <strong>'+baseM+' M NaOH</strong> is needed to neutralize <strong>'+acidV+' mL</strong> of <strong>'+acidM+' M H2SO4</strong>? H2SO4 reacts with 2 NaOH per formula unit.',answer:ans,tol:relTol(ans,0.02,0.2),unit:'mL',hint:'Moles of NaOH needed is twice the moles of H2SO4. Then volume = moles ÷ molarity.',steps:['Moles H2SO4 = '+acidM+' × '+(acidV/1000)+' = '+sig3(acidM*acidV/1000)+' mol','Moles NaOH = 2 × that = '+sig3(2*acidM*acidV/1000)+' mol','Volume = '+sig3(2*acidM*acidV/1000)+' ÷ '+baseM+' = '+sig3(2*acidM*acidV/baseM/1000)+' L = '+ans+' mL']};
+    }
+    var acid=pick(rng,['HCl','HNO3','HBr']);
+    ans=sig3(acidM*acidV/baseM);
+    return {label:'Buffers',prompt:'What volume in mL of <strong>'+baseM+' M NaOH</strong> is needed to neutralize <strong>'+acidV+' mL</strong> of <strong>'+acidM+' M '+acid+'</strong>?',answer:ans,tol:relTol(ans,0.02,0.2),unit:'mL',hint:'At neutralization, moles of acid equals moles of base: M1V1 = M2V2.',steps:['V2 = M1V1 ÷ M2 = '+acidM+'×'+acidV+' ÷ '+baseM,' = '+ans+' mL']};
+  } else {
+    var pKa3=rf(rng,3.5,9.5,2);
+    var haMol=rf(rng,0.1,0.5,2), aMol=rf(rng,0.1,0.5,2);
+    var added=rf(rng,0.01,Math.min(haMol,aMol)*0.8,3);
+    if(rng()<0.5){
+      ans=sig3(pKa3+Math.log10((aMol+added)/(haMol-added)));
+      return {label:'Buffers',prompt:'A buffer contains <strong>'+haMol+' mol HA</strong> and <strong>'+aMol+' mol A-</strong> with pKa = '+pKa3+'. You add <strong>'+added+' mol NaOH</strong>, which converts HA to A-. What is the new pH?',answer:ans,tol:0.05,hint:'NaOH converts HA to A- mole for mole. Update both amounts, then use Henderson Hasselbalch.',steps:['New HA = '+haMol+' - '+added+' = '+sig3(haMol-added)+' mol','New A- = '+aMol+' + '+added+' = '+sig3(aMol+added)+' mol','pH = '+pKa3+' + log('+sig3(aMol+added)+'/'+sig3(haMol-added)+') = '+ans]};
+    }
+    ans=sig3(pKa3+Math.log10((aMol-added)/(haMol+added)));
+    return {label:'Buffers',prompt:'A buffer contains <strong>'+haMol+' mol HA</strong> and <strong>'+aMol+' mol A-</strong> with pKa = '+pKa3+'. You add <strong>'+added+' mol HCl</strong>, which converts A- to HA. What is the new pH?',answer:ans,tol:0.05,hint:'HCl converts A- to HA mole for mole. Update both amounts, then use Henderson Hasselbalch.',steps:['New A- = '+aMol+' - '+added+' = '+sig3(aMol-added)+' mol','New HA = '+haMol+' + '+added+' = '+sig3(haMol+added)+' mol','pH = '+pKa3+' + log('+sig3(aMol-added)+'/'+sig3(haMol+added)+') = '+ans]};
+  }
+}
+
+var KSP_SALTS=[['AgCl',1,1],['BaSO4',1,1],['CaCO3',1,1],['PbI2',1,2],['CaF2',1,2],['Mg(OH)2',1,2],['Ag2CrO4',2,1],['PbCl2',1,2],['Fe(OH)3',1,3],['Al(OH)3',1,3],['AgBr',1,1],['AgI',1,1],['CaSO4',1,1],['SrCO3',1,1],['ZnS',1,1],['CuS',1,1],['PbS',1,1],['BaCO3',1,1],['Ca(OH)2',1,2],['Ag2S',2,1],['Bi2S3',2,3]];
+function genKsp(rng,hard){
+  var salt=pick(rng,KSP_SALTS); var x=salt[1], y=salt[2];
+  function kspFromS(s){ return Math.pow(x*s,x)*Math.pow(y*s,y); }
+  if(rng()<0.5){
+    var s=logUniform(rng,-7,-2);
+    var ans=sig3(kspFromS(s));
+    return {label:'Ksp',prompt:'The molar solubility of '+salt[0]+' is s = <strong>'+sciStr(s)+' M</strong>. What is Ksp for '+salt[0]+'? Type your answer in e notation, like 4.0e-10.',answer:ans,tol:Math.abs(ans)*0.05,hint:'Write the dissolving equation. Ion concentrations are the subscripts times s, each raised to its subscript in Ksp.',steps:['Dissolving gives ['+x+'s] and ['+y+'s] style concentrations from the subscripts.','Ksp = ('+x+'s)^'+x+' × ('+y+'s)^'+y+' with s = '+sciStr(s),' = '+sciStr(ans)]};
+  }
+  var sTrue=logUniform(rng,-7,-2);
+  var ksp=sig3(kspFromS(sTrue));
+  var ansS=sig3(Math.pow(ksp/(Math.pow(x,x)*Math.pow(y,y)),1/(x+y)));
+  return {label:'Ksp',prompt:'Ksp for '+salt[0]+' is <strong>'+sciStr(ksp)+'</strong>. What is its molar solubility s in M? Type your answer in e notation, like 1.3e-5.',answer:ansS,tol:Math.abs(ansS)*0.05,unit:'M',hint:'Set Ksp = ('+x+'s)^'+x+' × ('+y+'s)^'+y+' and solve for s.',steps:['Ksp = '+Math.pow(x,x)*Math.pow(y,y)+' s^'+(x+y),'s = ('+sciStr(ksp)+' ÷ '+(Math.pow(x,x)*Math.pow(y,y))+')^(1/'+(x+y)+')',' = '+sciStr(ansS)+' M']};
+}
+
+function genThermo2(rng,hard){
+  var roll=rng(); var ans;
+  if(roll<0.42){
+    var dH=pick(rng,[ri(rng,-400,200),rf(rng,-300,150,1)]);
+    var useJ=rng()<0.5;
+    var dS_J=ri(rng,-300,300); if(dS_J===0) dS_J=120;
+    var T=pick(rng,[298,ri(rng,250,600)]);
+    ans=sig3(dH - T*dS_J/1000);
+    var dSText= useJ ? dS_J+' J/mol·K' : sig3(dS_J/1000)+' kJ/mol·K';
+    return {label:'Gibbs Energy',prompt:'ΔH = <strong>'+dH+' kJ/mol</strong>, ΔS = <strong>'+dSText+'</strong>, T = '+T+' K. What is ΔG in kJ/mol? Use ΔG = ΔH - TΔS.',answer:ans,tol:relTol(ans,0.02,0.5),unit:'kJ/mol',hint:'Watch units: convert ΔS to kJ/mol·K if it is given in J.',steps:['ΔS = '+sig3(dS_J/1000)+' kJ/mol·K','ΔG = '+dH+' - '+T+'×('+sig3(dS_J/1000)+')',' = '+ans+' kJ/mol. '+(ans<0?'Negative means spontaneous.':'Positive means nonspontaneous.') ]};
+  } else if(roll<0.58){
+    var sign=rng()<0.5?-1:1;
+    var dH2=sign*ri(rng,20,300); var dS2=sign*ri(rng,50,350);
+    ans=sig3(dH2*1000/dS2);
+    return {label:'Gibbs Energy',prompt:'A reaction has ΔH = <strong>'+dH2+' kJ/mol</strong> and ΔS = <strong>'+dS2+' J/mol·K</strong>. At what temperature in K does ΔG = 0? Use T = ΔH/ΔS with matching units.',answer:ans,tol:relTol(ans,0.02,1),unit:'K',hint:'Set ΔG = 0, so T = ΔH/ΔS. Convert ΔH to J first.',steps:['T = '+dH2*1000+' ÷ '+dS2,' = '+ans+' K']};
+  } else if(roll<0.82){
+    var T2=pick(rng,[298,ri(rng,280,400)]);
+    if(rng()<0.55){
+      var K=logUniform(rng,-8,10);
+      ans=sig3(-8.314*T2*Math.log(K)/1000);
+      return {label:'Gibbs Energy',prompt:'What is ΔG° in kJ/mol at T = '+T2+' K if K = <strong>'+sciStr(K)+'</strong>? Use ΔG° = -RT ln K with R = 8.314 J/mol·K.',answer:ans,tol:relTol(ans,0.03,0.3),unit:'kJ/mol',hint:'Natural log of K, times -RT, then convert J to kJ.',steps:['ΔG° = -8.314×'+T2+'×ln('+sciStr(K)+') J/mol',' = '+ans+' kJ/mol']};
+    }
+    var dG=pick(rng,[ri(rng,-120,80),rf(rng,-100,60,1)]);
+    ans=sig3(Math.exp(-dG*1000/(8.314*T2)));
+    return {label:'Gibbs Energy',prompt:'ΔG° = <strong>'+dG+' kJ/mol</strong> at T = '+T2+' K. What is K? Use K = e^(-ΔG°/RT) with R = 8.314 J/mol·K. Type your answer in e notation if it is very large or small.',answer:ans,tol:Math.abs(ans)*0.06,hint:'Convert ΔG° to J, divide by -RT, then raise e to that power.',steps:['-ΔG°/RT = '+sig3(-dG*1000/(8.314*T2)),'K = e^('+sig3(-dG*1000/(8.314*T2))+') = '+sciStr(ans)]};
+  } else {
+    var dH3=ri(rng,-200,200), dG3=ri(rng,-200,200), T3=pick(rng,[298,ri(rng,280,500)]);
+    ans=sig3((dH3-dG3)*1000/T3);
+    return {label:'Gibbs Energy',prompt:'ΔH = <strong>'+dH3+' kJ/mol</strong>, ΔG = <strong>'+dG3+' kJ/mol</strong>, and T = '+T3+' K. What is ΔS in J/mol·K? Use ΔS = (ΔH - ΔG)/T.',answer:ans,tol:relTol(ans,0.03,2),unit:'J/mol·K',hint:'Rearrange ΔG = ΔH - TΔS. Convert kJ to J at the end.',steps:['ΔS = ('+dH3+' - ('+dG3+')) ÷ '+T3+' kJ/mol·K',' = '+ans+' J/mol·K']};
+  }
+}
+
+var HALF_REACTIONS=[['Li',-3.04],['K',-2.93],['Ca',-2.87],['Na',-2.71],['Mg',-2.37],['Al',-1.66],['Zn',-0.76],['Fe',-0.44],['Ni',-0.25],['Pb',-0.13],['Cu',0.34],['Ag',0.80],['Au',1.50]];
+function genElectro(rng,hard){
+  var roll=rng(); var ans;
+  if(roll<0.3){
+    var cath=rf(rng,-0.5,1.6,2), an=rf(rng,-2.5,0.5,2);
+    if(an>=cath) an=sig3(cath-rf(rng,0.3,2,2));
+    ans=sig3(cath-an);
+    return {label:'Electrochemistry',prompt:'A cell has cathode reduction potential <strong>'+(cath>=0?'+':'')+cath+' V</strong> and anode reduction potential <strong>'+(an>=0?'+':'')+an+' V</strong>. What is E°cell in V? Use E°cell = E°cathode - E°anode.',answer:ans,tol:0.04,unit:'V',hint:'Subtract anode from cathode, keep the signs.',steps:['E°cell = '+cath+' - ('+an+')',' = '+ans+' V. Positive means galvanic (spontaneous).']};
+  } else if(roll<0.58){
+    var a=pick(rng,HALF_REACTIONS), b=pick(rng,HALF_REACTIONS);
+    if(a[0]===b[0]) b=HALF_REACTIONS[(HALF_REACTIONS.indexOf(b)+3)%HALF_REACTIONS.length];
+    var cathode= a[1]>b[1]?a:b;
+    if(rng()<0.5){
+      return {label:'Electrochemistry',prompt:'Standard reduction potentials: '+a[0]+' has E° = <strong>'+(a[1]>=0?'+':'')+a[1]+' V</strong> and '+b[0]+' has E° = <strong>'+(b[1]>=0?'+':'')+b[1]+' V</strong>. In a galvanic cell made from these two, which metal is the cathode? Type the element symbol.',answer:cathode[0],type:'text',hint:'The cathode is where reduction happens: the half reaction with the higher (more positive) reduction potential.',steps:['Higher E° wins reduction: '+cathode[0]+' at '+cathode[1]+' V.','Cathode: '+cathode[0]+'.']};
+    }
+    ans=sig3(Math.abs(a[1]-b[1]));
+    return {label:'Electrochemistry',prompt:'Standard reduction potentials: '+a[0]+' has E° = <strong>'+(a[1]>=0?'+':'')+a[1]+' V</strong> and '+b[0]+' has E° = <strong>'+(b[1]>=0?'+':'')+b[1]+' V</strong>. What is E°cell in V for a galvanic cell made from these two?',answer:ans,tol:0.04,unit:'V',hint:'E°cell = E°cathode - E°anode, and the cathode is the higher potential.',steps:['E°cell = '+cathode[1]+' - ('+(cathode===a?b[1]:a[1])+')',' = '+ans+' V']};
+  } else if(roll<0.84){
+    var n=ri(rng,1,6), E=rf(rng,0.1,2.8,2);
+    ans=sig3(-n*96485*E/1000);
+    return {label:'Electrochemistry',prompt:'A cell transfers n = <strong>'+n+' mol of electrons</strong> with E°cell = <strong>'+E+' V</strong>. What is ΔG° in kJ/mol? Use ΔG° = -nFE with F = 96,485 C/mol.',answer:ans,tol:relTol(ans,0.02,1),unit:'kJ/mol',hint:'Multiply n, F, and E, flip the sign, convert J to kJ.',steps:['ΔG° = -'+n+'×96485×'+E+' J/mol',' = '+ans+' kJ/mol']};
+  } else {
+    var n2=ri(rng,1,6), E2=rf(rng,0.2,2.5,2);
+    var dG=sig3(-n2*96485*E2/1000);
+    return {label:'Electrochemistry',prompt:'ΔG° = <strong>'+dG+' kJ/mol</strong> for a cell transferring n = <strong>'+n2+' mol of electrons</strong>. What is E°cell in V? Use E° = -ΔG°/(nF) with F = 96,485 C/mol.',answer:E2,tol:0.04,unit:'V',hint:'Convert ΔG° to J, then divide by -nF.',steps:['E° = -('+dG+'×1000) ÷ ('+n2+'×96485)',' = '+E2+' V']};
+  }
+}
+
+// Topic-level idea and info text, shown only behind the i button.
+var TOPIC_IDEA={
+ sigfigs:'Sig figs are the digits you actually measured plus one estimated digit. They tell the next person how precise the measurement was, so we count them carefully before any calculation.',
+ atoms:'Every element is defined by its proton count. Change the protons and you change the element. Neutrons can vary (isotopes) and electrons can come and go (ions), but protons are identity.',
+ mole:'A mole is just a count, like a dozen means 12. One mole is 6.022 × 10^23 things. Molar mass is how much one mole of a substance weighs in grams, and it is the bridge between grams, moles, and particles.',
+ naming:'Naming is a code. Ionic compounds (metal plus nonmetal) use the metal name plus the nonmetal with ide. Covalent compounds (two nonmetals) use prefixes like mono, di, tri to show counts.',
+ reactions:'Balancing is bookkeeping. Atoms are not created or destroyed in a reaction, so each element must have the same count on both sides. Coefficients change amounts, subscripts change the substance itself, so we only change coefficients.',
+ stoich:'Stoichiometry is just ratios from the balanced equation. The coefficients tell you how moles relate, like a recipe tells you how ingredients relate. Convert what you have, use the ratio, get what you want.',
+ solutions:'Molarity is concentration: how crowded the solute is. Moles per liter. More moles or less water means a stronger solution. Dilution adds water while the moles of solute stay the same.',
+ gas:'Gases respond to squeezing and heating in predictable ways. Temperature in gas laws is always Kelvin, and PV = nRT ties pressure, volume, moles, and temperature together.',
+ thermo1:'Specific heat is how stubborn a substance is about changing temperature. Water is very stubborn, which is why it takes a lot of heat and why oceans moderate climate.',
+ bonding:'Only the outer electrons take part in bonding. Those are the valence electrons, and the periodic table is organized so you can read them from the column.'
+};
+var TOPIC_INFO={
+ sigfigs:'Rule of thumb: Atlantic Pacific. If a decimal is Absent, start from the Atlantic (right) and skip zeros. If Present, start from the Pacific (left) and skip zeros.',
+ atoms:'Isotopes are the same element with different neutrons. Carbon 12 and Carbon 14 are both carbon because both have 6 protons.',
+ mole:'Watch parentheses in formulas: Ca(OH)2 has 2 O and 2 H, not 1 of each. That is the most common molar mass mistake.',
+ naming:'Transition metals can need a Roman numeral for charge, like iron(III). Zinc, silver, and aluminum are exceptions with one common charge.',
+ reactions:'Never change a subscript to balance. Changing H2O to H2O2 makes a different chemical.',
+ stoich:'If a problem gives grams instead of moles, go grams to moles first, ratio second, moles to grams last. That 3 step pattern solves most stoich problems.',
+ solutions:'Milliliters must become liters before you divide. 250 mL is 0.250 L. That unit slip is very common.',
+ gas:'Temperature in gas laws is always Kelvin. Celsius will give a wrong answer every time.',
+ thermo1:'Sign matters: heat gained by the system is positive, heat lost is negative.',
+ bonding:'Lewis structures are just bookkeeping for valence electrons: dots around the symbol, then shared pairs for bonds.'
+};
+function gen(topic,rng,hard){
+  var p;
+  switch(topic){
+    case 'sigfigs': p=genSigfigs(rng,hard); break;
+    case 'atoms': p=genAtoms(rng,hard); break;
+    case 'mole': p=genMole(rng,hard); break;
+    case 'naming': p=genNaming(rng,hard); break;
+    case 'reactions': p=genReactions(rng,hard); break;
+    case 'stoich': p=genStoich(rng,hard); break;
+    case 'solutions': p=genSolutions(rng,hard); break;
+    case 'gas': p=genGas(rng,hard); break;
+    case 'thermo1': p=genThermo1(rng,hard); break;
+    case 'bonding': p=genBonding(rng,hard); break;
+    case 'kinetics': p=genKinetics(rng,hard); break;
+    case 'equil': p=genEquil(rng,hard); break;
+    case 'acidbase': p=genAcidBase(rng,hard); break;
+    case 'buffers': p=genBuffers(rng,hard); break;
+    case 'ksp': p=genKsp(rng,hard); break;
+    case 'thermo2': p=genThermo2(rng,hard); break;
+    case 'electro': p=genElectro(rng,hard); break;
+    default: p=genMole(rng,hard); topic='mole';
+  }
+  p.topic=topic;
+  if(!p.idea) p.idea=TOPIC_IDEA[topic]||'';
+  if(!p.info) p.info=TOPIC_INFO[topic]||'';
+  return p;
+}
+
+// ---------- Independent problem checker ----------
+// This is a separate system from the generators above. It never looks at how
+// a problem was made: it reads the rendered problem text, extracts the given
+// values from that text, recomputes the answer with its own tables and its
+// own formula parser / equation balancer, and compares against the answer
+// key. genVerified() only shows problems this checker confirms, so a wrong
+// key (bad table entry, wrong coefficient, arithmetic slip) is caught and
+// the problem is regenerated instead of reaching the page. A problem whose
+// text the checker cannot parse is also rejected, never waved through.
+var V_Z={hydrogen:1,helium:2,lithium:3,beryllium:4,boron:5,carbon:6,nitrogen:7,oxygen:8,fluorine:9,neon:10,sodium:11,magnesium:12,aluminum:13,silicon:14,phosphorus:15,sulfur:16,chlorine:17,argon:18,potassium:19,calcium:20,titanium:22,chromium:24,manganese:25,iron:26,cobalt:27,nickel:28,copper:29,zinc:30,bromine:35,rubidium:37,strontium:38,silver:47,tin:50,iodine:53,cesium:55,barium:56,platinum:78,gold:79,mercury:80,lead:82,scandium:21,vanadium:23,gallium:31,germanium:32,arsenic:33,selenium:34,krypton:36,yttrium:39,zirconium:40,molybdenum:42,cadmium:48,indium:49,antimony:51,tellurium:52,xenon:54,bismuth:83,uranium:92};
+var V_MASS={H:1.008,Li:6.94,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,K:39.098,Ca:40.078,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Br:79.904,Ag:107.868,I:126.904,Ba:137.327,Pb:207.2,Sn:118.71,Sr:87.62,Ti:47.867,Hg:200.59};
+var V_VALENCE={H:1,He:2,Li:1,Be:2,B:3,C:4,N:5,O:6,F:7,Ne:8,Na:1,Mg:2,Al:3,Si:4,P:5,S:6,Cl:7,Ar:8,K:1,Ca:2,Br:7,I:7,Ba:2,Sr:2,Rb:1,Cs:1,Ga:3,Ge:4,As:5,Se:6,Kr:8,In:3,Sb:5,Te:6,Xe:8,Bi:5};
+var V_EL_SYMBOL={hydrogen:'H',helium:'He',lithium:'Li',beryllium:'Be',boron:'B',carbon:'C',nitrogen:'N',oxygen:'O',fluorine:'F',neon:'Ne',sodium:'Na',magnesium:'Mg',aluminum:'Al',silicon:'Si',phosphorus:'P',sulfur:'S',chlorine:'Cl',argon:'Ar',potassium:'K',calcium:'Ca',scandium:'Sc',titanium:'Ti',vanadium:'V',chromium:'Cr',manganese:'Mn',iron:'Fe',cobalt:'Co',nickel:'Ni',copper:'Cu',zinc:'Zn',gallium:'Ga',germanium:'Ge',arsenic:'As',selenium:'Se',bromine:'Br',krypton:'Kr',rubidium:'Rb',strontium:'Sr',yttrium:'Y',zirconium:'Zr',molybdenum:'Mo',silver:'Ag',cadmium:'Cd',indium:'In',tin:'Sn',antimony:'Sb',tellurium:'Te',iodine:'I',xenon:'Xe',cesium:'Cs',barium:'Ba',platinum:'Pt',gold:'Au',mercury:'Hg',lead:'Pb',bismuth:'Bi',uranium:'U'};
+var V_HEAT={water:4.184,aluminum:0.897,iron:0.449,copper:0.385,ethanol:2.44,ice:2.09,'olive oil':2.0,silver:0.235,gold:0.129,lead:0.128,glass:0.84,sand:0.83};
+var V_SHAPES={CH4:'tetrahedral',NH3:'trigonal pyramidal',H2O:'bent',CO2:'linear',BF3:'trigonal planar',PCl5:'trigonal bipyramidal',SF6:'octahedral',SO2:'bent',BeCl2:'linear',CCl4:'tetrahedral',PF5:'trigonal bipyramidal',XeF4:'square planar',ClF3:'t-shaped',SiCl4:'tetrahedral',BCl3:'trigonal planar',H2S:'bent',CS2:'linear',SO3:'trigonal planar','NH4+':'tetrahedral',PCl3:'trigonal pyramidal',SF4:'seesaw',BrF5:'square pyramidal',XeF2:'linear',O3:'bent'};
+var V_SYMBOL_Z={};
+for(var vName in V_EL_SYMBOL){ if(V_Z[vName]) V_SYMBOL_Z[V_EL_SYMBOL[vName]]=V_Z[vName]; }
+var V_LONE_PAIRS={NH3:1,H2O:2,SO2:1,ClF3:2,XeF4:2,SF4:1,BrF5:1,XeF2:3,O3:1,PCl3:1,H2S:2,CH4:0,CO2:0,BF3:0,SF6:0,PCl5:0,CCl4:0,SO3:0,BeCl2:0,CS2:0,BCl3:0,SiCl4:0,'NH4+':0,PF5:0};
+function vText(p){
+  return String(p.prompt||'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')
+    .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+}
+var VNUM='(-?[0-9]*\\.?[0-9]+(?:e[+-]?[0-9]+)?)';
+function vGrab(text,re){ var m=text.match(re); return m?m:null; }
+function vClose(expected,p,rel,abs){
+  if(expected===null||expected===undefined||!isFinite(expected)) return false;
+  var tol=Math.max(abs!==undefined?abs:0.0005, (rel!==undefined?rel:0.012)*Math.abs(expected));
+  return Math.abs(Number(p.answer)-expected)<=tol;
+}
+function vTextEq(expected,p){
+  return String(p.answer).trim().toLowerCase().replace(/\s+/g,' ')===String(expected).trim().toLowerCase();
+}
+// Verifier formula parser: recursive descent, written separately from the
+// generator's stack parser so a parsing bug cannot agree with itself.
+function vFormulaCounts(formula){
+  var pos=0;
+  function parseGroup(endChar){
+    var counts={};
+    while(pos<formula.length && formula[pos]!==endChar){
+      if(formula[pos]==='('){
+        pos++;
+        var inner=parseGroup(')');
+        if(formula[pos]!==')') throw new Error('paren');
+        pos++;
+        var mult=parseCount();
+        for(var el in inner) counts[el]=(counts[el]||0)+inner[el]*mult;
+      } else if(/[A-Z]/.test(formula[pos])){
+        var sym=formula[pos++];
+        if(pos<formula.length && /[a-z]/.test(formula[pos])) sym+=formula[pos++];
+        counts[sym]=(counts[sym]||0)+parseCount();
+      } else throw new Error('bad formula '+formula);
+    }
+    return counts;
+  }
+  function parseCount(){
+    var s='';
+    while(pos<formula.length && /[0-9]/.test(formula[pos])) s+=formula[pos++];
+    return s?parseInt(s,10):1;
+  }
+  var result=parseGroup('');
+  if(pos<formula.length) throw new Error('trailing');
+  return result;
+}
+function vMolarMass(formula){
+  var counts=vFormulaCounts(formula); var total=0;
+  for(var el in counts){
+    if(V_MASS[el]===undefined) return null;
+    total+=V_MASS[el]*counts[el];
+  }
+  return total;
+}
+function vCountSigFigs(s){
+  s=String(s).trim().toLowerCase();
+  var mantissa=s.split('e')[0].replace(/^[+-]/,'');
+  var hasDot=mantissa.indexOf('.')>=0;
+  var digits=mantissa.replace('.','');
+  digits=digits.replace(/^0+/,'');
+  if(!hasDot) digits=digits.replace(/0+$/,'');
+  return digits.length;
+}
+// Parse "2 H2 + O2 → 2 H2O" into species with their written coefficients.
+function vParseEquation(text){
+  var sides=text.split('→');
+  if(sides.length!==2) return null;
+  function parseSide(side){
+    return side.split('+').map(function(part){
+      part=part.trim();
+      var m=part.match(/^(\d+)\s*(.+)$/);
+      if(m) return {coeff:parseInt(m[1],10),formula:m[2].trim()};
+      return {coeff:1,formula:part};
+    });
+  }
+  var reactants=parseSide(sides[0]), products=parseSide(sides[1]);
+  if(reactants.some(function(s){return !s.formula;})||products.some(function(s){return !s.formula;})) return null;
+  return {reactants:reactants,products:products,all:reactants.concat(products)};
+}
+// Balance from scratch: nullspace of the element/species matrix via RREF,
+// scaled to smallest positive whole numbers. Returns coefficients or null.
+function vBalance(reactants,products){
+  var species=reactants.concat(products);
+  var elements={};
+  var countsList=species.map(function(sp){
+    var c=vFormulaCounts(sp.formula);
+    for(var el in c) elements[el]=true;
+    return c;
+  });
+  var elList=Object.keys(elements);
+  var n=species.length;
+  var matrix=elList.map(function(el){
+    return species.map(function(sp,i){
+      var v=countsList[i][el]||0;
+      return i<reactants.length? v : -v;
+    });
+  });
+  // RREF
+  var rows=matrix.length, pivots=[], r=0;
+  for(var col=0;col<n && r<rows;col++){
+    var pivotRow=-1;
+    for(var i=r;i<rows;i++){ if(Math.abs(matrix[i][col])>1e-9){ pivotRow=i; break; } }
+    if(pivotRow<0) continue;
+    var tmp=matrix[r]; matrix[r]=matrix[pivotRow]; matrix[pivotRow]=tmp;
+    var pv=matrix[r][col];
+    for(var j=0;j<n;j++) matrix[r][j]/=pv;
+    for(var i2=0;i2<rows;i2++){
+      if(i2!==r && Math.abs(matrix[i2][col])>1e-9){
+        var factor=matrix[i2][col];
+        for(var j2=0;j2<n;j2++) matrix[i2][j2]-=factor*matrix[r][j2];
+      }
+    }
+    pivots.push(col); r++;
+  }
+  var freeCols=[];
+  for(var c2=0;c2<n;c2++) if(pivots.indexOf(c2)<0) freeCols.push(c2);
+  if(freeCols.length!==1) return null;
+  var sol=new Array(n).fill(0);
+  sol[freeCols[0]]=1;
+  for(var pi=0;pi<pivots.length;pi++){
+    sol[pivots[pi]]=-matrix[pi][freeCols[0]];
+  }
+  if(sol.some(function(v){return v<=-1e-9;})) {
+    sol=sol.map(function(v){return -v;});
+    if(sol.some(function(v){return v<=-1e-9;})) return null;
+  }
+  for(var denom=1;denom<=48;denom++){
+    var scaled=sol.map(function(v){return v*denom;});
+    if(scaled.every(function(v){return Math.abs(v-Math.round(v))<1e-6 && Math.round(v)>0;})){
+      var ints=scaled.map(function(v){return Math.round(v);});
+      var g=ints.reduce(function(a,b){ return (function gg(x,y){return y?gg(y,x%y):x;})(a,b); });
+      return ints.map(function(v){return v/g;});
+    }
+  }
+  return null;
+}
+function vCoeffsBalance(eq){
+  // Check the written coefficients actually balance and are smallest whole numbers.
+  var totals={};
+  eq.all.forEach(function(sp,i){
+    var counts=vFormulaCounts(sp.formula);
+    var sign=i<eq.reactants.length?1:-1;
+    for(var el in counts) totals[el]=(totals[el]||0)+sign*sp.coeff*counts[el];
+  });
+  for(var el in totals) if(totals[el]!==0) return false;
+  var g=eq.all.map(function(s){return s.coeff;}).reduce(function(a,b){ return (function gg(x,y){return y?gg(y,x%y):x;})(a,b); });
+  return g===1;
+}
+// Naming, verifier side: rebuild the name from a formula, and the formula
+// from a name, using verifier-only tables.
+var V_CATION_FIXED={Li:'lithium',Na:'sodium',K:'potassium',Ag:'silver',NH4:'ammonium',Mg:'magnesium',Ca:'calcium',Ba:'barium',Sr:'strontium',Zn:'zinc',Al:'aluminum'};
+var V_CATION_VARIABLE={Cu:{1:'copper(I)',2:'copper(II)'},Fe:{2:'iron(II)',3:'iron(III)'},Pb:{2:'lead(II)'},Sn:{2:'tin(II)'},Co:{2:'cobalt(II)'},Ni:{2:'nickel(II)'},Mn:{2:'manganese(II)'},Cr:{3:'chromium(III)'}};
+var V_ANION={F:['fluoride',1],Cl:['chloride',1],Br:['bromide',1],I:['iodide',1],O:['oxide',2],S:['sulfide',2],OH:['hydroxide',1],NO3:['nitrate',1],NO2:['nitrite',1],CN:['cyanide',1],SO4:['sulfate',2],SO3:['sulfite',2],CO3:['carbonate',2],CrO4:['chromate',2],PO4:['phosphate',3],HCO3:['bicarbonate',1],HSO4:['bisulfate',1],MnO4:['permanganate',1],ClO3:['chlorate',1],ClO4:['perchlorate',1],ClO2:['chlorite',1],ClO:['hypochlorite',1],BrO3:['bromate',1],IO3:['iodate',1],SCN:['thiocyanate',1],C2H3O2:['acetate',1],C2O4:['oxalate',2],Cr2O7:['dichromate',2],SeO4:['selenate',2]};
+var V_PREFIX={1:'mono',2:'di',3:'tri',4:'tetra',5:'penta',6:'hexa',7:'hepta',8:'octa',9:'nona',10:'deca'};
+var V_IDE={O:'oxide',Cl:'chloride',F:'fluoride',Br:'bromide',S:'sulfide',I:'iodide'};
+function vNameFromFormula(formula){
+  var cationSymbols=Object.keys(V_CATION_FIXED).concat(Object.keys(V_CATION_VARIABLE))
+    .sort(function(a,b){return b.length-a.length;});
+  for(var ci=0;ci<cationSymbols.length;ci++){
+    var sym=cationSymbols[ci];
+    var rest=null, nc=1;
+    if(formula.indexOf('('+sym+')')===0){
+      var m0=formula.slice(sym.length+2).match(/^(\d+)(.*)$/);
+      if(!m0) continue;
+      nc=parseInt(m0[1],10); rest=m0[2];
+    } else if(formula.indexOf(sym)===0){
+      var after=formula.slice(sym.length);
+      var m1=after.match(/^(\d+)(.*)$/);
+      if(m1){ nc=parseInt(m1[1],10); rest=m1[2]; } else rest=after;
+    } else continue;
+    if(!rest) continue;
+    var anionSym=null, na=1;
+    if(rest[0]==='('){
+      var m2=rest.match(/^\(([A-Za-z0-9]+)\)(\d*)$/);
+      if(!m2 || !V_ANION[m2[1]]) continue;
+      anionSym=m2[1]; na=m2[2]?parseInt(m2[2],10):1;
+    } else {
+      var anionSymbols=Object.keys(V_ANION).sort(function(a,b){return b.length-a.length;});
+      for(var ai=0;ai<anionSymbols.length;ai++){
+        var as=anionSymbols[ai];
+        if(rest.indexOf(as)===0){
+          var tail=rest.slice(as.length);
+          if(tail==='' || /^\d+$/.test(tail)){ anionSym=as; na=tail?parseInt(tail,10):1; break; }
+        }
+      }
+      if(!anionSym) continue;
+    }
+    var totalAnionCharge=na*V_ANION[anionSym][1];
+    if(totalAnionCharge%nc!==0) return null;
+    var catCharge=totalAnionCharge/nc;
+    var catName=V_CATION_FIXED[sym] || (V_CATION_VARIABLE[sym] && V_CATION_VARIABLE[sym][catCharge]);
+    if(!catName) return null;
+    // Fixed-charge cations must actually carry their known charge.
+    if(V_CATION_FIXED[sym]){
+      var known={Li:1,Na:1,K:1,Ag:1,NH4:1,Mg:2,Ca:2,Ba:2,Sr:2,Zn:2,Al:3}[sym];
+      if(catCharge!==known) return null;
+    }
+    return catName+' '+V_ANION[anionSym][0];
+  }
+  // Covalent: two nonmetals with prefixes.
+  var m=formula.match(/^([A-Z][a-z]?)(\d*)([A-Z][a-z]?)(\d*)$/);
+  if(!m) return null;
+  var elName={};
+  for(var name in V_EL_SYMBOL) elName[V_EL_SYMBOL[name]]=name;
+  if(!elName[m[1]] || !V_IDE[m[3]]) return null;
+  var c1=m[2]?parseInt(m[2],10):1, c2=m[4]?parseInt(m[4],10):1;
+  if(!V_PREFIX[c1] || !V_PREFIX[c2]) return null;
+  var first=(c1===1?'':V_PREFIX[c1])+elName[m[1]];
+  var second;
+  if(m[1]==='H' && c2===1) second=V_IDE[m[3]];
+  else {
+    var prefix=V_PREFIX[c2], ide=V_IDE[m[3]];
+    if(ide==='oxide' && /[ao]$/.test(prefix)) prefix=prefix.slice(0,-1);
+    second=prefix+ide;
+  }
+  return first+' '+second;
+}
+function vFormulaFromName(name){
+  name=name.trim().toLowerCase();
+  var words=name.split(' ');
+  if(words.length!==2) return null;
+  // Ionic?
+  var cationByName={};
+  for(var sym in V_CATION_FIXED) cationByName[V_CATION_FIXED[sym]]=[sym,{Li:1,Na:1,K:1,Ag:1,NH4:1,Mg:2,Ca:2,Ba:2,Sr:2,Zn:2,Al:3}[sym]];
+  for(var vsym in V_CATION_VARIABLE) for(var ch in V_CATION_VARIABLE[vsym]) cationByName[V_CATION_VARIABLE[vsym][ch].toLowerCase()]=[vsym,parseInt(ch,10)];
+  var anionByName={};
+  for(var asym in V_ANION) anionByName[V_ANION[asym][0]]=[asym,V_ANION[asym][1]];
+  if(cationByName[words[0]] && anionByName[words[1]]){
+    var cat=cationByName[words[0]], an=anionByName[words[1]];
+    var l=cat[1]*an[1]/(function gg(x,y){return y?gg(y,x%y):x;})(cat[1],an[1]);
+    var nc=l/cat[1], na=l/an[1];
+    var catPart=cat[0], anPart=an[0];
+    if(nc>1) catPart=(cat[0]==='NH4'?'('+cat[0]+')':cat[0])+nc;
+    var polyatomic=['OH','NO3','NO2','CN','SO4','SO3','CO3','CrO4','PO4','HCO3','HSO4','MnO4','ClO3','ClO4','ClO2','ClO','BrO3','IO3','SCN','C2H3O2','C2O4','Cr2O7','SeO4'].indexOf(an[0])>=0;
+    if(na>1) anPart=(polyatomic?'('+an[0]+')':an[0])+na;
+    return catPart+anPart;
+  }
+  // Covalent: strip prefixes from each word.
+  function parseWord(word,isSecond){
+    if(isSecond){
+      var elidedFirst=[['mon',1],['pent',5],['tetr',4],['hept',7],['dec',10]];
+      for(var e=0;e<elidedFirst.length;e++){
+        if(word===elidedFirst[e][0]+'oxide') return [elidedFirst[e][1],'oxide'];
+      }
+    }
+    var prefixes=[['tetra',4],['penta',5],['hexa',6],['hepta',7],['deca',10],['mono',1],['tri',3],['di',2]];
+    for(var i=0;i<prefixes.length;i++){
+      if(word.indexOf(prefixes[i][0])===0 && word.length>prefixes[i][0].length){
+        return [prefixes[i][1],word.slice(prefixes[i][0].length)];
+      }
+    }
+    if(isSecond){
+      var elided=[['mon',1],['pent',5],['tetr',4],['hept',7],['dec',10]];
+      for(var j=0;j<elided.length;j++){
+        if(word===elided[j][0]+'oxide') return [elided[j][1],'oxide'];
+      }
+    }
+    return [1,word];
+  }
+  var first=parseWord(words[0],false), second=parseWord(words[1],true);
+  var sym1=V_EL_SYMBOL[first[1]];
+  var sym2=null;
+  for(var s in V_IDE) if(V_IDE[s]===second[1]) sym2=s;
+  if(!sym1 || !sym2) return null;
+  return sym1+(first[0]>1?first[0]:'')+sym2+(second[0]>1?second[0]:'');
+}
+function vSaltXY(formula){
+  var m=formula.match(/^([A-Z][a-z]?)(\d*)(.*)$/);
+  if(!m) return null;
+  var x=m[2]?parseInt(m[2],10):1;
+  var rest=m[3];
+  if(!rest) return null;
+  if(rest[0]==='('){
+    var m2=rest.match(/^\([A-Za-z0-9]+\)(\d*)$/);
+    if(!m2) return null;
+    return [x,m2[1]?parseInt(m2[1],10):1];
+  }
+  var poly=['CrO4','SO4','CO3','PO4','NO3','OH','CN'];
+  for(var i=0;i<poly.length;i++){
+    if(rest===poly[i]) return [x,1];
+    if(rest.indexOf(poly[i])===0 && /^\d+$/.test(rest.slice(poly[i].length))) return [x,parseInt(rest.slice(poly[i].length),10)];
+  }
+  var m3=rest.match(/^[A-Z][a-z]?(\d*)$/);
+  if(m3) return [x,m3[1]?parseInt(m3[1],10):1];
+  return null;
+}
+
+function verifyProblem(p){
+  try{ return verifyProblemInner(p); }catch(e){ return false; }
+}
+function verifyProblemInner(p){
+  if(!p || p.answer===undefined || p.answer===null) return false;
+  if(typeof p.answer==='number' && !isFinite(p.answer)) return false;
+  var t=vText(p);
+  if(/\bNaN\b|\bundefined\b|\bInfinity\b/.test(t)) return false;
+  var m;
+  switch(p.label){
+    case 'Sig Figs':
+      m=vGrab(t,/significant figures are in ([0-9.eE+-]+)\?/);
+      return !!m && Number(p.answer)===vCountSigFigs(m[1]);
+    case 'Sig Figs: Rounding':
+      m=vGrab(t,new RegExp('Round ([0-9.]+) to (\\d+) significant'));
+      return !!m && vClose(parseFloat(parseFloat(m[1]).toPrecision(parseInt(m[2],10))),p,0.001,1e-9);
+    case 'Sig Figs: Calculating':
+      m=vGrab(t,/Calculate ([0-9.]+) × ([0-9.]+)/);
+      if(!m) return false;
+      var keep=Math.min(vCountSigFigs(m[1]),vCountSigFigs(m[2]));
+      return vClose(parseFloat((parseFloat(m[1])*parseFloat(m[2])).toPrecision(keep)),p,0.001,1e-9);
+    case 'Atoms': {
+      var Z,mass,ask;
+      if((m=vGrab(t,/neutral atom of (\w+) has atomic number (\d+) and mass number (\d+)\. How many (\w+)/))){
+        if(V_Z[m[1].toLowerCase()]!==parseInt(m[2],10)) return false;
+        Z=parseInt(m[2],10); mass=parseInt(m[3],10); ask=m[4];
+        return Number(p.answer)===(ask==='protons'?Z:ask==='neutrons'?mass-Z:Z);
+      }
+      if((m=vGrab(t,/How many (\w+) are in a neutral atom of ([a-z]+)-(\d+)/))){
+        Z=V_Z[m[2]]; if(!Z) return false;
+        mass=parseInt(m[3],10); ask=m[1];
+        return Number(p.answer)===(ask==='protons'?Z:ask==='neutrons'?mass-Z:Z);
+      }
+      if((m=vGrab(t,/ion of (\w+) has atomic number (\d+), mass number (\d+), and a charge of ([+-]?\d+)\. How many (\w+)/))){
+        if(V_Z[m[1].toLowerCase()]!==parseInt(m[2],10)) return false;
+        Z=parseInt(m[2],10); mass=parseInt(m[3],10);
+        var charge=parseInt(m[4],10); ask=m[5];
+        return Number(p.answer)===(ask==='electrons'?Z-charge:ask==='protons'?Z:mass-Z);
+      }
+      if((m=vGrab(t,/How many (\w+) are in a neutral atom written as (\d+)([A-Z][a-z]?)\?/))){
+        Z=V_SYMBOL_Z[m[3]]; if(!Z) return false;
+        mass=parseInt(m[2],10); ask=m[1];
+        return Number(p.answer)===(ask==='protons'?Z:ask==='neutrons'?mass-Z:Z);
+      }
+      if((m=vGrab(t,/atom has (\d+) protons and (\d+) neutrons\. What is its mass number/)))
+        return Number(p.answer)===parseInt(m[1],10)+parseInt(m[2],10);
+      if((m=vGrab(t,/mass number (\d+) and (\d+) neutrons\. How many protons/)))
+        return Number(p.answer)===parseInt(m[1],10)-parseInt(m[2],10);
+      if((m=vGrab(t,/mass number (\d+) and (\d+) protons\. How many neutrons/)))
+        return Number(p.answer)===parseInt(m[1],10)-parseInt(m[2],10);
+      if((m=vGrab(t,/neutral atom has (\d+) electrons\. What is its atomic number/)))
+        return Number(p.answer)===parseInt(m[1],10);
+      return false;
+    }
+    case 'The Mole': {
+      var formula,mmStated;
+      if((m=vGrab(t,/molar mass of (\S+) in g\/mol/))){
+        var mm=vMolarMass(m[1]);
+        return mm!==null && vClose(mm,p,0.0015,0.06);
+      }
+      if((m=vGrab(t,new RegExp('particles are in '+VNUM+' mol of (\\S+)\\?'))))
+        return vClose(parseFloat(m[1])*6.022e23,p,0.012,1e18);
+      if((m=vGrab(t,new RegExp('particles are in '+VNUM+' g of (\\S+) \\(molar mass '+VNUM+' g/mol\\)')))){
+        var mm2=vMolarMass(m[2]); if(mm2===null) return false;
+        if(Math.abs(parseFloat(m[3])-mm2)>Math.max(0.1,mm2*0.005)) return false;
+        return vClose(parseFloat(m[1])/mm2*6.022e23,p,0.012,1e18);
+      }
+      if((m=vGrab(t,new RegExp('mass in grams of '+VNUM+' particles of (\\S+) \\(molar mass '+VNUM+' g/mol\\)')))){
+        var mm3=vMolarMass(m[2]); if(mm3===null) return false;
+        if(Math.abs(parseFloat(m[3])-mm3)>Math.max(0.1,mm3*0.005)) return false;
+        return vClose(parseFloat(m[1])/6.022e23*mm3,p);
+      }
+      if((m=vGrab(t,new RegExp('moles is '+VNUM+' particles of (\\S+)\\?'))))
+        return vClose(parseFloat(m[1])/6.022e23,p);
+      if((m=vGrab(t,new RegExp('grams are in '+VNUM+' mol of (\\S+) \\(molar mass '+VNUM+' g/mol\\)')))){
+        var mm4=vMolarMass(m[2]); if(mm4===null) return false;
+        if(Math.abs(parseFloat(m[3])-mm4)>Math.max(0.1,mm4*0.005)) return false;
+        return vClose(parseFloat(m[1])*mm4,p);
+      }
+      if((m=vGrab(t,new RegExp('moles are in '+VNUM+' g of (\\S+) \\(molar mass '+VNUM+' g/mol\\)')))){
+        var mm5=vMolarMass(m[2]); if(mm5===null) return false;
+        if(Math.abs(parseFloat(m[3])-mm5)>Math.max(0.1,mm5*0.005)) return false;
+        return vClose(parseFloat(m[1])/mm5,p);
+      }
+      return false;
+    }
+    case 'Naming': {
+      if((m=vGrab(t,/name of (\S+)\? Type the full name/))){
+        var expectedName=vNameFromFormula(m[1]);
+        return expectedName!==null && vTextEq(expectedName,p);
+      }
+      if((m=vGrab(t,/chemical formula for (.+?)\? Type it like/))){
+        var expectedFormula=vFormulaFromName(m[1]);
+        return expectedFormula!==null && vTextEq(expectedFormula,p);
+      }
+      return false;
+    }
+    case 'Balancing': {
+      var eqText=null;
+      if((m=vGrab(t,/coefficient in front of (\S+)\? (.+)$/))){
+        var eq1=vParseEquation(m[2]); if(!eq1) return false;
+        var coeffs1=vBalance(eq1.reactants,eq1.products); if(!coeffs1) return false;
+        var idx=eq1.all.findIndex(function(sp){return sp.formula===m[1];});
+        return idx>=0 && Number(p.answer)===coeffs1[idx];
+      }
+      if((m=vGrab(t,/balanced equation for (.+?), how many (\w+) atoms are on the (\w+) side/))){
+        var eq2=vParseEquation(m[1]); if(!eq2) return false;
+        var coeffs2=vBalance(eq2.reactants,eq2.products); if(!coeffs2) return false;
+        var sym=V_EL_SYMBOL[m[2]]; if(!sym) return false;
+        var start=m[3]==='reactant'?0:eq2.reactants.length;
+        var end=m[3]==='reactant'?eq2.reactants.length:eq2.all.length;
+        var totalAtoms=0;
+        for(var i=start;i<end;i++) totalAtoms+=coeffs2[i]*(vFormulaCounts(eq2.all[i].formula)[sym]||0);
+        return Number(p.answer)===totalAtoms;
+      }
+      if((m=vGrab(t,/sum of all the coefficients\? (.+)$/))){
+        var eq3=vParseEquation(m[1]); if(!eq3) return false;
+        var coeffs3=vBalance(eq3.reactants,eq3.products); if(!coeffs3) return false;
+        return Number(p.answer)===coeffs3.reduce(function(a,b){return a+b;},0);
+      }
+      return false;
+    }
+    case 'Stoichiometry': {
+      m=vGrab(t,/For the reaction (.+?), you start with/);
+      if(!m) return false;
+      var eq=vParseEquation(m[1]); if(!eq || !vCoeffsBalance(eq)) return false;
+      var coeffOf={};
+      eq.all.forEach(function(sp){ coeffOf[sp.formula]=sp.coeff; });
+      var given1=vGrab(t,new RegExp('start with '+VNUM+' (mol|g) ([A-Za-z0-9()]+)'));
+      if(!given1 || coeffOf[given1[3]]===undefined) return false;
+      function toMol(amount,unit,formula){
+        if(unit==='mol') return amount;
+        var mm=vMolarMass(formula); return mm===null?null:amount/mm;
+      }
+      var givenMol=toMol(parseFloat(given1[1]),given1[2],given1[3]);
+      if(givenMol===null) return false;
+      var given2=vGrab(t,new RegExp('and '+VNUM+' mol ([A-Za-z0-9()]+)\\.'));
+      if(given2 && coeffOf[given2[2]]!==undefined){
+        // Limiting reactant family.
+        var ratio1=givenMol/coeffOf[given1[3]];
+        var ratio2=parseFloat(given2[1])/coeffOf[given2[2]];
+        var limiting=ratio1<ratio2?given1[3]:given2[2];
+        if(/Which reactant is the limiting reactant/.test(t)) return vTextEq(limiting,p);
+        var targetL=vGrab(t,/How many moles of ([A-Za-z0-9()]+) form/);
+        if(!targetL || coeffOf[targetL[1]]===undefined) return false;
+        return vClose(Math.min(ratio1,ratio2)*coeffOf[targetL[1]],p);
+      }
+      var target=vGrab(t,/How many (moles|grams) of ([A-Za-z0-9()]+)/);
+      if(!target || coeffOf[target[2]]===undefined) return false;
+      var targetMol=givenMol/coeffOf[given1[3]]*coeffOf[target[2]];
+      if(target[1]==='moles') return vClose(targetMol,p);
+      var tmm=vMolarMass(target[2]);
+      return tmm!==null && vClose(targetMol*tmm,p);
+    }
+    case 'Molarity': case 'Dilution': case 'Solutions': {
+      if((m=vGrab(t,new RegExp('contains '+VNUM+' mol of solute in '+VNUM+' L'))))
+        return vClose(parseFloat(m[1])/parseFloat(m[2]),p);
+      if((m=vGrab(t,new RegExp('moles of solute are in '+VNUM+' mL of a '+VNUM+' M'))))
+        return vClose(parseFloat(m[2])*parseFloat(m[1])/1000,p);
+      if((m=vGrab(t,new RegExp('volume in liters of a '+VNUM+' M solution contains '+VNUM+' mol'))))
+        return vClose(parseFloat(m[2])/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('grams of (\\S+) \\(molar mass '+VNUM+' g/mol\\) are needed to make '+VNUM+' L of a '+VNUM+' M')))){
+        var mmS=vMolarMass(m[1]); if(mmS===null) return false;
+        if(Math.abs(parseFloat(m[2])-mmS)>Math.max(0.1,mmS*0.005)) return false;
+        return vClose(parseFloat(m[4])*parseFloat(m[3])*mmS,p);
+      }
+      if((m=vGrab(t,new RegExp('dilute '+VNUM+' mL of '+VNUM+' M stock solution to a final volume of '+VNUM+' mL'))))
+        return vClose(parseFloat(m[2])*parseFloat(m[1])/parseFloat(m[3]),p);
+      if((m=vGrab(t,new RegExp('dilute '+VNUM+' mL of '+VNUM+' M stock to make a '+VNUM+' M solution\\. What is the final volume'))))
+        return vClose(parseFloat(m[2])*parseFloat(m[1])/parseFloat(m[3]),p);
+      if((m=vGrab(t,new RegExp('How many mL of '+VNUM+' M stock solution do you need to make '+VNUM+' mL of a '+VNUM+' M'))))
+        return vClose(parseFloat(m[3])*parseFloat(m[2])/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('dissolving '+VNUM+' g of solute .*? make '+VNUM+' g of solution'))))
+        return vClose(parseFloat(m[1])/parseFloat(m[2])*100,p);
+      return false;
+    }
+    case 'Gas Laws': case 'Ideal Gas': {
+      if((m=vGrab(t,new RegExp('gas at '+VNUM+' atm occupies '+VNUM+' L\\. At constant temperature its volume changes to '+VNUM+' L'))))
+        return vClose(parseFloat(m[1])*parseFloat(m[2])/parseFloat(m[3]),p);
+      if((m=vGrab(t,new RegExp('occupies '+VNUM+' L at '+VNUM+' K\\. At constant pressure its temperature changes to '+VNUM+' K'))))
+        return vClose(parseFloat(m[1])*parseFloat(m[3])/parseFloat(m[2]),p);
+      if((m=vGrab(t,new RegExp('occupies '+VNUM+' L at '+VNUM+' °C\\..*? heated to '+VNUM+' °C'))))
+        return vClose(parseFloat(m[1])*(parseFloat(m[3])+273.15)/(parseFloat(m[2])+273.15),p);
+      if((m=vGrab(t,new RegExp('pressure '+VNUM+' atm at '+VNUM+' K\\..*? heated to '+VNUM+' K'))))
+        return vClose(parseFloat(m[1])*parseFloat(m[3])/parseFloat(m[2]),p);
+      if((m=vGrab(t,new RegExp('P1 = '+VNUM+' atm, V1 = '+VNUM+' L, and T1 = '+VNUM+' K\\. It changes to P2 = '+VNUM+' atm and T2 = '+VNUM+' K'))))
+        return vClose(parseFloat(m[1])*parseFloat(m[2])*parseFloat(m[5])/(parseFloat(m[3])*parseFloat(m[4])),p);
+      if((m=vGrab(t,new RegExp('Given n = '+VNUM+' mol, T = '+VNUM+' K, and V = '+VNUM+' L, what is P'))))
+        return vClose(parseFloat(m[1])*0.08206*parseFloat(m[2])/parseFloat(m[3]),p);
+      if((m=vGrab(t,new RegExp('Given n = '+VNUM+' mol, T = '+VNUM+' K, and P = '+VNUM+' atm, what is V'))))
+        return vClose(parseFloat(m[1])*0.08206*parseFloat(m[2])/parseFloat(m[3]),p);
+      if((m=vGrab(t,new RegExp('Given P = '+VNUM+' atm, V = '+VNUM+' L, and T = '+VNUM+' K, what is n'))))
+        return vClose(parseFloat(m[1])*parseFloat(m[2])/(0.08206*parseFloat(m[3])),p);
+      if((m=vGrab(t,new RegExp('Given P = '+VNUM+' atm, V = '+VNUM+' L, and n = '+VNUM+' mol, what is T'))))
+        return vClose(parseFloat(m[1])*parseFloat(m[2])/(parseFloat(m[3])*0.08206),p);
+      if((m=vGrab(t,new RegExp('density '+VNUM+' g/L at P = '+VNUM+' atm and T = '+VNUM+' K'))))
+        return vClose(parseFloat(m[1])*0.08206*parseFloat(m[3])/parseFloat(m[2]),p);
+      return false;
+    }
+    case 'Thermochemistry': {
+      function heatCheck(name,cStated){
+        var known=V_HEAT[String(name).toLowerCase()];
+        return known!==undefined && Math.abs(known-parseFloat(cStated))<0.001;
+      }
+      if((m=vGrab(t,new RegExp('raise '+VNUM+' g of (.+?) \\(c = '+VNUM+' J/g°C\\) by '+VNUM+' °C'))))
+        return heatCheck(m[2],m[3]) && vClose(parseFloat(m[1])*parseFloat(m[3])*parseFloat(m[4]),p);
+      if((m=vGrab(t,new RegExp(VNUM+' g sample of (.+?) \\(c = '+VNUM+' J/g°C\\) cools by '+VNUM+' °C'))))
+        return heatCheck(m[2],m[3]) && vClose(-parseFloat(m[1])*parseFloat(m[3])*parseFloat(m[4]),p);
+      if((m=vGrab(t,new RegExp('degrees Celsius will '+VNUM+' g of (.+?) \\(c = '+VNUM+' J/g°C\\) warm if it absorbs '+VNUM+' J'))))
+        return heatCheck(m[2],m[3]) && vClose(parseFloat(m[4])/(parseFloat(m[1])*parseFloat(m[3])),p);
+      if((m=vGrab(t,new RegExp('mass in grams of (.+?) \\(c = '+VNUM+' J/g°C\\) absorbs '+VNUM+' J .*? warms by '+VNUM+' °C'))))
+        return heatCheck(m[1],m[2]) && vClose(parseFloat(m[3])/(parseFloat(m[2])*parseFloat(m[4])),p);
+      if((m=vGrab(t,new RegExp(VNUM+' g sample of (.+?) absorbs '+VNUM+' J of heat and warms by '+VNUM+' °C\\. What is its specific heat')))){
+        var expectedC=parseFloat(m[3])/(parseFloat(m[1])*parseFloat(m[4]));
+        var knownC=V_HEAT[m[2].toLowerCase()];
+        return knownC!==undefined && Math.abs(expectedC-knownC)/knownC<0.01 && vClose(expectedC,p);
+      }
+      if((m=vGrab(t,new RegExp(VNUM+' g of (.+?) \\(c = '+VNUM+' J/g°C\\) starts at '+VNUM+' °C and absorbs '+VNUM+' J'))))
+        return heatCheck(m[2],m[3]) && vClose(parseFloat(m[4])+parseFloat(m[5])/(parseFloat(m[1])*parseFloat(m[3])),p);
+      return false;
+    }
+    case 'Bonding': {
+      if((m=vGrab(t,/valence electrons does a neutral atom of (\S+) have/))){
+        var sym=V_EL_SYMBOL[m[1].toLowerCase()]||m[1];
+        return V_VALENCE[sym]!==undefined && Number(p.answer)===V_VALENCE[sym];
+      }
+      if((m=vGrab(t,/total valence electrons are in (\S+?)(?: with a charge of ([+-]?\d+))?\?/))){
+        var counts=vFormulaCounts(m[1]); var total=0;
+        for(var el in counts){
+          if(V_VALENCE[el]===undefined) return false;
+          total+=counts[el]*V_VALENCE[el];
+        }
+        total-= m[2]?parseInt(m[2],10):0;
+        return Number(p.answer)===total;
+      }
+      if((m=vGrab(t,/lone pairs are on the central atom in (\S+)\?/)))
+        return V_LONE_PAIRS[m[1]]!==undefined && Number(p.answer)===V_LONE_PAIRS[m[1]];
+      if((m=vGrab(t,/molecular shape of (\S+)\?/)))
+        return V_SHAPES[m[1]]!==undefined && vTextEq(V_SHAPES[m[1]],p);
+      if((m=vGrab(t,new RegExp('electronegativity '+VNUM+' and the other has electronegativity '+VNUM)))){
+        var d=Math.abs(parseFloat(m[1])-parseFloat(m[2]));
+        var kind=d<0.4?'nonpolar covalent':d<=1.7?'polar covalent':'ionic';
+        return vTextEq(kind,p);
+      }
+      return false;
+    }
+    case 'Kinetics': {
+      if((m=vGrab(t,new RegExp('first order reaction has rate constant k = '+VNUM+' s\\^-1\\. What is its half life'))))
+        return vClose(0.693/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('first order reaction has a half life of '+VNUM+' s\\. What is its rate constant'))))
+        return vClose(0.693/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('rate = k\\[A\\]\\^(\\d)\\[B\\]\\^(\\d), with k = '+VNUM+', \\[A\\] = '+VNUM+' M, and \\[B\\] = '+VNUM+' M'))))
+        return vClose(parseFloat(m[3])*Math.pow(parseFloat(m[4]),parseInt(m[1],10))*Math.pow(parseFloat(m[5]),parseInt(m[2],10)),p);
+      if((m=vGrab(t,new RegExp('first order reaction has k = '+VNUM+' s\\^-1\\. Starting at \\[A\\]0 = '+VNUM+' M, what is \\[A\\] in M after '+VNUM+' s'))))
+        return vClose(parseFloat(m[2])*Math.exp(-parseFloat(m[1])*parseFloat(m[3])),p);
+      if((m=vGrab(t,new RegExp('k = '+VNUM+' s\\^-1\\. How long .*? from \\[A\\]0 = '+VNUM+' M to \\[A\\] = '+VNUM+' M'))))
+        return vClose(Math.log(parseFloat(m[2])/parseFloat(m[3]))/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('falls from \\[A\\]0 = '+VNUM+' M to \\[A\\] = '+VNUM+' M in '+VNUM+' s\\. What is k'))))
+        return vClose(Math.log(parseFloat(m[1])/parseFloat(m[2]))/parseFloat(m[3]),p);
+      if((m=vGrab(t,new RegExp('second order reaction has k = '+VNUM+' M\\^-1 s\\^-1 and \\[A\\]0 = '+VNUM+' M'))))
+        return vClose(1/(parseFloat(m[1])*parseFloat(m[2])),p);
+      return false;
+    }
+    case 'Equilibrium': {
+      if((m=vGrab(t,new RegExp('For A ⇌ 2B, Kc = '+VNUM+' and \\[A\\] = '+VNUM+' M'))))
+        return vClose(Math.sqrt(parseFloat(m[1])*parseFloat(m[2])),p);
+      if((m=vGrab(t,new RegExp('For 2A ⇌ B, Kc = '+VNUM+' and \\[A\\] = '+VNUM+' M'))))
+        return vClose(parseFloat(m[1])*Math.pow(parseFloat(m[2]),2),p);
+      if((m=vGrab(t,new RegExp('For A ⇌ B, Kc = '+VNUM+' and \\[B\\] = '+VNUM+' M'))))
+        return vClose(parseFloat(m[2])/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('Q = '+VNUM+' and K = '+VNUM+'\\. Which way')))){
+        var Q=parseFloat(m[1]), K=parseFloat(m[2]);
+        var dir= Q<K?'forward':Q>K?'reverse':'at equilibrium';
+        return vTextEq(dir,p);
+      }
+      if((m=vGrab(t,new RegExp('Kc = '+VNUM+' at T = '+VNUM+' K for a gas reaction with Δn = (-?\\d+)'))))
+        return vClose(parseFloat(m[1])*Math.pow(0.08206*parseFloat(m[2]),parseInt(m[3],10)),p);
+      if((m=vGrab(t,/For (.+?) at equilibrium, (.+?)\. What is Kc/))){
+        var eqText=m[1].replace(/⇌/g,'→');
+        var eqE=vParseEquation(eqText); if(!eqE) return false;
+        var concs={};
+        var concRe=/\[([A-D])\] = ([0-9.]+) M/g; var cm;
+        while((cm=concRe.exec(m[2]))!==null) concs[cm[1]]=parseFloat(cm[2]);
+        var num=1, den=1;
+        eqE.products.forEach(function(sp){ if(concs[sp.formula]===undefined) num=null; else num*=Math.pow(concs[sp.formula],sp.coeff); });
+        eqE.reactants.forEach(function(sp){ if(concs[sp.formula]===undefined) den=null; else den*=Math.pow(concs[sp.formula],sp.coeff); });
+        return num!==null && den!==null && vClose(num/den,p);
+      }
+      return false;
+    }
+    case 'pH': {
+      if((m=vGrab(t,new RegExp('pH of a solution with \\[H\\+\\] = '+VNUM+' M'))))
+        return vClose(-Math.log10(parseFloat(m[1])),p,0.012,0.02);
+      if((m=vGrab(t,new RegExp('pH = '+VNUM+'\\. What is \\[H\\+\\]'))))
+        return vClose(Math.pow(10,-parseFloat(m[1])),p,0.02,1e-12);
+      if((m=vGrab(t,new RegExp('pH = '+VNUM+' at 25 °C\\. What is its pOH'))))
+        return vClose(14-parseFloat(m[1]),p,0.012,0.02);
+      if((m=vGrab(t,new RegExp('What is the (pH|pOH) of a solution with \\[OH-\\] = '+VNUM+' M')))){
+        var pOH=-Math.log10(parseFloat(m[2]));
+        return vClose(m[1]==='pH'?14-pOH:pOH,p,0.012,0.02);
+      }
+      if((m=vGrab(t,new RegExp('pH of '+VNUM+' M (?:HCl|HNO3|HBr)\\?'))))
+        return vClose(-Math.log10(parseFloat(m[1])),p,0.012,0.02);
+      if((m=vGrab(t,new RegExp('pH of '+VNUM+' M (?:NaOH|KOH|LiOH) at 25'))))
+        return vClose(14+Math.log10(parseFloat(m[1])),p,0.012,0.02);
+      if((m=vGrab(t,new RegExp('Ka = '+VNUM+' and concentration '+VNUM+' M\\..*?percent ionization'))))
+        return vClose(Math.sqrt(parseFloat(m[1])*parseFloat(m[2]))/parseFloat(m[2])*100,p);
+      if((m=vGrab(t,new RegExp('pH of a '+VNUM+' M solution of .+? with Ka = '+VNUM))))
+        return vClose(-Math.log10(Math.sqrt(parseFloat(m[2])*parseFloat(m[1]))),p,0.012,0.02);
+      return false;
+    }
+    case 'Buffers': {
+      if((m=vGrab(t,new RegExp('buffer has pKa = '+VNUM+' and \\[A-\\] / \\[HA\\] = '+VNUM+'\\. What is the pH'))))
+        return vClose(parseFloat(m[1])+Math.log10(parseFloat(m[2])),p,0.012,0.02);
+      if((m=vGrab(t,new RegExp('buffer has pKa = '+VNUM+' and pH = '+VNUM+'\\. What is the ratio'))))
+        return vClose(Math.pow(10,parseFloat(m[2])-parseFloat(m[1])),p,0.02,0.001);
+      if((m=vGrab(t,new RegExp('acid has Ka = '+VNUM+'\\. What is its pKa'))))
+        return vClose(-Math.log10(parseFloat(m[1])),p,0.012,0.02);
+      if((m=vGrab(t,new RegExp('volume in mL of '+VNUM+' M NaOH is needed to neutralize '+VNUM+' mL of '+VNUM+' M H2SO4'))))
+        return vClose(2*parseFloat(m[3])*parseFloat(m[2])/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('volume in mL of '+VNUM+' M NaOH is needed to neutralize '+VNUM+' mL of '+VNUM+' M (?:HCl|HNO3|HBr)'))))
+        return vClose(parseFloat(m[3])*parseFloat(m[2])/parseFloat(m[1]),p);
+      if((m=vGrab(t,new RegExp('buffer contains '+VNUM+' mol HA and '+VNUM+' mol A- with pKa = '+VNUM+'\\. You add '+VNUM+' mol (NaOH|HCl)')))){
+        var ha=parseFloat(m[1]), a=parseFloat(m[2]), pKa=parseFloat(m[3]), added=parseFloat(m[4]);
+        var expected= m[5]==='NaOH' ? pKa+Math.log10((a+added)/(ha-added)) : pKa+Math.log10((a-added)/(ha+added));
+        return vClose(expected,p,0.012,0.02);
+      }
+      return false;
+    }
+    case 'Ksp': {
+      if((m=vGrab(t,new RegExp('molar solubility of (\\S+) is s = '+VNUM+' M\\. What is Ksp')))){
+        var xy=vSaltXY(m[1]); if(!xy) return false;
+        var s=parseFloat(m[2]);
+        return vClose(Math.pow(xy[0]*s,xy[0])*Math.pow(xy[1]*s,xy[1]),p,0.02,1e-30);
+      }
+      if((m=vGrab(t,new RegExp('Ksp for (\\S+) is '+VNUM+'\\. What is its molar solubility')))){
+        var xy2=vSaltXY(m[1]); if(!xy2) return false;
+        var denom=Math.pow(xy2[0],xy2[0])*Math.pow(xy2[1],xy2[1]);
+        return vClose(Math.pow(parseFloat(m[2])/denom,1/(xy2[0]+xy2[1])),p,0.02,1e-12);
+      }
+      return false;
+    }
+    case 'Gibbs Energy': {
+      if((m=vGrab(t,new RegExp('ΔH = '+VNUM+' kJ/mol, ΔS = '+VNUM+' (J|kJ)/mol·K, T = '+VNUM+' K')))){
+        var dS= m[3]==='J' ? parseFloat(m[2])/1000 : parseFloat(m[2]);
+        return vClose(parseFloat(m[1])-parseFloat(m[4])*dS,p);
+      }
+      if((m=vGrab(t,new RegExp('ΔH = '+VNUM+' kJ/mol and ΔS = '+VNUM+' J/mol·K\\. At what temperature'))))
+        return vClose(parseFloat(m[1])*1000/parseFloat(m[2]),p);
+      if((m=vGrab(t,new RegExp('ΔG° in kJ/mol at T = '+VNUM+' K if K = '+VNUM))))
+        return vClose(-8.314*parseFloat(m[1])*Math.log(parseFloat(m[2]))/1000,p);
+      if((m=vGrab(t,new RegExp('ΔG° = '+VNUM+' kJ/mol at T = '+VNUM+' K\\. What is K'))))
+        return vClose(Math.exp(-parseFloat(m[1])*1000/(8.314*parseFloat(m[2]))),p,0.02,1e-30);
+      if((m=vGrab(t,new RegExp('ΔH = '+VNUM+' kJ/mol, ΔG = '+VNUM+' kJ/mol, and T = '+VNUM+' K'))))
+        return vClose((parseFloat(m[1])-parseFloat(m[2]))*1000/parseFloat(m[3]),p);
+      return false;
+    }
+    case 'Electrochemistry': {
+      if((m=vGrab(t,new RegExp('cathode reduction potential ([+-]?[0-9.]+) V and anode reduction potential ([+-]?[0-9.]+) V'))))
+        return vClose(parseFloat(m[1])-parseFloat(m[2]),p,0.012,0.02);
+      if((m=vGrab(t,/Standard reduction potentials: (\w+) has E° = ([+-]?[0-9.]+) V and (\w+) has E° = ([+-]?[0-9.]+) V\. In a galvanic cell made from these two, which metal is the cathode/)))
+        return vTextEq(parseFloat(m[2])>parseFloat(m[4])?m[1]:m[3],p);
+      if((m=vGrab(t,/Standard reduction potentials: (\w+) has E° = ([+-]?[0-9.]+) V and (\w+) has E° = ([+-]?[0-9.]+) V\. What is E°cell/)))
+        return vClose(Math.abs(parseFloat(m[2])-parseFloat(m[4])),p,0.012,0.02);
+      if((m=vGrab(t,new RegExp('transfers n = (\\d+) mol of electrons with E°cell = '+VNUM+' V'))))
+        return vClose(-parseInt(m[1],10)*96485*parseFloat(m[2])/1000,p);
+      if((m=vGrab(t,new RegExp('ΔG° = '+VNUM+' kJ/mol for a cell transferring n = (\\d+) mol of electrons'))))
+        return vClose(-parseFloat(m[1])*1000/(parseInt(m[2],10)*96485),p,0.012,0.02);
+      return false;
+    }
+  }
+  return false;
+}
+// Generate until the independent checker confirms the problem (and, when an
+// avoid-set of prompt hashes is passed, until it is not a recent repeat).
+var VERIFY_REJECTS=0;
+function promptHash(p){ return hashStr(vText(p)); }
+function genVerified(topic,rng,hard,avoidHashes){
+  var lastVerified=null;
+  for(var attempt=0;attempt<80;attempt++){
+    var p=gen(topic,rng,hard);
+    if(!verifyProblem(p)){ VERIFY_REJECTS++; continue; }
+    lastVerified=p;
+    if(avoidHashes && avoidHashes[promptHash(p)]) continue;
+    return p;
+  }
+  // Pool exhausted by the avoid-set: a verified repeat beats a wrong topic.
+  if(lastVerified) return lastVerified;
+  // Fallback: keep drawing sig fig problems, which the checker handles
+  // directly, rather than ever showing an unverified problem.
+  for(var i=0;i<200;i++){
+    var q=gen('sigfigs',rng,hard);
+    if(verifyProblem(q)) return q;
+  }
+  return gen('sigfigs',rng,hard);
+}
+
+// ---------- Rendering ----------
+var uid=0;
+// Like Math Practice: the idea / explanation text for a problem stays
+// hidden until the little i button at the top right of the card is tapped.
+function problemCard(p, containerId, saveKey, topicId){
+  uid++; var id='p'+uid;
+  var hasInfoText = !!((p.idea && p.idea.length) || (p.info && p.info.length));
+  var infoHtml='';
+  if(hasInfoText){
+    infoHtml='<div class="info-bubble" id="'+id+'-info"><b>The idea first</b>'
+      +(p.idea? '<p>'+p.idea+'</p>':'')
+      +(p.info? '<p>'+p.info+'</p>':'')
+      +'</div>';
+  }
+  if(!saveKey) saveKey='prompt|'+diff+'|'+(p.label||'')+'|'+String(p.prompt||'').replace(/<[^>]+>/g,'').slice(0,120);
+  var html='<div class="card" id="'+id+'">'
+    +'<div class="card-head"><span class="pill teal">'+p.label+'</span><span class="card-tools"><span class="pill xp-pill">'+(diff==='hard'?'Hard • 20 XP':'Easy • 10 XP')+'</span><button class="btn btn-ghost btn-sm btn-ref" type="button" onclick="openRef()">Reference</button>'
+    +(hasInfoText? '<button class="info-btn" type="button" aria-expanded="false" aria-controls="'+id+'-info" aria-label="Info about this problem" title="Info about this problem" onclick="toggleInfo(this,\''+id+'-info\')">i</button>':'')
+    +'</span></div>'
+    +infoHtml
+    +'<div class="prompt">'+p.prompt+'</div>'
+    +'<div class="row"><input type="text" id="'+id+'-in" placeholder="Your answer'+(p.unit?' in '+p.unit:'')+'" autocomplete="off"><button class="btn btn-primary" onclick="checkAns(\''+id+'\')">Check</button></div>'
+    +'<div class="feedback" id="'+id+'-fb"></div>'
+    +'<div class="row help-row"><button class="btn btn-ghost btn-sm" onclick="toggleEl(\''+id+'-hint\')">Hint</button>'
+    +'<button class="btn btn-ghost btn-sm" onclick="toggleEl(\''+id+'-sol\')">Solution</button></div>'
+    +'<div class="info" id="'+id+'-hint">'+p.hint+'</div>'
+    +'<div class="solution" id="'+id+'-sol"><b>Worked solution</b><ol>'+p.steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'
+    +'</div>';
+  var el=document.createElement('div'); el.innerHTML=html;
+  var cont=document.getElementById(containerId); cont.appendChild(el.firstChild);
+  var cardEl=document.getElementById(id);
+  cardEl.dataset.answer=JSON.stringify(p);
+  cardEl.dataset.saveKey=saveKey;
+  var inp=document.getElementById(id+'-in');
+  // Restore a saved answer / draft from the browser store
+  var saved=getAttempt(saveKey);
+  if(saved){
+    if(saved.v!=null && saved.v!=='') inp.value=saved.v;
+    else if(saved.draft!=null) inp.value=saved.draft;
+    if(saved.done){
+      cardEl.dataset.done='1';
+      var fb=document.getElementById(id+'-fb');
+      if(saved.correct){ fb.className='feedback ok'; fb.textContent='Correct. +'+(diff==='hard'?20:10)+' XP. Answer: '+p.answer+(p.unit?' '+p.unit:''); }
+      else { fb.className='feedback no'; fb.textContent='Not quite. Correct answer: '+p.answer+(p.unit?' '+p.unit:'')+'. Check the worked solution below.'; document.getElementById(id+'-sol').classList.add('show'); }
+    }
+  }
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') checkAns(id); });
+  inp.addEventListener('input',function(){
+    var c=document.getElementById(id);
+    if(c.dataset.done==='1') return;
+    var cur=getAttempt(saveKey)||{};
+    cur.draft=inp.value; cur.v=inp.value; cur.done=false;
+    saveAttempt(saveKey,cur);
+  });
+}
+function toggleEl(id){ var e=document.getElementById(id); if(e) e.classList.toggle('show'); }
+function toggleInfo(btn,id){ var e=document.getElementById(id); if(!e) return; var open=e.classList.toggle('show'); btn.setAttribute('aria-expanded',open?'true':'false'); }
+function norm(s){ return String(s).trim().toLowerCase().replace(/\s+/g,' '); }
+function checkAns(id){
+  var card=document.getElementById(id); var p=JSON.parse(card.dataset.answer);
+  var val=document.getElementById(id+'-in').value.trim();
+  var fb=document.getElementById(id+'-fb');
+  var saveKey=card.dataset.saveKey||'';
+  if(card.dataset.done==='1'){
+    var prev=getAttempt(saveKey);
+    if(prev && prev.correct){ fb.className='feedback ok'; fb.textContent='Correct. +'+(diff==='hard'?20:10)+' XP. Answer: '+p.answer+(p.unit?' '+p.unit:''); }
+    else if(prev){ fb.className='feedback no'; fb.textContent='Not quite. Correct answer: '+p.answer+(p.unit?' '+p.unit:'')+'. Check the worked solution below.'; }
+    else { fb.className='feedback ok'; fb.textContent='Already counted. Try a new problem for more XP.'; }
+    return;
+  }
+  var correct=false;
+  if(p.type==='text'){ correct = norm(val)===norm(p.answer); }
+  else {
+    var num=parseFloat(val.replace(/,/g,''));
+    if(!isNaN(num)){
+      if(p.tol===0) correct = (num===Number(p.answer));
+      else correct = Math.abs(num-Number(p.answer)) <= p.tol;
+    }
+  }
+  award(correct);
+  card.dataset.done='1';
+  if(saveKey) saveAttempt(saveKey,{v:val,draft:val,correct:correct,done:true,ts:Date.now()});
+  if(correct){ fb.className='feedback ok'; fb.textContent='Correct. +'+(diff==='hard'?20:10)+' XP. Answer: '+p.answer+(p.unit?' '+p.unit:''); }
+  else { fb.className='feedback no'; fb.textContent='Not quite. Correct answer: '+p.answer+(p.unit?' '+p.unit:'')+'. Check the worked solution below.'; document.getElementById(id+'-sol').classList.add('show'); }
+}
+
+// ---------- Daily & Practice ----------
+function newDaily(){
+  var cont=document.getElementById('dailyList'); cont.innerHTML='';
+  var seed=hashStr(todayStr()+'-'+diff+'-chem');
+  var rng=mulberry(seed);
+  var ids=['sigfigs','atoms','mole','naming','reactions','stoich','solutions','gas','thermo1','bonding'];
+  // Daily set follows the Chem 1 rebuild order, Steps 1 to 10, so Chem 2 is not tested before the base is rebuilt.
+  // Every problem passes the independent checker (genVerified) before it is
+  // shown. The avoid-set only covers this set, so the daily set stays the
+  // same on reload for a given date and difficulty.
+  var avoidDaily={};
+  for(var i=0;i<10;i++){ var p=genVerified(ids[i],rng,diff==='hard',avoidDaily); avoidDaily[promptHash(p)]=1; problemCard(p,'dailyList','daily2|'+todayStr()+'|'+diff+'|'+i+'|'+ids[i],ids[i]); }
+}
+var currentTab='daily';
+function showTab(t){
+  currentTab=t;
+  ['daily','chem1','chem2'].forEach(function(x){ document.getElementById('tab-'+x).style.display=(x===t?'block':'none'); });
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('active',b.dataset.tab===t); });
+  if(t==='chem1' && !document.getElementById('chem1List').children.length) newPractice('chem1',false);
+  if(t==='chem2' && !document.getElementById('chem2List').children.length) newPractice('chem2',false);
+}
+function openRef(){
+  var o=document.getElementById('refOverlay');
+  o.classList.add('show');
+  o.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeRef(){
+  document.getElementById('refOverlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeRef(); });
+function refreshChem1(){
+  newPractice('chem1',true);
+  var list=document.getElementById('chem1List');
+  if(list) list.scrollIntoView({behavior:(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});
+}
+function newPractice(which, forceNew){
+  var contId= which==='chem1'?'chem1List':'chem2List';
+  var topic= which==='chem1'? selChem1 : selChem2;
+  // Restore the last saved practice set for this topic/difficulty so answers survive a reload.
+  // Only sets from the current problem system (v2, independently checked) are restored.
+  if(!forceNew && store.practice && store.practice[which] && store.practice[which].v===2 && store.practice[which].topic===topic && store.practice[which].diff===diff && store.practice[which].problems && store.practice[which].problems.length){
+    document.getElementById(contId).innerHTML='';
+    var savedSet=store.practice[which];
+    for(var j=0;j<savedSet.problems.length;j++){ problemCard(savedSet.problems[j],contId,savedSet.keys[j],savedSet.topic); }
+    renderPaths();
+    return;
+  }
+  document.getElementById(contId).innerHTML='';
+  var rng=mulberry(Date.now()+Math.floor(Math.random()*99999));
+  var problems=[]; var keys=[]; var stamp=Date.now();
+  // Avoid prompts seen recently (last 1500 practice problems) so topic
+  // practice stays fresh instead of cycling the same few problems.
+  var avoid={};
+  (store.seenHashes||[]).forEach(function(h){ avoid[h]=1; });
+  for(var i=0;i<3;i++){
+    var prob=genVerified(topic,rng,diff==='hard',avoid);
+    avoid[promptHash(prob)]=1;
+    store.seenHashes.push(promptHash(prob));
+    problems.push(prob); keys.push('practice|'+which+'|'+topic+'|'+diff+'|'+stamp+'|'+i);
+  }
+  if(store.seenHashes.length>1500) store.seenHashes=store.seenHashes.slice(-1500);
+  if(!store.practice) store.practice={};
+  store.practice[which]={v:2,topic:topic,diff:diff,problems:problems,keys:keys};
+  save();
+  for(var k=0;k<problems.length;k++){ problemCard(problems[k],contId,keys[k],topic); }
+  renderPaths();
+}
+
+// ---------- Calculator ----------
+(function(){
+  var keys=['7','8','9','/','4','5','6','*','1','2','3','-','0','.','e','+','(',')','^','='];
+  var g=document.getElementById('calcGrid');
+  keys.forEach(function(k){ var b=document.createElement('button'); b.textContent=k==='*'?'×':k; b.onclick=function(){ calcKey(k); }; g.appendChild(b); });
+})();
+function evaluateExpression(src){
+  var pos=0;
+  function peek(){ return src[pos]||''; }
+  function consume(ch){ if(src[pos]===ch){ pos++; return true; } return false; }
+  function parseNumber(){
+    var start=pos;
+    while(pos<src.length && /[0-9.]/.test(src[pos])) pos++;
+    // scientific notation: e or E followed by optional sign and digits
+    if(pos<src.length && (src[pos]==='e' || src[pos]==='E')){
+      var save=pos; pos++;
+      if(src[pos]==='+'||src[pos]==='-') pos++;
+      if(pos<src.length && /[0-9]/.test(src[pos])){
+        while(pos<src.length && /[0-9]/.test(src[pos])) pos++;
+      } else { pos=save; }
+    }
+    if(start===pos) throw new Error('number expected');
+    return parseFloat(src.slice(start,pos));
+  }
+  function parsePrimary(){
+    if(consume('(')){ var v=parseExpr(); if(!consume(')')) throw new Error('missing )'); return v; }
+    if(consume('-')) return -parsePrimary();
+    if(consume('+')) return parsePrimary();
+    return parseNumber();
+  }
+  function parsePower(){
+    var base=parsePrimary();
+    if(consume('^')){ var exp=parsePower(); return Math.pow(base,exp); }
+    return base;
+  }
+  function parseTerm(){
+    var v=parsePower();
+    while(true){
+      if(consume('*')) v=v*parsePower();
+      else if(consume('/')) v=v/parsePower();
+      else break;
+    }
+    return v;
+  }
+  function parseExpr(){
+    var v=parseTerm();
+    while(true){
+      if(consume('+')) v=v+parseTerm();
+      else if(consume('-')) v=v-parseTerm();
+      else break;
+    }
+    return v;
+  }
+  var result=parseExpr();
+  if(pos<src.length) throw new Error('trailing characters');
+  return result;
+}
+function calcKey(k){
+  var d=document.getElementById('calcDisplay');
+  if(k==='='){ try{ d.value=String(evaluateExpression(d.value.trim())); }catch(e){ d.value='Error'; } return; }
+  if(d.value==='0' && /[0-9.]/.test(k)) d.value=k; else if(d.value==='Error') d.value=k; else d.value+=k;
+}
+function calcLog(){ var d=document.getElementById('calcDisplay'); try{d.value=Math.log10(parseFloat(d.value))}catch(e){} }
+function calcPow(){ var d=document.getElementById('calcDisplay'); try{d.value=Math.pow(10,parseFloat(d.value))}catch(e){} }
+function calcSqrt(){ var d=document.getElementById('calcDisplay'); try{d.value=Math.sqrt(parseFloat(d.value))}catch(e){} }
+
+// init
+renderPaths(); updateStats(); newDaily();
+</script>
+</body>
+</html>
